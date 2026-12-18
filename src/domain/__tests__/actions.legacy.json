@@ -1,0 +1,556 @@
+{
+  "applicant:new:none:0:mine": [],
+  "applicant:new:none:0:foreign": [],
+  "applicant:new:none:1:mine": [],
+  "applicant:new:none:1:foreign": [],
+  "applicant:new:me:0:mine": [],
+  "applicant:new:me:0:foreign": [],
+  "applicant:new:me:1:mine": [],
+  "applicant:new:me:1:foreign": [],
+  "applicant:new:other:0:mine": [],
+  "applicant:new:other:0:foreign": [],
+  "applicant:new:other:1:mine": [],
+  "applicant:new:other:1:foreign": [],
+  "applicant:assigned:none:0:mine": [],
+  "applicant:assigned:none:0:foreign": [],
+  "applicant:assigned:none:1:mine": [],
+  "applicant:assigned:none:1:foreign": [],
+  "applicant:assigned:me:0:mine": [],
+  "applicant:assigned:me:0:foreign": [],
+  "applicant:assigned:me:1:mine": [],
+  "applicant:assigned:me:1:foreign": [],
+  "applicant:assigned:other:0:mine": [],
+  "applicant:assigned:other:0:foreign": [],
+  "applicant:assigned:other:1:mine": [],
+  "applicant:assigned:other:1:foreign": [],
+  "applicant:in_progress:none:0:mine": [],
+  "applicant:in_progress:none:0:foreign": [],
+  "applicant:in_progress:none:1:mine": [],
+  "applicant:in_progress:none:1:foreign": [],
+  "applicant:in_progress:me:0:mine": [],
+  "applicant:in_progress:me:0:foreign": [],
+  "applicant:in_progress:me:1:mine": [],
+  "applicant:in_progress:me:1:foreign": [],
+  "applicant:in_progress:other:0:mine": [],
+  "applicant:in_progress:other:0:foreign": [],
+  "applicant:in_progress:other:1:mine": [],
+  "applicant:in_progress:other:1:foreign": [],
+  "applicant:done:none:0:mine": ["Принять работу|confirm|p|star", "Переоткрыть|reopen||rotate-ccw"],
+  "applicant:done:none:0:foreign": [],
+  "applicant:done:none:1:mine": ["Принять работу|confirm|p|star"],
+  "applicant:done:none:1:foreign": [],
+  "applicant:done:me:0:mine": ["Принять работу|confirm|p|star", "Переоткрыть|reopen||rotate-ccw"],
+  "applicant:done:me:0:foreign": [],
+  "applicant:done:me:1:mine": ["Принять работу|confirm|p|star"],
+  "applicant:done:me:1:foreign": [],
+  "applicant:done:other:0:mine": [
+    "Принять работу|confirm|p|star",
+    "Переоткрыть|reopen||rotate-ccw"
+  ],
+  "applicant:done:other:0:foreign": [],
+  "applicant:done:other:1:mine": ["Принять работу|confirm|p|star"],
+  "applicant:done:other:1:foreign": [],
+  "applicant:reopened:none:0:mine": [],
+  "applicant:reopened:none:0:foreign": [],
+  "applicant:reopened:none:1:mine": [],
+  "applicant:reopened:none:1:foreign": [],
+  "applicant:reopened:me:0:mine": [],
+  "applicant:reopened:me:0:foreign": [],
+  "applicant:reopened:me:1:mine": [],
+  "applicant:reopened:me:1:foreign": [],
+  "applicant:reopened:other:0:mine": [],
+  "applicant:reopened:other:0:foreign": [],
+  "applicant:reopened:other:1:mine": [],
+  "applicant:reopened:other:1:foreign": [],
+  "applicant:closed:none:0:mine": [],
+  "applicant:closed:none:0:foreign": [],
+  "applicant:closed:none:1:mine": [],
+  "applicant:closed:none:1:foreign": [],
+  "applicant:closed:me:0:mine": [],
+  "applicant:closed:me:0:foreign": [],
+  "applicant:closed:me:1:mine": [],
+  "applicant:closed:me:1:foreign": [],
+  "applicant:closed:other:0:mine": [],
+  "applicant:closed:other:0:foreign": [],
+  "applicant:closed:other:1:mine": [],
+  "applicant:closed:other:1:foreign": [],
+  "applicant:cancelled:none:0:mine": [],
+  "applicant:cancelled:none:0:foreign": [],
+  "applicant:cancelled:none:1:mine": [],
+  "applicant:cancelled:none:1:foreign": [],
+  "applicant:cancelled:me:0:mine": [],
+  "applicant:cancelled:me:0:foreign": [],
+  "applicant:cancelled:me:1:mine": [],
+  "applicant:cancelled:me:1:foreign": [],
+  "applicant:cancelled:other:0:mine": [],
+  "applicant:cancelled:other:0:foreign": [],
+  "applicant:cancelled:other:1:mine": [],
+  "applicant:cancelled:other:1:foreign": [],
+  "executor:new:none:0:mine": [],
+  "executor:new:none:0:foreign": [],
+  "executor:new:none:1:mine": [],
+  "executor:new:none:1:foreign": [],
+  "executor:new:me:0:mine": [],
+  "executor:new:me:0:foreign": [],
+  "executor:new:me:1:mine": [],
+  "executor:new:me:1:foreign": [],
+  "executor:new:other:0:mine": [],
+  "executor:new:other:0:foreign": [],
+  "executor:new:other:1:mine": [],
+  "executor:new:other:1:foreign": [],
+  "executor:assigned:none:0:mine": [],
+  "executor:assigned:none:0:foreign": [],
+  "executor:assigned:none:1:mine": [],
+  "executor:assigned:none:1:foreign": [],
+  "executor:assigned:me:0:mine": [],
+  "executor:assigned:me:0:foreign": [],
+  "executor:assigned:me:1:mine": [],
+  "executor:assigned:me:1:foreign": [],
+  "executor:assigned:other:0:mine": [],
+  "executor:assigned:other:0:foreign": [],
+  "executor:assigned:other:1:mine": [],
+  "executor:assigned:other:1:foreign": [],
+  "executor:in_progress:none:0:mine": [],
+  "executor:in_progress:none:0:foreign": [],
+  "executor:in_progress:none:1:mine": [],
+  "executor:in_progress:none:1:foreign": [],
+  "executor:in_progress:me:0:mine": [],
+  "executor:in_progress:me:0:foreign": [],
+  "executor:in_progress:me:1:mine": [],
+  "executor:in_progress:me:1:foreign": [],
+  "executor:in_progress:other:0:mine": [],
+  "executor:in_progress:other:0:foreign": [],
+  "executor:in_progress:other:1:mine": [],
+  "executor:in_progress:other:1:foreign": [],
+  "executor:done:none:0:mine": [],
+  "executor:done:none:0:foreign": [],
+  "executor:done:none:1:mine": [],
+  "executor:done:none:1:foreign": [],
+  "executor:done:me:0:mine": [],
+  "executor:done:me:0:foreign": [],
+  "executor:done:me:1:mine": [],
+  "executor:done:me:1:foreign": [],
+  "executor:done:other:0:mine": [],
+  "executor:done:other:0:foreign": [],
+  "executor:done:other:1:mine": [],
+  "executor:done:other:1:foreign": [],
+  "executor:reopened:none:0:mine": [],
+  "executor:reopened:none:0:foreign": [],
+  "executor:reopened:none:1:mine": [],
+  "executor:reopened:none:1:foreign": [],
+  "executor:reopened:me:0:mine": [],
+  "executor:reopened:me:0:foreign": [],
+  "executor:reopened:me:1:mine": [],
+  "executor:reopened:me:1:foreign": [],
+  "executor:reopened:other:0:mine": [],
+  "executor:reopened:other:0:foreign": [],
+  "executor:reopened:other:1:mine": [],
+  "executor:reopened:other:1:foreign": [],
+  "executor:closed:none:0:mine": [],
+  "executor:closed:none:0:foreign": [],
+  "executor:closed:none:1:mine": [],
+  "executor:closed:none:1:foreign": [],
+  "executor:closed:me:0:mine": [],
+  "executor:closed:me:0:foreign": [],
+  "executor:closed:me:1:mine": [],
+  "executor:closed:me:1:foreign": [],
+  "executor:closed:other:0:mine": [],
+  "executor:closed:other:0:foreign": [],
+  "executor:closed:other:1:mine": [],
+  "executor:closed:other:1:foreign": [],
+  "executor:cancelled:none:0:mine": [],
+  "executor:cancelled:none:0:foreign": [],
+  "executor:cancelled:none:1:mine": [],
+  "executor:cancelled:none:1:foreign": [],
+  "executor:cancelled:me:0:mine": [],
+  "executor:cancelled:me:0:foreign": [],
+  "executor:cancelled:me:1:mine": [],
+  "executor:cancelled:me:1:foreign": [],
+  "executor:cancelled:other:0:mine": [],
+  "executor:cancelled:other:0:foreign": [],
+  "executor:cancelled:other:1:mine": [],
+  "executor:cancelled:other:1:foreign": [],
+  "admin:new:none:0:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:none:0:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:none:1:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:none:1:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:me:0:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:me:0:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:me:1:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:me:1:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:other:0:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:other:0:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:other:1:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:new:other:1:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:none:0:mine": [
+    "Переназначить|assign||user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:none:0:foreign": [
+    "Переназначить|assign||user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:none:1:mine": [
+    "Переназначить|assign||user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:none:1:foreign": [
+    "Переназначить|assign||user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:me:0:mine": [
+    "Переназначить|assign||user-plus",
+    "Взять в работу|start|p|play",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:me:0:foreign": [
+    "Переназначить|assign||user-plus",
+    "Взять в работу|start|p|play",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:me:1:mine": [
+    "Переназначить|assign||user-plus",
+    "Взять в работу|start|p|play",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:me:1:foreign": [
+    "Переназначить|assign||user-plus",
+    "Взять в работу|start|p|play",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:other:0:mine": [
+    "Переназначить|assign||user-plus",
+    "Взять в работу|start|p|play",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:other:0:foreign": [
+    "Переназначить|assign||user-plus",
+    "Взять в работу|start|p|play",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:other:1:mine": [
+    "Переназначить|assign||user-plus",
+    "Взять в работу|start|p|play",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:assigned:other:1:foreign": [
+    "Переназначить|assign||user-plus",
+    "Взять в работу|start|p|play",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:none:0:mine": [
+    "Завершить работы|complete|p|check",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:none:0:foreign": [
+    "Завершить работы|complete|p|check",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:none:1:mine": [
+    "Завершить работы|complete|p|check",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:none:1:foreign": [
+    "Завершить работы|complete|p|check",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:me:0:mine": [
+    "Завершить работы|complete|p|check",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:me:0:foreign": [
+    "Завершить работы|complete|p|check",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:me:1:mine": [
+    "Завершить работы|complete|p|check",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:me:1:foreign": [
+    "Завершить работы|complete|p|check",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:other:0:mine": [
+    "Завершить работы|complete|p|check",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:other:0:foreign": [
+    "Завершить работы|complete|p|check",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:other:1:mine": [
+    "Завершить работы|complete|p|check",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:in_progress:other:1:foreign": [
+    "Завершить работы|complete|p|check",
+    "Отказаться от заявки|reject||arrow-left",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:done:none:0:mine": [
+    "Принять и оценить|confirm|p|star",
+    "Переоткрыть|reopen||rotate-ccw",
+    "Связать с заявкой|link||link"
+  ],
+  "admin:done:none:0:foreign": [
+    "Принять и оценить|confirm|p|star",
+    "Переоткрыть|reopen||rotate-ccw",
+    "Связать с заявкой|link||link"
+  ],
+  "admin:done:none:1:mine": ["Принять и оценить|confirm|p|star", "Связать с заявкой|link||link"],
+  "admin:done:none:1:foreign": ["Принять и оценить|confirm|p|star", "Связать с заявкой|link||link"],
+  "admin:done:me:0:mine": [
+    "Принять и оценить|confirm|p|star",
+    "Переоткрыть|reopen||rotate-ccw",
+    "Связать с заявкой|link||link"
+  ],
+  "admin:done:me:0:foreign": [
+    "Принять и оценить|confirm|p|star",
+    "Переоткрыть|reopen||rotate-ccw",
+    "Связать с заявкой|link||link"
+  ],
+  "admin:done:me:1:mine": ["Принять и оценить|confirm|p|star", "Связать с заявкой|link||link"],
+  "admin:done:me:1:foreign": ["Принять и оценить|confirm|p|star", "Связать с заявкой|link||link"],
+  "admin:done:other:0:mine": [
+    "Принять и оценить|confirm|p|star",
+    "Переоткрыть|reopen||rotate-ccw",
+    "Связать с заявкой|link||link"
+  ],
+  "admin:done:other:0:foreign": [
+    "Принять и оценить|confirm|p|star",
+    "Переоткрыть|reopen||rotate-ccw",
+    "Связать с заявкой|link||link"
+  ],
+  "admin:done:other:1:mine": ["Принять и оценить|confirm|p|star", "Связать с заявкой|link||link"],
+  "admin:done:other:1:foreign": [
+    "Принять и оценить|confirm|p|star",
+    "Связать с заявкой|link||link"
+  ],
+  "admin:reopened:none:0:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:none:0:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:none:1:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:none:1:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:me:0:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Взять в работу|start|p|play",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:me:0:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Взять в работу|start|p|play",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:me:1:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Взять в работу|start|p|play",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:me:1:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Взять в работу|start|p|play",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:other:0:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Взять в работу|start|p|play",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:other:0:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Взять в работу|start|p|play",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:other:1:mine": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Взять в работу|start|p|play",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:reopened:other:1:foreign": [
+    "Назначить исполнителя|assign|p|user-plus",
+    "Взять в работу|start|p|play",
+    "Изменить заявку|edit||pencil",
+    "Связать с заявкой|link||link",
+    "Отменить заявку|cancel|d|ban"
+  ],
+  "admin:closed:none:0:mine": ["Связать с заявкой|link||link"],
+  "admin:closed:none:0:foreign": ["Связать с заявкой|link||link"],
+  "admin:closed:none:1:mine": ["Связать с заявкой|link||link"],
+  "admin:closed:none:1:foreign": ["Связать с заявкой|link||link"],
+  "admin:closed:me:0:mine": ["Связать с заявкой|link||link"],
+  "admin:closed:me:0:foreign": ["Связать с заявкой|link||link"],
+  "admin:closed:me:1:mine": ["Связать с заявкой|link||link"],
+  "admin:closed:me:1:foreign": ["Связать с заявкой|link||link"],
+  "admin:closed:other:0:mine": ["Связать с заявкой|link||link"],
+  "admin:closed:other:0:foreign": ["Связать с заявкой|link||link"],
+  "admin:closed:other:1:mine": ["Связать с заявкой|link||link"],
+  "admin:closed:other:1:foreign": ["Связать с заявкой|link||link"],
+  "admin:cancelled:none:0:mine": ["Связать с заявкой|link||link"],
+  "admin:cancelled:none:0:foreign": ["Связать с заявкой|link||link"],
+  "admin:cancelled:none:1:mine": ["Связать с заявкой|link||link"],
+  "admin:cancelled:none:1:foreign": ["Связать с заявкой|link||link"],
+  "admin:cancelled:me:0:mine": ["Связать с заявкой|link||link"],
+  "admin:cancelled:me:0:foreign": ["Связать с заявкой|link||link"],
+  "admin:cancelled:me:1:mine": ["Связать с заявкой|link||link"],
+  "admin:cancelled:me:1:foreign": ["Связать с заявкой|link||link"],
+  "admin:cancelled:other:0:mine": ["Связать с заявкой|link||link"],
+  "admin:cancelled:other:0:foreign": ["Связать с заявкой|link||link"],
+  "admin:cancelled:other:1:mine": ["Связать с заявкой|link||link"],
+  "admin:cancelled:other:1:foreign": ["Связать с заявкой|link||link"]
+}

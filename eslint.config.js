@@ -20,4 +20,8 @@ export default tseslint.config(
       'max-lines-per-function': ['warn', 50],
     },
   },
+  {
+    files: ['src/**/*.test.ts'],
+    rules: { 'max-lines-per-function': 'off' },
+  },
 );
