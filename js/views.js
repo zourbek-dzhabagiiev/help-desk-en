@@ -231,7 +231,7 @@ export function authView(ctx, mode = 'login') {
 
 /* ================================================================ обзор */
 export function homeView() {
-  return homeDispatcher(true); // главная есть только у администратора; остальных маршрутизатор ведёт к списку
+  return homeDispatcher(); // главная есть только у администратора; остальных маршрутизатор ведёт к списку
 }
 function execLoad() {
   return S.db.users
@@ -248,7 +248,7 @@ function execLoad() {
     })
     .sort((a, b) => a.total - b.total);
 }
-function homeDispatcher(admin = false) {
+function homeDispatcher() {
   const all = S.db.tickets,
     queue = all
       .filter(t => ['new', 'reopened'].includes(t.status))
@@ -260,7 +260,7 @@ function homeDispatcher(admin = false) {
     max = Math.max(4, ...load.map(x => x.total));
   const html = `
     <div class="kpis">${kpi(queue.length, 'Без исполнителя', '#/tickets?view=unassigned', 'Ждут назначения', false, 'inbox')}${kpi(rOver.length, 'Реакция просрочена', '#/tickets?view=unassigned', rOver.length ? 'Назначьте прямо сейчас' : 'Всё в срок', rOver.length > 0, 'circle-alert')}${kpi(over.length, 'Выполнение просрочено', '#/tickets?view=overdue', over.length ? 'Проверьте исполнителей' : 'Просрочек нет', over.length > 0, 'clock')}${kpi(prog.length, 'В работе', '#/tickets?view=progress', 'Исполнители заняты', false, 'wrench')}</div>
-    ${admin ? adminPending() : ''}
+    ${adminPending()}
     <div class="grid g2">
       <div class="stack">
         ${panel('Очередь без исполнителя', queue.length ? `<div class="rows">${queue.map(t => trow(t, { showStep: false, action: `<button type="button" class="btn sm" data-act="assign" data-t="${t.id}">${ic('user-plus', 's')}Назначить</button>` })).join('')}</div>` : emptyRow('Очередь пуста — все заявки распределены.'), { count: queue.length, id: 'h-q' })}
@@ -767,8 +767,6 @@ function evItem(t, e) {
         (e.fieldCode || e.field) === 'reaction_due_at'
           ? 'Срок реакции нарушен'
           : 'Срок выполнения нарушен';
-      break;
-    case 'created':
       break;
   }
   if (e.action === 'comment_added' && e.comment && e.raw) ch = '';

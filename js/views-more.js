@@ -3,6 +3,7 @@ import {
   S,
   $,
   $$,
+  debounce,
   esc,
   ic,
   avatar,
@@ -47,7 +48,6 @@ import { notif, profile, users as usersApi, exportCsv, reportPeriod, failToast }
 
 const panel = (title, body, { count, link, id } = {}) =>
   `<section class="panel" ${id ? `aria-labelledby="${id}"` : ''}><div class="ph"><h2 ${id ? `id="${id}"` : ''}>${title}${count != null ? ` <span class="count">${count}</span>` : ''}</h2>${link || ''}</div>${body}</section>`;
-const pct = (a, b) => (b ? Math.round((a / b) * 100) + ' %' : '—');
 const trowLite = t =>
   `<a class="rowi" href="#/t/${t.id}"><span class="rl">${catBadge(t.category)}<span class="rl-t"><span class="t">${esc(t.title)}</span><span class="m"><span class="num">${t.number}</span>${t.assignee ? esc(user(t.assignee).name) : 'Исполнитель не назначен'}</span></span></span><span class="r">${chipSt(t.status)}${dueHtml(t)}</span></a>`;
 
@@ -570,13 +570,10 @@ export function usersView(ctx) {
         setQuery({ ...ctx.query, q: $('#uq').value.trim() });
         rerender({ focus: 'uq' });
       };
-      $('#uq').oninput = e => {
-        clearTimeout(window._uq);
-        window._uq = setTimeout(() => {
-          setQuery({ ...ctx.query, q: e.target.value.trim() });
-          rerender({ focus: 'uq' });
-        }, 250);
-      };
+      $('#uq').oninput = debounce(e => {
+        setQuery({ ...ctx.query, q: e.target.value.trim() });
+        rerender({ focus: 'uq' });
+      }, 250);
       $$('[data-ua]').forEach(
         b =>
           (b.onclick = () => {
