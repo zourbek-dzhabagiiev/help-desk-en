@@ -13,14 +13,23 @@
 const STAND = 'https://urkash.194-5-65-28.sslip.io/api/v1';
 const SAME_ORIGIN_HOSTS = /(^|\.)urkash\.(194-5-65-28\.sslip\.io|tetrixuno\.ru)$/;
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/;
-const API_KEY = 'desk.api', AUTH_KEY = 'desk.auth'; /* AUTH_KEY — тот же ключ, что в api.js */
-const isLocalUrl = s => { try { const u = new URL(s); return /^https?:$/.test(u.protocol) && LOCAL_HOST.test(u.hostname); } catch { return false; } };
+const API_KEY = 'desk.api',
+  AUTH_KEY = 'desk.auth'; /* AUTH_KEY — тот же ключ, что в api.js */
+const isLocalUrl = s => {
+  try {
+    const u = new URL(s);
+    return /^https?:$/.test(u.protocol) && LOCAL_HOST.test(u.hostname);
+  } catch {
+    return false;
+  }
+};
 
 function pickApi() {
   let saved = localStorage.getItem(API_KEY);
   const setSaved = v => {
     if (v === saved) return;
-    if (v) localStorage.setItem(API_KEY, v); else localStorage.removeItem(API_KEY);
+    if (v) localStorage.setItem(API_KEY, v);
+    else localStorage.removeItem(API_KEY);
     localStorage.removeItem(AUTH_KEY);
     saved = v;
   };
