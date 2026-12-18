@@ -8,7 +8,6 @@ import {
   avatar,
   when,
   ago,
-  dur,
   plural,
   firstName,
   fsize,
