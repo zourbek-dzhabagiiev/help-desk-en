@@ -13,6 +13,7 @@ import {
 } from './constants/statuses.js';
 import { ADMIN_ROLES } from './constants/roles.js';
 import { LIMITS, MS } from './constants/limits.js';
+import { ACTIONS } from './constants/actions.js';
 export { ROLES, ZONES, BUILDINGS, PRIORITY };
 export {
   STATUS_GROUP,
@@ -294,34 +295,11 @@ export const can = {
 export const canSee = t =>
   can.allTickets() || (isExecutor() ? t.assignee === S.me.id : t.applicant === S.me.id);
 export const visibleTickets = () => S.db.tickets.filter(canSee);
-export function actionsFor(t) {
-  if (isApplicant()) {
-    if (t.applicant !== S.me.id || t.status !== 'done') return [];
-    const A = [{ key: 'confirm', label: 'Принять работу', icon: 'star', primary: true }];
-    if (t.reopen_count < 1) A.push({ key: 'reopen', label: 'Переоткрыть', icon: 'rotate-ccw' });
-    return A;
-  }
-  if (!isAdmin()) return [];
-  const st = t.status,
-    A = [];
-  if (isAwaitingAssignee(t))
-    A.push({ key: 'assign', label: 'Назначить исполнителя', icon: 'user-plus', primary: true });
-  if (st === 'assigned') A.push({ key: 'assign', label: 'Переназначить', icon: 'user-plus' });
-  if (t.assignee && isReadyToStart(t))
-    A.push({ key: 'start', label: 'Взять в работу', icon: 'play', primary: true });
-  if (st === 'in_progress')
-    A.push({ key: 'complete', label: 'Завершить работы', icon: 'check', primary: true });
-  if (st === 'done')
-    A.push({ key: 'confirm', label: 'Принять и оценить', icon: 'star', primary: true });
-  if (st === 'done' && t.reopen_count < 1)
-    A.push({ key: 'reopen', label: 'Переоткрыть', icon: 'rotate-ccw' });
-  if (t.assignee && isWithExecutor(t))
-    A.push({ key: 'reject', label: 'Отказаться от заявки', icon: 'arrow-left' });
-  if (isActive(t)) A.push({ key: 'edit', label: 'Изменить заявку', icon: 'pencil' });
-  A.push({ key: 'link', label: 'Связать с заявкой', icon: 'link' });
-  if (isActive(t)) A.push({ key: 'cancel', label: 'Отменить заявку', icon: 'ban', danger: true });
-  return A;
-}
+const actorRole = () => (isAdmin() ? 'admin' : isExecutor() ? 'executor' : 'applicant');
+export const actionsFor = t => {
+  const role = actorRole();
+  return ACTIONS.filter(a => a.role === role && a.when(t, S.me)).map(a => ({ ...a.action }));
+};
 export const canComment = t =>
   !isTerminal(t) && (isAdmin() || t.assignee === S.me.id || t.applicant === S.me.id);
 
