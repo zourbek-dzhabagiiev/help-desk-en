@@ -291,8 +291,7 @@ export function actionsFor(t) {
     A = [];
   if (['new', 'reopened'].includes(st))
     A.push({ key: 'assign', label: 'Назначить исполнителя', icon: 'user-plus', primary: true });
-  if (st === 'assigned')
-    A.push({ key: 'assign', label: 'Переназначить', icon: 'user-plus' });
+  if (st === 'assigned') A.push({ key: 'assign', label: 'Переназначить', icon: 'user-plus' });
   if (t.assignee && ['assigned', 'reopened'].includes(st))
     A.push({ key: 'start', label: 'Взять в работу', icon: 'play', primary: true });
   if (st === 'in_progress')
@@ -303,8 +302,7 @@ export function actionsFor(t) {
     A.push({ key: 'reopen', label: 'Переоткрыть', icon: 'rotate-ccw' });
   if (t.assignee && ['assigned', 'in_progress'].includes(st))
     A.push({ key: 'reject', label: 'Отказаться от заявки', icon: 'arrow-left' });
-  if (ACTIVE.includes(st))
-    A.push({ key: 'edit', label: 'Изменить заявку', icon: 'pencil' });
+  if (ACTIVE.includes(st)) A.push({ key: 'edit', label: 'Изменить заявку', icon: 'pencil' });
   A.push({ key: 'link', label: 'Связать с заявкой', icon: 'link' });
   if (ACTIVE.includes(st))
     A.push({ key: 'cancel', label: 'Отменить заявку', icon: 'ban', danger: true });
