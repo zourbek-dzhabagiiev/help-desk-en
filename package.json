@@ -1,0 +1,16 @@
+{
+  "name": "campus-desk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write js desk.css",
+    "format:check": "prettier --check js desk.css",
+    "lint": "eslint js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  }
+}
