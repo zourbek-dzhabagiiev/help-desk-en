@@ -8,12 +8,20 @@ const UIKEY = 'desk.ui';
 export const S = {
   db: { users: [], locations: [], categories: [], tickets: [], notifications: [], seq: 0 },
   me: null,
+  reports: null,
   unread: 0,
   rev: 0,
   ui: { bg: 'booths', motion: 'on', drafts: {} },
 };
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+export const debounce = (fn, ms) => {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+};
 
 /* ---------- хранение ---------- */
 export function load() {
@@ -215,8 +223,7 @@ export function dueHtml(t) {
   return `<span class="due ${d.cls || 'calm'}">${ic(icn, 's')}<span>${esc(txt)}</span></span>`;
 }
 export function nextStep(t) {
-  const me = S.me?.id,
-    ap = user(t.applicant);
+  const me = S.me?.id;
   /* заявителю исполнитель показывается по роли, без имени — как в бэкенде */
   const a = t.assignee && isApplicant() ? { name: 'Исполнитель' } : user(t.assignee);
   const mine = id => id === me;
@@ -280,31 +287,26 @@ export function actionsFor(t) {
     return A;
   }
   if (!isAdmin()) return [];
-  const me = S.me.id,
-    st = t.status,
-    A = [],
-    admin = true,
-    disp = true;
-  const mineApp = t.applicant === me,
-    mineAs = t.assignee === me;
-  if ((disp || admin) && ['new', 'reopened'].includes(st))
+  const st = t.status,
+    A = [];
+  if (['new', 'reopened'].includes(st))
     A.push({ key: 'assign', label: 'Назначить исполнителя', icon: 'user-plus', primary: true });
-  if ((disp || admin) && st === 'assigned')
+  if (st === 'assigned')
     A.push({ key: 'assign', label: 'Переназначить', icon: 'user-plus' });
-  if ((mineAs || admin) && t.assignee && ['assigned', 'reopened'].includes(st))
+  if (t.assignee && ['assigned', 'reopened'].includes(st))
     A.push({ key: 'start', label: 'Взять в работу', icon: 'play', primary: true });
-  if ((mineAs || admin) && st === 'in_progress')
+  if (st === 'in_progress')
     A.push({ key: 'complete', label: 'Завершить работы', icon: 'check', primary: true });
-  if ((mineApp || admin) && st === 'done')
+  if (st === 'done')
     A.push({ key: 'confirm', label: 'Принять и оценить', icon: 'star', primary: true });
-  if ((mineApp || admin) && st === 'done' && t.reopen_count < 1)
+  if (st === 'done' && t.reopen_count < 1)
     A.push({ key: 'reopen', label: 'Переоткрыть', icon: 'rotate-ccw' });
-  if ((mineAs || admin) && t.assignee && ['assigned', 'in_progress'].includes(st))
+  if (t.assignee && ['assigned', 'in_progress'].includes(st))
     A.push({ key: 'reject', label: 'Отказаться от заявки', icon: 'arrow-left' });
-  if ((disp || admin) && ACTIVE.includes(st))
+  if (ACTIVE.includes(st))
     A.push({ key: 'edit', label: 'Изменить заявку', icon: 'pencil' });
-  if (disp || admin) A.push({ key: 'link', label: 'Связать с заявкой', icon: 'link' });
-  if ((mineApp || disp || admin) && ACTIVE.includes(st))
+  A.push({ key: 'link', label: 'Связать с заявкой', icon: 'link' });
+  if (ACTIVE.includes(st))
     A.push({ key: 'cancel', label: 'Отменить заявку', icon: 'ban', danger: true });
   return A;
 }
