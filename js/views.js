@@ -365,7 +365,7 @@ export function ticketsView(ctx) {
   const roots = S.db.categories.filter(c => !c.parent),
     execs = S.db.users.filter(u => u.roles.includes('executor'));
   const sel = (name, label, opts) =>
-    `<label class="field"><span>${label}</span><select class="inp" name="${name}" id="f-${name}">${opts.map(([v, l]) => `<option value="${v}"${String(q[name] || '') === String(v) ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
+    `<label class="field"><span>${label}</span><select class="inp" name="${name}" id="f-${name}">${opts.map(([v, l]) => `<option value="${esc(v)}"${String(q[name] || '') === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
   const html = `
     <nav class="tabs" aria-label="Подборки">${set.map(v => `<a class="tab" href="#/tickets?view=${v[0]}" ${v === cur ? 'aria-current="true"' : ''}>${v === cur ? pill('tabs-list') : ''}${v[1]} <span class="n">${base.filter(v[2]).length}</span></a>`).join('')}</nav>
     <section class="panel" aria-label="Список заявок">
