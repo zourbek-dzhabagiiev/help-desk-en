@@ -12,6 +12,7 @@ import {
   reportPeriod,
   has,
 } from './store.js';
+import { ADMIN_ROLES, STAFF_ROLES } from './constants/roles.js';
 import { tokens } from './api.js';
 import { authView, homeView, ticketsView, ticketView, createView } from './views.js';
 import { mapView, notificationsView, profileView, reportsView, usersView } from './views-more.js';
@@ -34,24 +35,24 @@ route('/t/:id', ticketView, {
 });
 route('/new', createView, {
   roles: ['employee'],
-  deny: ['admin', 'dispatcher', 'manager', 'executor'],
+  deny: [...ADMIN_ROLES, 'executor'],
   load: () => ensureRefs(),
 });
-route('/map', mapView, { roles: ['admin', 'dispatcher', 'manager'], load: lists, swr: haveLists });
+route('/map', mapView, { roles: ADMIN_ROLES, load: lists, swr: haveLists });
 route('/notifications', notificationsView, {
-  roles: ['executor', 'admin', 'dispatcher', 'manager'],
+  roles: STAFF_ROLES,
   load: () => loadNotifications(),
 });
 route('/profile', profileView, { load: () => (can.notifications() ? loadPrefs() : null) });
 route('/reports', reportsView, {
-  roles: ['admin', 'dispatcher', 'manager'],
+  roles: ADMIN_ROLES,
   reloadOnQuery: true,
   load: async ctx => {
     S.reports = await loadReports(reportPeriod(ctx.query));
   },
 });
 route('/users', usersView, {
-  roles: ['admin', 'dispatcher', 'manager'],
+  roles: ADMIN_ROLES,
   load: () => Promise.all([ensureUsers(true), loadTickets()]),
 });
 load();

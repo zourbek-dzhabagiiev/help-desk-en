@@ -19,7 +19,12 @@ import {
   locLabel,
   catIcon,
   STATUS,
-  ACTIVE,
+  isActive,
+  isAwaitingAssignee,
+  isReadyToStart,
+  isFinished,
+  isTerminal,
+  LIMITS,
   STEPS,
   KIND,
   LINK_KIND,
@@ -84,7 +89,7 @@ export function trow(t, { action = '', showStep = true } = {}) {
   return `<div class="rowi">
     <a class="rl" href="${ticketLink(t)}">${catBadge(t.category)}<span class="rl-t">
       <span class="t">${esc(t.title)}</span>
-      <span class="m"><span class="num">${t.number}</span><span>${ic('map-pin', 's')} ${esc(placeOf(t))}</span>${showStep && ACTIVE.includes(t.status) ? `<span>${ns.what}${ns.who ? ': ' + esc(ns.mine ? 'вы' : ns.who) : ''}</span>` : a ? `<span>${esc(a.name)}</span>` : ''}</span>
+      <span class="m"><span class="num">${t.number}</span><span>${ic('map-pin', 's')} ${esc(placeOf(t))}</span>${showStep && isActive(t) ? `<span>${ns.what}${ns.who ? ': ' + esc(ns.mine ? 'вы' : ns.who) : ''}</span>` : a ? `<span>${esc(a.name)}</span>` : ''}</span>
     </span></a>
     <div class="r">${chipSt(t.status)}${dueHtml(t)}${action}</div>
   </div>`;
@@ -237,7 +242,7 @@ function execLoad() {
   return S.db.users
     .filter(u => u.roles.includes('executor') && u.status === 'active')
     .map(u => {
-      const ts = S.db.tickets.filter(t => t.assignee === u.id && ACTIVE.includes(t.status));
+      const ts = S.db.tickets.filter(t => t.assignee === u.id && isActive(t));
       return {
         u,
         prog: ts.filter(t => t.status === 'in_progress').length,
@@ -251,10 +256,10 @@ function execLoad() {
 function homeDispatcher() {
   const all = S.db.tickets,
     queue = all
-      .filter(t => ['new', 'reopened'].includes(t.status))
+      .filter(isAwaitingAssignee)
       .sort((a, b) => a.reaction_due_at.localeCompare(b.reaction_due_at));
   const rOver = queue.filter(isReactOverdue),
-    over = all.filter(t => isOverdue(t) && !['new', 'reopened'].includes(t.status)),
+    over = all.filter(t => isOverdue(t) && !isAwaitingAssignee(t)),
     prog = all.filter(t => t.status === 'in_progress');
   const load = execLoad(),
     max = Math.max(4, ...load.map(x => x.total));
@@ -304,24 +309,24 @@ function bindQuick() {
 const VIEWS = {
   employee: [
     ['all', 'Все мои', () => true],
-    ['active', 'В работе', t => ACTIVE.includes(t.status)],
-    ['closed', 'Выполненные', t => ['done', 'closed'].includes(t.status)],
+    ['active', 'В работе', isActive],
+    ['closed', 'Выполненные', isFinished],
     ['cancelled', 'Отменённые', t => t.status === 'cancelled'],
   ],
   executor: [
     ['all', 'Все', () => true],
-    ['waiting', 'Новые', t => ['assigned', 'reopened'].includes(t.status)],
+    ['waiting', 'Новые', isReadyToStart],
     ['progress', 'В работе', t => t.status === 'in_progress'],
-    ['closed', 'Готово', t => ['done', 'closed'].includes(t.status)],
+    ['closed', 'Готово', isFinished],
     ['cancelled', 'Отмена', t => t.status === 'cancelled'],
   ],
   staff: [
-    ['active', 'Открытые', t => ACTIVE.includes(t.status)],
-    ['unassigned', 'Без исполнителя', t => ['new', 'reopened'].includes(t.status)],
+    ['active', 'Открытые', isActive],
+    ['unassigned', 'Без исполнителя', isAwaitingAssignee],
     ['overdue', 'Просроченные', t => isOverdue(t) || isReactOverdue(t)],
     ['progress', 'В работе', t => t.status === 'in_progress'],
     ['done', 'Ждут закрытия', t => t.status === 'done'],
-    ['closed', 'Закрытые', t => ['closed', 'cancelled'].includes(t.status)],
+    ['closed', 'Закрытые', isTerminal],
     ['all', 'Все', () => true],
   ],
 };
@@ -351,7 +356,7 @@ export function ticketsView(ctx) {
       : sort === 'old'
         ? (a, b) => a.created_at.localeCompare(b.created_at)
         : (a, b) =>
-            ACTIVE.includes(b.status) - ACTIVE.includes(a.status) ||
+            isActive(b) - isActive(a) ||
             (a.status === 'new' ? a.reaction_due_at : a.due_at).localeCompare(
               b.status === 'new' ? b.reaction_due_at : b.due_at,
             ),
@@ -478,7 +483,7 @@ export function ticketView(ctx) {
 
     <section class="panel now ${nowBad ? 'bad' : ''}" aria-labelledby="nowH">
       <div class="top2">
-        <div class="step"><span class="lbl" id="nowH">${ACTIVE.includes(t.status) || t.status === 'done' ? 'Следующий шаг' : 'Итог'}</span><span class="what">${ns.what}</span>${ns.who ? `<span class="small muted">${ns.mine ? 'Ваш ход' : 'Отвечает: ' + esc(ns.who)}</span>` : t.cancel_reason ? `<span class="small muted">Причина: ${esc(t.cancel_reason)}</span>` : ''}</div>
+        <div class="step"><span class="lbl" id="nowH">${isActive(t) || t.status === 'done' ? 'Следующий шаг' : 'Итог'}</span><span class="what">${ns.what}</span>${ns.who ? `<span class="small muted">${ns.mine ? 'Ваш ход' : 'Отвечает: ' + esc(ns.who)}</span>` : t.cancel_reason ? `<span class="small muted">Причина: ${esc(t.cancel_reason)}</span>` : ''}</div>
         ${isApplicant() ? '' : isExecutor() ? slaBox('Выполнение', s.exec) : slaBox('Реакция', s.reaction) + slaBox('Выполнение', s.exec)}
       </div>
       <ol class="steps ${t.status === 'cancelled' ? 'cancel' : ''}" aria-label="Этапы">${STEPS.map((st, i) => `<li class="${i < si ? 'past' : i === si ? 'cur' : ''}" ${i === si ? 'aria-current="step"' : ''}>${STATUS[st]}${stepAt[st] && i <= si ? `<span class="when">${esc(when(stepAt[st]))}</span>` : ''}</li>`).join('')}</ol>
@@ -494,8 +499,8 @@ export function ticketView(ctx) {
           ${t.rating ? `<div class="note info">${ic('star')}<span><b>Оценка ${t.rating} из 5.</b> ${esc(t.rating_comment)}</span></div>` : ''}
         </div></section>
 
-        <section class="panel" id="filesP" aria-labelledby="fH"><div class="ph"><h2 id="fH">Файлы <span class="count num">${files.length} из 10</span></h2>
-          ${kind && files.length < 10 ? `<label class="btn sm">${ic('paperclip', 's')}Добавить: ${KIND[kind].toLowerCase()}<input type="file" id="addFiles" accept="${ACCEPT}" multiple class="sr-only"></label>` : ''}</div>
+        <section class="panel" id="filesP" aria-labelledby="fH"><div class="ph"><h2 id="fH">Файлы <span class="count num">${files.length} из ${LIMITS.maxFilesPerTicket}</span></h2>
+          ${kind && files.length < LIMITS.maxFilesPerTicket ? `<label class="btn sm">${ic('paperclip', 's')}Добавить: ${KIND[kind].toLowerCase()}<input type="file" id="addFiles" accept="${ACCEPT}" multiple class="sr-only"></label>` : ''}</div>
           <div class="pb">${
             fgroups.length
               ? fgroups
@@ -530,7 +535,7 @@ export function ticketView(ctx) {
                 canComment(t)
                   ? `<form class="composer" id="comp" style="margin-top:14px"><label for="ctext" class="sr-only">Комментарий</label><textarea id="ctext" rows="2" maxlength="4000" placeholder="Написать комментарий">${esc(draft)}</textarea>
                 <div class="cb">${can.staff() ? '<label class="switch"><input type="checkbox" id="cint">Служебный — заявитель не увидит</label>' : ''}<span class="hint hide-m"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span><button class="btn pri sm" type="submit">${ic('send', 's')}Отправить</button></div></form>`
-                  : `<p class="hint" style="margin-top:12px">${['closed', 'cancelled'].includes(t.status) ? 'Заявка закрыта, обсуждение только для чтения.' : 'Комментировать могут заявитель, исполнитель и диспетчер.'}</p>`
+                  : `<p class="hint" style="margin-top:12px">${isTerminal(t) ? 'Заявка закрыта, обсуждение только для чтения.' : 'Комментировать могут заявитель, исполнитель и диспетчер.'}</p>`
               }`
                 : `<ol>${
                     [...t.history]
@@ -687,8 +692,8 @@ async function addFiles(t, kind, list) {
   for (const f of list) {
     const p = fileProblem(f);
     if (p) errs.push(p);
-    else if (t.attachments.length + ok.length >= 10) {
-      errs.push('Не больше 10 файлов в заявке.');
+    else if (t.attachments.length + ok.length >= LIMITS.maxFilesPerTicket) {
+      errs.push(`Не больше ${LIMITS.maxFilesPerTicket} файлов в заявке.`);
       break;
     } else ok.push(toFile(f));
   }
@@ -897,7 +902,7 @@ export function runAction(t, key) {
                 if (p) errs.push(p);
                 return !p;
               })
-              .slice(0, Math.max(0, 10 - t.attachments.length))
+              .slice(0, Math.max(0, LIMITS.maxFilesPerTicket - t.attachments.length))
               .map(toFile);
             $('#aftE', d).textContent = errs.join(' ');
             $('#aftT', d).innerHTML = files
@@ -1155,7 +1160,7 @@ export function createView(ctx) {
       <label class="field"><span>Коротко, что не так</span><input class="inp" name="title" maxlength="120" value="${esc(d.title || '')}" placeholder="${d.cat ? esc(cat(d.cat).name) : 'Например: капает кран на кухне'}"></label>
       <label class="field"><span>Подробности</span><textarea class="inp" name="desc" rows="3" maxlength="2000" placeholder="Когда началось, что уже пробовали, как попасть в помещение">${esc(d.desc || '')}</textarea></label>
       <div class="field"><span class="flabel">Фото или видео — по желанию</span>
-        <label class="drop" id="dropN">${ic('camera')}<span>Перетащите файлы сюда или <u>выберите</u></span><span class="hint">Фото и PDF до 10 МБ, видео до 100 МБ, не больше 10 файлов</span><input type="file" id="nFiles" accept="${ACCEPT}" multiple class="sr-only"></label>
+        <label class="drop" id="dropN">${ic('camera')}<span>Перетащите файлы сюда или <u>выберите</u></span><span class="hint">Фото и PDF до ${LIMITS.imageBytes / 1e6} МБ, видео до ${LIMITS.videoBytes / 1e6} МБ, не больше ${LIMITS.maxFilesPerTicket} файлов</span><input type="file" id="nFiles" accept="${ACCEPT}" multiple class="sr-only"></label>
         <div class="thumbs" id="nThumbs"></div><p class="err" id="nFileErr" role="alert"></p></div></fieldset>
     </section>
 
@@ -1217,8 +1222,8 @@ export function createView(ctx) {
         for (const x of list) {
           const p = fileProblem(x);
           if (p) errs.push(p);
-          else if (files.length >= 10) {
-            errs.push('Не больше 10 файлов.');
+          else if (files.length >= LIMITS.maxFilesPerTicket) {
+            errs.push(`Не больше ${LIMITS.maxFilesPerTicket} файлов.`);
             break;
           } else files.push(toFile(x));
         }

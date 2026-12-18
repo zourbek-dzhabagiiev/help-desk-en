@@ -16,7 +16,10 @@ import {
   dayDiff,
   dateShort,
   STATUS,
-  ACTIVE,
+  isActive,
+  ADMIN_ROLES,
+  STAFF_ROLES,
+  PICKABLE_ROLES,
   chipSt,
   dueHtml,
   can,
@@ -73,7 +76,7 @@ export function forbidden(ctx, r, msg, head = 'У вас нет доступа �
 export function mapView(ctx) {
   const q = ctx.query,
     b = q.b === 'B' ? 'B' : 'A',
-    vis = visibleTickets().filter(t => ACTIVE.includes(t.status) || t.status === 'done');
+    vis = visibleTickets().filter(t => isActive(t) || t.status === 'done');
   const floors = [...new Set(S.db.locations.filter(l => l.building === b).map(l => l.floor))].sort(
     (x, y) => y - x,
   );
@@ -529,7 +532,7 @@ export function usersView(ctx) {
   const list = S.db.users
     .filter(T[tab][1])
     .filter(u => !text || (u.name + ' ' + u.email).toLowerCase().includes(text));
-  const admin = can.manageUsers();
+  const admin = can.users();
   const stTag = {
     active: '<span class="tag ok">Активен</span>',
     pending_approval: '<span class="tag warn">Ждёт подтверждения</span>',
@@ -579,7 +582,7 @@ export function usersView(ctx) {
           (b.onclick = () => {
             const u = user(+b.dataset.u);
             const roleBody = cur =>
-              `<p class="small">${esc(u.name)}, ${esc(u.email)}</p><fieldset style="display:grid;gap:8px"><legend class="flabel">Роль</legend>${['employee', 'executor', 'admin'].map(r => `<label class="check"><input type="radio" name="r" value="${r}" ${(r === 'admin' ? cur.some(x => ['admin', 'dispatcher', 'manager'].includes(x)) : r === 'executor' ? cur.includes('executor') && !cur.some(x => ['admin', 'dispatcher', 'manager'].includes(x)) : !cur.some(x => ['executor', 'admin', 'dispatcher', 'manager'].includes(x))) ? 'checked' : ''}>${ROLES[r]}</label>`).join('')}</fieldset>`;
+              `<p class="small">${esc(u.name)}, ${esc(u.email)}</p><fieldset style="display:grid;gap:8px"><legend class="flabel">Роль</legend>${PICKABLE_ROLES.map(r => `<label class="check"><input type="radio" name="r" value="${r}" ${(r === 'admin' ? cur.some(x => ADMIN_ROLES.includes(x)) : r === 'executor' ? cur.includes('executor') && !cur.some(x => ADMIN_ROLES.includes(x)) : !cur.some(x => STAFF_ROLES.includes(x))) ? 'checked' : ''}>${ROLES[r]}</label>`).join('')}</fieldset>`;
             const pickRoles = d => $$('[name=r]:checked', d).map(c => c.value);
             if (b.dataset.ua === 'approve')
               dialog({

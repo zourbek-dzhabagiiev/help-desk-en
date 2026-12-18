@@ -1,7 +1,30 @@
 /* Ядро: состояние, права, сроки SLA, действия, диалоги, маршруты, оболочка, плавные переходы. */
 import { ROLES, ZONES, BUILDINGS, PRIORITY } from './data.js';
 import { logout as apiLogout } from './store.js';
+import {
+  STATUS_GROUP,
+  isActive,
+  isAwaitingAssignee,
+  isReadyToStart,
+  isNotStarted,
+  isWithExecutor,
+  isFinished,
+  isTerminal,
+} from './constants/statuses.js';
+import { ADMIN_ROLES } from './constants/roles.js';
+import { LIMITS, MS } from './constants/limits.js';
 export { ROLES, ZONES, BUILDINGS, PRIORITY };
+export {
+  STATUS_GROUP,
+  isActive,
+  isAwaitingAssignee,
+  isReadyToStart,
+  isNotStarted,
+  isWithExecutor,
+  isFinished,
+  isTerminal,
+};
+export { ADMIN_ROLES, LIMITS, MS };
 
 /* Данные живут на сервере (store.js), в браузере — только настройки вида и черновики. */
 const UIKEY = 'desk.ui';
@@ -74,7 +97,7 @@ const sod = d => {
   x.setHours(0, 0, 0, 0);
   return x;
 };
-export const dayDiff = iso => Math.round((sod(iso) - sod(Date.now())) / 864e5);
+export const dayDiff = iso => Math.round((sod(iso) - sod(Date.now())) / MS.day);
 export const hm = iso => {
   const d = new Date(iso);
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -88,14 +111,14 @@ export function when(iso) {
   return `${k === 0 ? 'сегодня' : k === -1 ? 'вчера' : k === 1 ? 'завтра' : dateShort(iso)}, ${hm(iso)}`;
 }
 export function ago(iso) {
-  const m = Math.round((Date.now() - Date.parse(iso)) / 60e3);
+  const m = Math.round((Date.now() - Date.parse(iso)) / MS.minute);
   if (m < 1) return 'только что';
   if (m < 60) return `${m} мин назад`;
   if (m < 24 * 60) return `${Math.floor(m / 60)} ч назад`;
   return when(iso);
 }
 export function dur(ms) {
-  const m = Math.max(1, Math.round(Math.abs(ms) / 60e3)),
+  const m = Math.max(1, Math.round(Math.abs(ms) / MS.minute)),
     d = Math.floor(m / 1440),
     h = Math.floor((m % 1440) / 60),
     mm = m % 60;
@@ -133,7 +156,6 @@ export const STATUS = {
   closed: 'Закрыта',
   cancelled: 'Отменена',
 };
-export const ACTIVE = ['new', 'assigned', 'in_progress', 'reopened'];
 export const STEPS = ['new', 'assigned', 'in_progress', 'done', 'closed'];
 export const KIND = { before: 'Фото «до»', after: 'Фото «после»', extra: 'Документы службы' };
 export const LINK_KIND = {
@@ -171,33 +193,27 @@ export function slaOf(t) {
     if (left < 0) return { state: 'over', cls: 'bad', text: `Просрочено на ${dur(left)}`, due };
     return {
       state: 'run',
-      cls: left < Math.min(3600e3, win * 0.25) ? 'warn' : 'ok',
+      cls: left < Math.min(MS.hour, win * 0.25) ? 'warn' : 'ok',
       text: `Осталось ${dur(left)}`,
       due,
     };
   };
-  const live = ACTIVE.includes(t.status);
-  const reacted = ['new', 'reopened'].includes(t.status) ? null : t.reacted_at || t.assigned_at;
+  const live = isActive(t);
+  const reacted = isAwaitingAssignee(t) ? null : t.reacted_at || t.assigned_at;
   const reStart = t.history.filter(e => e.new === 'reopened').at(-1)?.at || t.created_at;
   return {
     reaction: part(t.reaction_due_at, reacted, reStart, live && !reacted),
-    exec: part(
-      t.due_at,
-      ['done', 'closed'].includes(t.status) ? t.completed_at : null,
-      reStart,
-      live,
-    ),
+    exec: part(t.due_at, isFinished(t) ? t.completed_at : null, reStart, live),
   };
 }
-export const isOverdue = t => ACTIVE.includes(t.status) && Date.parse(t.due_at) < Date.now();
+export const isOverdue = t => isActive(t) && Date.parse(t.due_at) < Date.now();
 export const isReactOverdue = t =>
-  ['new', 'reopened'].includes(t.status) && Date.parse(t.reaction_due_at) < Date.now();
+  isAwaitingAssignee(t) && Date.parse(t.reaction_due_at) < Date.now();
 /* ближайший срок для списков: то, что сейчас горит */
 export function dueLine(t) {
   const s = slaOf(t);
-  if (['new', 'reopened'].includes(t.status) && s.reaction.state !== 'off')
-    return { ...s.reaction, k: 'Реакция' };
-  if (ACTIVE.includes(t.status)) return { ...s.exec, k: 'Выполнение' };
+  if (isAwaitingAssignee(t) && s.reaction.state !== 'off') return { ...s.reaction, k: 'Реакция' };
+  if (isActive(t)) return { ...s.exec, k: 'Выполнение' };
   if (t.status === 'done') return { cls: 'calm', text: 'Ждёт оценки', k: '' };
   if (t.status === 'closed')
     return t.completed_at
@@ -255,14 +271,14 @@ export function nextStep(t) {
 /* ---------- права ---------- */
 export const has = (...r) => !!S.me && r.some(x => S.me.roles.includes(x));
 export function primaryRole(u = S.me) {
-  for (const r of ['admin', 'dispatcher', 'manager', 'executor', 'employee', 'guest'])
+  for (const r of [...ADMIN_ROLES, 'executor', 'employee', 'guest'])
     if (u?.roles.includes(r)) return r;
   return 'guest';
 }
 /* По ТЗ три роли: заявитель (employee), исполнитель (executor), администратор (admin).
    Заявитель только подаёт заявки и видит свои; исполнитель видит назначенные ему;
    администратор видит всё, но заявки не создаёт. */
-export const isAdmin = () => has('admin', 'dispatcher', 'manager');
+export const isAdmin = () => has(...ADMIN_ROLES);
 export const isExecutor = () => !isAdmin() && has('executor');
 export const isApplicant = () => !isAdmin() && !isExecutor();
 export const can = {
@@ -270,7 +286,6 @@ export const can = {
   assign: () => isAdmin(),
   reports: () => isAdmin(),
   users: () => isAdmin(),
-  manageUsers: () => isAdmin(),
   allTickets: () => isAdmin(),
   staff: () => isAdmin() || isExecutor(),
   priority: () => isAdmin(),
@@ -289,10 +304,10 @@ export function actionsFor(t) {
   if (!isAdmin()) return [];
   const st = t.status,
     A = [];
-  if (['new', 'reopened'].includes(st))
+  if (isAwaitingAssignee(t))
     A.push({ key: 'assign', label: 'Назначить исполнителя', icon: 'user-plus', primary: true });
   if (st === 'assigned') A.push({ key: 'assign', label: 'Переназначить', icon: 'user-plus' });
-  if (t.assignee && ['assigned', 'reopened'].includes(st))
+  if (t.assignee && isReadyToStart(t))
     A.push({ key: 'start', label: 'Взять в работу', icon: 'play', primary: true });
   if (st === 'in_progress')
     A.push({ key: 'complete', label: 'Завершить работы', icon: 'check', primary: true });
@@ -300,33 +315,30 @@ export function actionsFor(t) {
     A.push({ key: 'confirm', label: 'Принять и оценить', icon: 'star', primary: true });
   if (st === 'done' && t.reopen_count < 1)
     A.push({ key: 'reopen', label: 'Переоткрыть', icon: 'rotate-ccw' });
-  if (t.assignee && ['assigned', 'in_progress'].includes(st))
+  if (t.assignee && isWithExecutor(t))
     A.push({ key: 'reject', label: 'Отказаться от заявки', icon: 'arrow-left' });
-  if (ACTIVE.includes(st)) A.push({ key: 'edit', label: 'Изменить заявку', icon: 'pencil' });
+  if (isActive(t)) A.push({ key: 'edit', label: 'Изменить заявку', icon: 'pencil' });
   A.push({ key: 'link', label: 'Связать с заявкой', icon: 'link' });
-  if (ACTIVE.includes(st))
-    A.push({ key: 'cancel', label: 'Отменить заявку', icon: 'ban', danger: true });
+  if (isActive(t)) A.push({ key: 'cancel', label: 'Отменить заявку', icon: 'ban', danger: true });
   return A;
 }
 export const canComment = t =>
-  !['closed', 'cancelled'].includes(t.status) &&
-  (isAdmin() || t.assignee === S.me.id || t.applicant === S.me.id);
+  !isTerminal(t) && (isAdmin() || t.assignee === S.me.id || t.applicant === S.me.id);
 
 /* Кнопки-прямоугольники исполнителя: Новая → В работе → Готово, и Отмена.
    «Новая» — заявка назначена, но ещё не начата. */
 export const EXEC_STEPS = [
-  { key: 'assigned', label: 'Новая', icon: 'inbox', of: ['assigned', 'reopened'] },
+  { key: 'assigned', label: 'Новая', icon: 'inbox', of: STATUS_GROUP.readyToStart },
   { key: 'in_progress', label: 'В работе', icon: 'play', of: ['in_progress'] },
-  { key: 'done', label: 'Готово', icon: 'check', of: ['done', 'closed'] },
+  { key: 'done', label: 'Готово', icon: 'check', of: STATUS_GROUP.finished },
   { key: 'cancelled', label: 'Отмена', icon: 'ban', of: ['cancelled'] },
 ];
 /* какое действие запускает нажатие на кнопку статуса, или null, если сейчас нельзя */
 export function execMove(t, key) {
   if (!isExecutor() || t.assignee !== S.me.id) return null;
-  const st = t.status;
-  if (key === 'in_progress' && ['assigned', 'reopened'].includes(st)) return 'start';
-  if (key === 'done' && st === 'in_progress') return 'complete';
-  if (key === 'cancelled' && ['assigned', 'in_progress'].includes(st)) return 'exec_cancel';
+  if (key === 'in_progress' && isReadyToStart(t)) return 'start';
+  if (key === 'done' && t.status === 'in_progress') return 'complete';
+  if (key === 'cancelled' && isWithExecutor(t)) return 'exec_cancel';
   return null;
 }
 export function execSteps(t, { compact = false } = {}) {
@@ -341,15 +353,10 @@ export function execSteps(t, { compact = false } = {}) {
 export function uploadKind(t) {
   const st = t.status,
     me = S.me.id;
-  if (['closed', 'cancelled'].includes(st)) return null;
-  if (isAdmin())
-    return st === 'in_progress'
-      ? 'after'
-      : ['new', 'assigned', 'reopened'].includes(st)
-        ? 'before'
-        : 'extra';
+  if (isTerminal(t)) return null;
+  if (isAdmin()) return st === 'in_progress' ? 'after' : isNotStarted(t) ? 'before' : 'extra';
   if (t.assignee === me && st === 'in_progress') return 'after';
-  if (t.applicant === me && ['new', 'assigned', 'reopened'].includes(st)) return 'before';
+  if (t.applicant === me && isNotStarted(t)) return 'before';
   if (has('dispatcher')) return 'extra';
   return null;
 }
@@ -361,7 +368,8 @@ export function fileProblem(f) {
   const video = f.type.startsWith('video/');
   if (!ACCEPT.split(',').includes(f.type))
     return `«${f.name}»: такой формат не принимаем. Подойдут фото, PDF или видео MP4, MOV, WebM.`;
-  if (f.size > (video ? 100e6 : 10e6)) return `«${f.name}» больше ${video ? '100' : '10'} МБ.`;
+  const maxBytes = video ? LIMITS.videoBytes : LIMITS.imageBytes;
+  if (f.size > maxBytes) return `«${f.name}» больше ${maxBytes / 1e6} МБ.`;
   return '';
 }
 export const toFile = f => ({

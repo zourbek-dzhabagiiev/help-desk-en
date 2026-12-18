@@ -3,6 +3,8 @@
    после ответа кэш обновляется из ответа сервера и экран перерисовывается. */
 import { api, all, blob, tokens, setOnExpired, ApiError } from './api.js';
 import { S, STATUS, rerender, go, toast } from './core.js';
+import { ADMIN_ROLES, MANAGED_ROLES } from './constants/roles.js';
+import { MS } from './constants/limits.js';
 
 export { ApiError };
 
@@ -266,7 +268,7 @@ function changed(key, data) {
 }
 
 export async function ensureRefs(force = false) {
-  if (!force && fresh('refs', 10 * 60e3)) return;
+  if (!force && fresh('refs', 10 * MS.minute)) return;
   const [cats, locs] = await Promise.all([all('/categories/'), all('/locations/')]);
   changed('refs', [cats, locs]);
   S.db.categories = [
@@ -278,13 +280,13 @@ export async function ensureRefs(force = false) {
 }
 
 export async function ensureUsers(force = false) {
-  if (!isStaffViewer() || (!force && fresh('users', 60e3))) return;
+  if (!isStaffViewer() || (!force && fresh('users', MS.minute))) return;
   const list = await all('/users/');
   changed('users', list);
   for (const u of list) upUser(u);
   loaded.set('users', Date.now());
 }
-const isStaffViewer = () => S.me?.roles.some(r => ['admin', 'dispatcher', 'manager'].includes(r));
+const isStaffViewer = () => S.me?.roles.some(r => ADMIN_ROLES.includes(r));
 
 /* Все доступные роли заявки. Бэкенд сам ограничивает видимость по роли. */
 let ticketsInFlight = null;
@@ -477,7 +479,6 @@ export const profile = {
     }).then(loadPrefs),
 };
 
-const ROLE_SET = ['employee', 'executor', 'admin'];
 export const users = {
   approve: (u, role) =>
     api(`/users/${u.id}/approve/`, { method: 'POST', body: { role } }).then(upUser),
@@ -488,7 +489,7 @@ export const users = {
     if (!u.roles.includes(role))
       last = await api(`/users/${u.id}/roles/`, { method: 'POST', body: { role } });
     for (const r of u.roles)
-      if (r !== role && r !== 'employee' && ROLE_SET.concat(['dispatcher', 'manager']).includes(r))
+      if (r !== role && r !== 'employee' && MANAGED_ROLES.includes(r))
         last = await api(`/users/${u.id}/roles/${r}/`, { method: 'DELETE' });
     if (
       role !== 'employee' &&
@@ -505,7 +506,7 @@ export const users = {
 export function reportPeriod(q) {
   const p = ['7', '30', '90', 'all'].includes(q.p) ? q.p : '30';
   if (p === 'all') return {};
-  const d = new Date(Date.now() - (+p - 1) * 864e5);
+  const d = new Date(Date.now() - (+p - 1) * MS.day);
   return { date_from: d.toLocaleDateString('sv-SE') };
 }
 
