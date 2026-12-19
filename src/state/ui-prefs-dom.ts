@@ -26,9 +26,9 @@ export function paintTheme(theme: UiPrefs['theme']): void {
   document.documentElement.dataset.theme = theme;
 }
 
-export function paintMotion(motion: UiPrefs['motion']): void {
+export function paintMotion(still: boolean): void {
   const root = document.documentElement;
-  root.classList.toggle('still', motion === 'off');
+  root.classList.toggle('still', still);
   root.classList.toggle('lite', isLowPower());
 }
 

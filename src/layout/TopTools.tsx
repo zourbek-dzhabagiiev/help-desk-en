@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '@/components/Icon';
+import { centerOf } from '@/motion/reveal';
 import { can } from '@/domain/permissions';
 import type { Me } from '@/domain/types';
 import { useUnreadCount } from '@/state/queries/notifications';
@@ -16,7 +17,7 @@ export function ThemeToggle() {
       className="ibtn theme-toggle"
       aria-label={label}
       title={label}
-      onClick={toggleTheme}
+      onClick={e => toggleTheme(centerOf(e.currentTarget))}
     >
       <Icon name={light ? 'moon' : 'sun'} />
     </button>

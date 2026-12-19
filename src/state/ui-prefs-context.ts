@@ -1,10 +1,12 @@
 import { createContext, useContext } from 'react';
+import type { Point } from '@/motion/reveal';
 import type { Background, DraftValue, Theme, UiPrefs } from './ui-prefs-storage';
 
 export interface UiPrefsValue {
   prefs: UiPrefs;
-  setTheme: (theme: Theme) => void;
-  toggleTheme: () => void;
+  /* origin — откуда раскрывается новая тема; без него круг растёт из правого верхнего угла */
+  setTheme: (theme: Theme, origin?: Point) => void;
+  toggleTheme: (origin?: Point) => void;
   setBackground: (bg: Background) => void;
   setTransparency: (value: number) => void;
   setMotion: (on: boolean) => void;

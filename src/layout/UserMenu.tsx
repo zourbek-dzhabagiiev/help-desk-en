@@ -30,7 +30,7 @@ export function UserMenu({ me, anchor, onClose }: UserMenuProps) {
           {
             label: light ? 'Тёмная тема' : 'Светлая тема',
             icon: light ? ('moon' as const) : ('sun' as const),
-            onSelect: toggleTheme,
+            onSelect: () => toggleTheme(),
           },
         ]
       : []),
