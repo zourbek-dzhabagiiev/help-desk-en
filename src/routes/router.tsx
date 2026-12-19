@@ -11,6 +11,7 @@ import { CreateTicketScreen } from '@/features/tickets/create/CreateTicketScreen
 import { TicketScreen } from '@/features/tickets/detail/TicketScreen';
 import { TicketsScreen } from '@/features/tickets/list/TicketsScreen';
 import { UsersScreen } from '@/features/users/UsersScreen';
+import { animateRouter } from '@/motion/router-motion';
 import { NotFound, RouteError } from '@/layout/states';
 import { HomeGate, ProtectedShell, PublicGate, RoleGuard } from './guards';
 import { specFor, type RoutePath } from './table';
@@ -59,4 +60,4 @@ export const routes: RouteObject[] = [
   },
 ];
 
-export const createRouter = () => createHashRouter(routes);
+export const createRouter = () => animateRouter(createHashRouter(routes));

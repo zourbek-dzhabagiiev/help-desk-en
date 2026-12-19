@@ -3,6 +3,7 @@ import { COUNT_DURATION, countTarget, countValue } from '../count';
 import { flipStep, rememberBox, takeBox } from '../flip';
 import { canAnimate, canTransition, isStill, type MotionEnv } from '../policy';
 import { revealRadius } from '../reveal';
+import { changesScreen } from '../screen-change';
 
 const env = (patch: Partial<MotionEnv> = {}): MotionEnv => ({
   still: false,
@@ -77,5 +78,15 @@ describe('круг смены темы', () => {
     expect(revealRadius({ x: 0, y: 0 }, 300, 400)).toBe(500);
     expect(revealRadius({ x: 300, y: 400 }, 300, 400)).toBe(500);
     expect(revealRadius({ x: 150, y: 200 }, 300, 400)).toBe(250);
+  });
+});
+
+describe('какие переходы плавные', () => {
+  it('смена экрана — да, смена вкладки или фильтра в адресе — нет', () => {
+    expect(changesScreen('/tickets', '/map')).toBe(true);
+    expect(changesScreen('/tickets', { pathname: '/t/5' })).toBe(true);
+    expect(changesScreen('/map', '/map?b=B')).toBe(false);
+    expect(changesScreen('/map', '?b=B')).toBe(false);
+    expect(changesScreen('/tickets', { search: '?q=1' })).toBe(false);
   });
 });
