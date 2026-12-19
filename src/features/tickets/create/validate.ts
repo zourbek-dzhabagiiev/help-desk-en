@@ -1,4 +1,5 @@
 import { plural } from '@/domain/format';
+import type { NewDraft } from './draft';
 
 export const MIN_TITLE = 5;
 
@@ -59,3 +60,19 @@ export function invalidSummary(errors: FormErrors): string {
   const n = Object.keys(errors).length;
   return `Проверьте форму: ${n} ${plural(n, 'поле', 'поля', 'полей')} с ошибкой`;
 }
+
+const FIELD_OF_KEY: Partial<Record<keyof NewDraft, FieldName>> = {
+  root: 'category',
+  cat: 'category',
+  b: 'location',
+  f: 'location',
+  loc: 'location',
+  detail: 'detail',
+  title: 'title',
+  desc: 'description',
+};
+
+/* Поля формы, которых коснулась правка: их ошибки после правки больше не актуальны */
+export const touchedFields = (patch: Partial<NewDraft>): FieldName[] => [
+  ...new Set((Object.keys(patch) as (keyof NewDraft)[]).flatMap(k => FIELD_OF_KEY[k] ?? [])),
+];

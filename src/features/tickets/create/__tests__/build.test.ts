@@ -8,13 +8,11 @@ import { slaSummary } from '../urgency';
 import { draftOf } from './fixtures';
 
 describe('сборка заявки', () => {
-  const ready = draftOf({
+  const ready = {
+    ...draftOf({ title: ' Течёт кран ', desc: ' Давно ', detail: ' у окна ' }),
     cat: 11,
     loc: 3,
-    title: ' Течёт кран ',
-    desc: ' Давно ',
-    detail: ' у окна ',
-  });
+  };
 
   it('готовность требует категорию и помещение', () => {
     expect(isReady(ready)).toBe(true);

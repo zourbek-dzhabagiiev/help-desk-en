@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { firstInvalid, invalidSummary, resolveTitle, validate, type FormInput } from '../validate';
+import {
+  firstInvalid,
+  invalidSummary,
+  resolveTitle,
+  touchedFields,
+  validate,
+  type FormInput,
+} from '../validate';
 
 const ok: FormInput = {
   category: 11,
@@ -59,5 +66,13 @@ describe('вспомогательные', () => {
     expect(
       invalidSummary({ title: 'a', location: 'b', category: 'c', description: 'd', detail: 'e' }),
     ).toContain('5 полей');
+  });
+});
+
+describe('правка поля', () => {
+  it('сбрасывает ошибки только тех полей, которых коснулась', () => {
+    expect(touchedFields({ root: 1, cat: null })).toEqual(['category']);
+    expect(touchedFields({ b: 'B', f: null, loc: null })).toEqual(['location']);
+    expect(touchedFields({ desc: 'а', prio: 'low' })).toEqual(['description']);
   });
 });

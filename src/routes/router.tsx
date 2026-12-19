@@ -7,7 +7,7 @@ import { MapScreen } from '@/features/map/MapScreen';
 import { NotificationsScreen } from '@/features/notifications/NotificationsScreen';
 import { ProfileScreen } from '@/features/profile/ProfileScreen';
 import { ReportsScreen } from '@/features/reports/ReportsScreen';
-import { CreateTicketScreen } from '@/features/tickets/CreateTicketScreen';
+import { CreateTicketScreen } from '@/features/tickets/create/CreateTicketScreen';
 import { TicketScreen } from '@/features/tickets/detail/TicketScreen';
 import { TicketsScreen } from '@/features/tickets/list/TicketsScreen';
 import { UsersScreen } from '@/features/users/UsersScreen';
