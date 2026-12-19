@@ -1443,6 +1443,10 @@ select.inp optgroup {
 .rowi:hover {
   background: var(--fill);
 }
+.rowi-main {
+  display: grid;
+  gap: 2px;
+}
 .rowi .t {
   font-weight: 600;
   line-height: 1.35;

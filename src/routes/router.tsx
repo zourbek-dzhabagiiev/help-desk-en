@@ -8,7 +8,7 @@ import { NotificationsScreen } from '@/features/notifications/NotificationsScree
 import { ProfileScreen } from '@/features/profile/ProfileScreen';
 import { ReportsScreen } from '@/features/reports/ReportsScreen';
 import { CreateTicketScreen } from '@/features/tickets/CreateTicketScreen';
-import { TicketScreen } from '@/features/tickets/TicketScreen';
+import { TicketScreen } from '@/features/tickets/detail/TicketScreen';
 import { TicketsScreen } from '@/features/tickets/list/TicketsScreen';
 import { UsersScreen } from '@/features/users/UsersScreen';
 import { NotFound, RouteError } from '@/layout/states';
