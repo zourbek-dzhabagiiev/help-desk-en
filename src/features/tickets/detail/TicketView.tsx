@@ -7,8 +7,10 @@ import { useDirectory } from '@/state/queries/directory';
 import type { Refs } from '@/state/queries/refs-data';
 import { useTickets } from '@/state/queries/tickets';
 import { DescriptionPanel } from './DescriptionPanel';
+import { DiscussionPanel } from './discussion/DiscussionPanel';
 import { DetailsPanel } from './DetailsPanel';
 import { ExecPanel } from './ExecPanel';
+import { FilesPanel } from './files/FilesPanel';
 import { LinksPanel } from './LinksPanel';
 import { NextStepPanel } from './NextStepPanel';
 import { TicketActions } from './TicketActions';
@@ -42,7 +44,8 @@ export function TicketView({ ticket: t, me, refs }: TicketViewProps) {
       <div className="grid g2">
         <div className="stack">
           <DescriptionPanel ticket={t} />
-          {/* Здесь будут файлы и вкладки «Обсуждение» и «Журнал» */}
+          <FilesPanel ticket={t} me={me} />
+          <DiscussionPanel ticket={t} me={me} />
         </div>
         <aside className="stack" aria-label="Подробности">
           <DetailsPanel ticket={t} me={me} refs={refs} findUser={findUser} />
