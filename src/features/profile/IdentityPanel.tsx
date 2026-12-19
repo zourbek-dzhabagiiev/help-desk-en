@@ -9,7 +9,7 @@ import { useProfileForm } from './use-profile-form';
 function ProfileForm({ me }: { me: Me }) {
   const form = useProfileForm(me);
   return (
-    <form className="fgrid" noValidate onSubmit={form.submit}>
+    <form className="fgrid" style={{ alignItems: 'start' }} noValidate onSubmit={form.submit}>
       <Field label="Имя и фамилия" className="full" error={form.errors.name}>
         {control => (
           <input

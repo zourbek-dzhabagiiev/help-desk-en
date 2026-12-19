@@ -45,7 +45,7 @@ export function NotifyPanel({ me }: { me: Me }) {
       className="panel pad"
       id="notify"
       aria-labelledby="nH"
-      style={{ display: 'grid', gap: 14 }}
+      style={{ display: 'grid', gap: 14, scrollMarginTop: 90 }}
     >
       <h2 id="nH" style={{ fontSize: 15 }}>
         {staff ? 'Уведомления на почту' : 'Выход'}
