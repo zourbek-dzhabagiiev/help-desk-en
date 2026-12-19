@@ -194,9 +194,7 @@ export interface NotificationPrefsDto {
 }
 
 /* ---------- отчёты ---------- */
-export interface ReportQuery {
-  date_from?: string;
-}
+export type ReportQuery = { date_from?: string };
 
 export interface ReportsDto {
   summary: ReportSummary;
