@@ -1,27 +1,58 @@
 import { Icon } from '@/components/Icon';
+import { Menu, type MenuEntry } from '@/components/Menu';
 import type { IconName } from '@/components/icon-names';
 import { useToast } from '@/components/toast-context';
 import type { TicketAction } from '@/domain/actions';
+import { useMenuAnchor } from '@/hooks/use-menu-anchor';
+import { MobileBar } from '@/layout/MobileBar';
+import type { TicketActionsControl } from '../actions/use-ticket-actions';
+import { ActionButton } from './ActionButton';
 import { splitActions } from './ticket-view';
 
 interface TicketActionsProps {
   actions: readonly TicketAction[];
+  control: TicketActionsControl;
 }
 
-/* Кнопки справа от заголовка. Скопировать ссылку можно сразу; сами действия
-   неактивны, пока к ним не подключены диалоги */
-export function TicketActions({ actions }: TicketActionsProps) {
-  const toast = useToast();
-  const { primary, rest } = splitActions(actions);
+/* Опасные действия отделяются от остальных чертой */
+function menuItems(rest: readonly TicketAction[], run: TicketActionsControl['run']): MenuEntry[] {
+  return rest.flatMap<MenuEntry>((a, i) => {
+    const item: MenuEntry = {
+      label: a.label,
+      icon: a.icon as IconName,
+      danger: a.danger,
+      onSelect: () => run(a.key),
+    };
+    return a.danger && i > 0 ? ['separator', item] : [item];
+  });
+}
 
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(location.href);
-      toast('Ссылка скопирована');
-    } catch {
-      toast(location.href);
-    }
+function useCopyLink(): () => void {
+  const toast = useToast();
+  return () => {
+    navigator.clipboard.writeText(location.href).then(
+      () => toast('Ссылка скопирована'),
+      () => toast(location.href),
+    );
   };
+}
+
+/* Кнопки справа от заголовка: ссылка, главные действия и меню «Ещё» */
+export function TicketActions({ actions, control }: TicketActionsProps) {
+  const copyLink = useCopyLink();
+  const { anchor, toggle, close } = useMenuAnchor();
+  const { primary, rest } = splitActions(actions);
+  const busy = control.busyKey !== null;
+
+  const buttons = primary.map(a => (
+    <ActionButton
+      key={`${a.key}-${a.label}`}
+      action={a}
+      busy={control.busyKey === a.key}
+      disabled={busy}
+      onRun={() => control.run(a.key)}
+    />
+  ));
 
   return (
     <>
@@ -29,27 +60,26 @@ export function TicketActions({ actions }: TicketActionsProps) {
         type="button"
         className="ibtn glass"
         aria-label="Скопировать ссылку на заявку"
-        onClick={() => void copyLink()}
+        onClick={copyLink}
       >
         <Icon name="link" />
       </button>
-      {primary.map(a => (
-        <button
-          key={`${a.key}-${a.label}`}
-          type="button"
-          className={`btn ${a.danger ? 'danger' : 'pri'}`}
-          disabled
-        >
-          <Icon name={a.icon as IconName} />
-          {a.label}
-        </button>
-      ))}
+      {buttons}
       {rest.length > 0 && (
-        <button type="button" className="btn" aria-haspopup="menu" disabled>
+        <button
+          type="button"
+          className="btn"
+          aria-haspopup="menu"
+          aria-expanded={anchor !== null}
+          disabled={busy}
+          onClick={toggle}
+        >
           <Icon name="ellipsis" />
           Ещё
         </button>
       )}
+      {anchor && <Menu anchor={anchor} items={menuItems(rest, control.run)} onClose={close} />}
+      {primary.length > 0 && <MobileBar>{buttons}</MobileBar>}
     </>
   );
 }

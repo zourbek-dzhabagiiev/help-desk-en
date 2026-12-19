@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Icon } from '@/components/Icon';
 import { Panel } from '@/components/Panel';
 import { StatusChip } from '@/components/StatusChip';
 import { LINK_KIND } from '@/domain/constants/tickets';
@@ -8,12 +9,21 @@ interface LinksPanelProps {
   ticket: Ticket;
   /* Заявки из списка: по ним показываем название и статус связанной заявки */
   known: readonly Ticket[];
+  onLink: () => void;
 }
 
-/* Видна только администратору; кнопка «Связать» появится вместе с диалогом связывания */
-export function LinksPanel({ ticket, known }: LinksPanelProps) {
+/* Видна только администратору */
+export function LinksPanel({ ticket, known, onLink }: LinksPanelProps) {
   return (
-    <Panel title="Связанные заявки">
+    <Panel
+      title="Связанные заявки"
+      action={
+        <button type="button" className="btn sm" onClick={onLink}>
+          <Icon name="link" size="s" />
+          Связать
+        </button>
+      }
+    >
       <div className="rows">
         {ticket.links.length === 0 && <p className="pb small muted">Связей нет.</p>}
         {ticket.links.map(link => {

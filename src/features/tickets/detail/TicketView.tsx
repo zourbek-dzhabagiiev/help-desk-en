@@ -2,6 +2,8 @@ import { actionsFor } from '@/domain/actions';
 import { isAdmin } from '@/domain/permissions';
 import type { Me, Ticket, UserId } from '@/domain/types';
 import { Page } from '@/layout/Page';
+import { ActionDialog } from '../actions/ActionDialog';
+import { useTicketActions } from '../actions/use-ticket-actions';
 import { findUser as lookupUser } from '@/state/directory';
 import { useDirectory } from '@/state/queries/directory';
 import type { Refs } from '@/state/queries/refs-data';
@@ -26,6 +28,7 @@ interface TicketViewProps {
 export function TicketView({ ticket: t, me, refs }: TicketViewProps) {
   const directory = useDirectory();
   const known = useTickets().data ?? [];
+  const control = useTicketActions(t);
   const findUser = (id: UserId | null) => lookupUser(directory, id);
 
   return (
@@ -36,7 +39,7 @@ export function TicketView({ ticket: t, me, refs }: TicketViewProps) {
         { label: 'Заявки', to: '/tickets' },
         { label: t.number, num: true },
       ]}
-      action={<TicketActions actions={actionsFor(t, me)} />}
+      action={<TicketActions actions={actionsFor(t, me)} control={control} />}
     >
       <TicketMeta ticket={t} me={me} refs={refs} />
       {showsExecPanel(t, me) && <ExecPanel ticket={t} me={me} />}
@@ -49,9 +52,20 @@ export function TicketView({ ticket: t, me, refs }: TicketViewProps) {
         </div>
         <aside className="stack" aria-label="Подробности">
           <DetailsPanel ticket={t} me={me} refs={refs} findUser={findUser} />
-          {isAdmin(me) && <LinksPanel ticket={t} known={known} />}
+          {isAdmin(me) && (
+            <LinksPanel ticket={t} known={known} onLink={() => control.run('link')} />
+          )}
         </aside>
       </div>
+      {control.dialog && (
+        <ActionDialog
+          action={control.dialog}
+          ticket={t}
+          me={me}
+          refs={refs}
+          onClose={control.closeDialog}
+        />
+      )}
     </Page>
   );
 }
