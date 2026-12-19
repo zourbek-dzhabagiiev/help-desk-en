@@ -1212,6 +1212,18 @@ select.inp optgroup {
   outline-offset: -2px;
 }
 
+@media (max-width: 420px) {
+  .seg {
+    max-width: 100%;
+  }
+  .seg > a,
+  .seg > label,
+  .seg > button {
+    padding: 0 6px;
+    font-size: 14px;
+  }
+}
+
 /* вкладки-подборки */
 .tabs {
   display: inline-flex;
