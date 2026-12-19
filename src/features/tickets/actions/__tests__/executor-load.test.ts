@@ -38,8 +38,9 @@ describe('загрузка исполнителей', () => {
   });
 
   it('подпись нагрузки склоняет слова и добавляет просрочки', () => {
-    const [free, busy] = executorLoad(users, tickets);
-    expect(loadText(free!)).toBe('1 в работе, 0 ждут начала');
-    expect(loadText(busy!)).toBe('1 в работе, 1 ждёт начала, 1 просрочено');
+    expect(executorLoad(users, tickets).map(loadText)).toEqual([
+      '1 в работе, 0 ждут начала',
+      '1 в работе, 1 ждёт начала, 1 просрочено',
+    ]);
   });
 });
