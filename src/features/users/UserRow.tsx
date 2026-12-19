@@ -28,6 +28,7 @@ function RowActions({
     return (
       <button type="button" className="btn sm pri" onClick={() => onAction('approve')}>
         Подтвердить
+        <span className="sr-only"> {user.name}</span>
       </button>
     );
   if (user.status === 'blocked' && actions)
@@ -36,10 +37,10 @@ function RowActions({
   return (
     <>
       <button type="button" className="btn sm" onClick={() => onAction('roles')}>
-        Роли
+        Роли<span className="sr-only"> {user.name}</span>
       </button>{' '}
       <button type="button" className="btn sm danger" onClick={() => onAction('block')}>
-        Заблокировать
+        Заблокировать<span className="sr-only"> {user.name}</span>
       </button>
     </>
   );

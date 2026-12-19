@@ -31,6 +31,7 @@ export function QueuePanel({ tickets, onAssign, ...ctx }: QueuePanelProps) {
                 <button type="button" className="btn sm" onClick={() => onAssign(t)}>
                   <Icon name="user-plus" size="s" />
                   Назначить
+                  <span className="sr-only"> {t.number}</span>
                 </button>
               }
             />

@@ -18,7 +18,7 @@ export function PendingPanel({ users }: { users: readonly User[] }) {
             </span>
             <span className="r">
               <Link className="btn sm" to="/users?tab=pending">
-                Открыть
+                Открыть<span className="sr-only"> заявку {u.name}</span>
               </Link>
             </span>
           </div>
