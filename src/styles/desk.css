@@ -2685,6 +2685,9 @@ button.file:hover .th {
   padding: 52px 24px;
   text-align: center;
 }
+.state.compact {
+  padding: 24px;
+}
 .state > .ic {
   width: 52px;
   height: 52px;
