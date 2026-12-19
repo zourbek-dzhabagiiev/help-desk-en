@@ -14,7 +14,6 @@ interface MeButtonProps {
 
 export function MeButton({ me, variant }: MeButtonProps) {
   const { anchor, toggle, close } = useMenuAnchor();
-  const label = `${me.name} — профиль и настройки`;
   return (
     <>
       <button
@@ -22,11 +21,12 @@ export function MeButton({ me, variant }: MeButtonProps) {
         className={variant === 'card' ? 'me-card me-btn' : 'me-mini me-btn'}
         aria-haspopup="menu"
         aria-expanded={anchor !== null}
-        aria-label={variant === 'mini' ? label : undefined}
         onClick={toggle}
       >
         <Avatar name={me.name} />
-        {variant === 'card' && (
+        {variant === 'mini' ? (
+          <span className="sr-only">{me.name}, профиль и настройки</span>
+        ) : (
           <>
             <span className="me-t">
               <b>{me.name}</b>
