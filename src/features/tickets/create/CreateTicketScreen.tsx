@@ -20,6 +20,8 @@ export function CreateTicketScreen() {
   const doneId = parseTicketId(params.get('done') ?? undefined);
   const done = useTicket(doneId);
 
+  const prefillRoom = parseTicketId(params.get('loc') ?? undefined);
+
   if (!me) return null;
   if (doneId !== null && done.data) {
     return (
@@ -54,11 +56,7 @@ export function CreateTicketScreen() {
   }
   return (
     <Page title={TITLE} sub="Черновик сохраняется, пока вы заполняете.">
-      <CreateForm
-        me={me}
-        refs={refs.data}
-        prefillRoom={parseTicketId(params.get('loc') ?? undefined)}
-      />
+      <CreateForm me={me} refs={refs.data} prefillRoom={prefillRoom} />
     </Page>
   );
 }
