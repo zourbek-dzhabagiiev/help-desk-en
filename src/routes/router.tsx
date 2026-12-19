@@ -9,7 +9,7 @@ import { ProfileScreen } from '@/features/profile/ProfileScreen';
 import { ReportsScreen } from '@/features/reports/ReportsScreen';
 import { CreateTicketScreen } from '@/features/tickets/CreateTicketScreen';
 import { TicketScreen } from '@/features/tickets/TicketScreen';
-import { TicketsScreen } from '@/features/tickets/TicketsScreen';
+import { TicketsScreen } from '@/features/tickets/list/TicketsScreen';
 import { UsersScreen } from '@/features/users/UsersScreen';
 import { NotFound, RouteError } from '@/layout/states';
 import { HomeGate, ProtectedShell, PublicGate, RoleGuard } from './guards';
