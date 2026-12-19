@@ -79,3 +79,7 @@ export const ICON_NAMES = [
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
+
+/* Имя значка приходит с сервера строкой: неизвестное заменяем запасным */
+export const iconNameOr = (name: string | undefined, fallback: IconName): IconName =>
+  ICON_NAMES.find(n => n === name) ?? fallback;
