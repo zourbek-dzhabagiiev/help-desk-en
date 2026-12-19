@@ -5,7 +5,7 @@ import type { Role } from '../constants/roles';
 import legacy from './actions.legacy.json';
 import { makeMe, makeTicket } from './factories';
 
-/* Снимок результатов таблицы ACTIONS из legacy/js/constants/actions.js
+/* Снимок результатов таблицы ACTIONS из прежней версии приложения
    на всех сочетаниях роли, статуса, исполнителя, числа переоткрытий и авторства заявки. */
 const snapshot: Record<string, string[]> = legacy;
 
