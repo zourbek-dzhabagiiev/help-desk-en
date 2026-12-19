@@ -3,12 +3,13 @@ import type { Location } from '@/domain/types';
 import { useUiPrefs } from '@/state/ui-prefs-context';
 import { DRAFT_KEY, isEmptyDraft, parseDraft, type NewDraft } from './draft';
 import { withRoom } from './place';
+import { applyPrefill } from './prefill';
 
 const SAVE_DELAY_MS = 300;
 
 /* Форма создания заявки и её черновик в ui-prefs. Правки копятся в состоянии и пишутся
    с задержкой, а при уходе с экрана досохраняются. Помещение из адреса или с карты
-   подставляется один раз при открытии и тоже попадает в черновик. */
+   подставляется при открытии и при каждой смене `?loc=`, и тоже попадает в черновик. */
 export function useNewDraft(locations: readonly Location[], prefillRoom: number | null) {
   const { prefs, setDraft, clearDraft } = useUiPrefs();
   const [draft, setLocal] = useState(() =>
@@ -19,6 +20,7 @@ export function useNewDraft(locations: readonly Location[], prefillRoom: number 
   const save = useRef({ setDraft, clearDraft });
   const latest = useRef(draft);
   const dirty = useRef(prefillRoom !== null);
+  const appliedRoom = useRef(prefillRoom);
   useEffect(() => {
     save.current = { setDraft, clearDraft };
   });
@@ -36,6 +38,14 @@ export function useNewDraft(locations: readonly Location[], prefillRoom: number 
     return () => clearTimeout(timer);
   }, [draft]);
   useEffect(() => flush, []);
+
+  useEffect(() => {
+    const next = applyPrefill(latest.current, locations, appliedRoom.current, prefillRoom);
+    appliedRoom.current = next.applied;
+    if (next.draft === latest.current) return;
+    dirty.current = true;
+    setLocal(next.draft);
+  }, [prefillRoom, locations]);
 
   const patch = (change: Partial<NewDraft>) => {
     dirty.current = true;
