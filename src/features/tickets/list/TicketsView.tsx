@@ -6,10 +6,10 @@ import { Page } from '@/layout/Page';
 import { useDirectory } from '@/state/queries/directory';
 import type { Refs } from '@/state/queries/refs-data';
 import { useUsers } from '@/state/queries/users';
-import { ExecMoveDialog } from './ExecMoveDialog';
+import { ExecMoveDialog } from '../exec/ExecMoveDialog';
 import { FiltersPanel } from './FiltersPanel';
 import { ListBody } from './ListBody';
-import { useExecMoves } from './use-exec-moves';
+import { useExecMoves } from '../exec/use-exec-moves';
 import { useTicketList } from './use-ticket-list';
 
 interface TicketsViewProps {

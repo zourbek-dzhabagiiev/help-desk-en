@@ -9,7 +9,7 @@ import type { Me, Ticket } from '@/domain/types';
 import type { Refs } from '@/state/queries/refs-data';
 import type { ListColumns } from './columns';
 import { dueView } from './due';
-import { ExecSteps } from './ExecSteps';
+import { ExecSteps } from '../exec/ExecSteps';
 import { categoryName, placeOf } from './filter';
 import type { ExecMove } from '@/domain/constants/tickets';
 

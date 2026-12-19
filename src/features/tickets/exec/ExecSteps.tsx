@@ -10,14 +10,20 @@ interface ExecStepsProps {
   me: Me;
   /* Идёт запрос: пока он не закончился, нажимать нечего */
   busy: boolean;
+  /* В карточке кнопки крупные, в таблице — компактные */
+  compact?: boolean;
   onMove: (ticket: Ticket, move: ExecMove) => void;
 }
 
 /* Кнопки-прямоугольники исполнителя: Новая → В работе → Готово и Отмена.
    Нажимается только то, что правила разрешают из текущего статуса */
-export function ExecSteps({ ticket, me, busy, onMove }: ExecStepsProps) {
+export function ExecSteps({ ticket, me, busy, compact = true, onMove }: ExecStepsProps) {
   return (
-    <div className="xsteps sm" role="group" aria-label={`Статус заявки ${ticket.number}`}>
+    <div
+      className={compact ? 'xsteps sm' : 'xsteps'}
+      role="group"
+      aria-label={`Статус заявки ${ticket.number}`}
+    >
       {EXEC_STEPS.map(step => {
         const current = (step.of as readonly Status[]).includes(ticket.status);
         const move = execMove(ticket, step.key, me);
