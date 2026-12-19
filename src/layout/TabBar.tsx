@@ -36,6 +36,7 @@ export function TabBar({ me, current }: TabBarProps) {
           type="button"
           className={extraCurrent ? 'nav on' : 'nav'}
           aria-haspopup="menu"
+          aria-expanded={anchor !== null}
           onClick={toggle}
         >
           {extraCurrent && <Pill name="tab-pill" />}

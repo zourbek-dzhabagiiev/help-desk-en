@@ -21,6 +21,7 @@ export function MeButton({ me, variant }: MeButtonProps) {
         type="button"
         className={variant === 'card' ? 'me-card me-btn' : 'me-mini me-btn'}
         aria-haspopup="menu"
+        aria-expanded={anchor !== null}
         aria-label={variant === 'mini' ? label : undefined}
         onClick={toggle}
       >
