@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '@/components/Icon';
 import type { Ticket } from '@/domain/types';
@@ -6,10 +7,13 @@ import { slaSummary } from './urgency';
 /* Экран «Заявка принята» */
 export function CreatedPanel({ ticket }: { ticket: Ticket }) {
   const sla = slaSummary(ticket.priority);
+  const title = useRef<HTMLHeadingElement>(null);
+  /* Кнопка отправки исчезла вместе с формой: фокус переводим на заголовок результата */
+  useEffect(() => title.current?.focus(), []);
   return (
     <section className="panel state" aria-labelledby="created-title">
       <Icon name="circle-check" size="l" />
-      <h2 id="created-title">
+      <h2 id="created-title" ref={title} tabIndex={-1}>
         Заявка <span className="num">{ticket.number}</span> принята
       </h2>
       <p>
