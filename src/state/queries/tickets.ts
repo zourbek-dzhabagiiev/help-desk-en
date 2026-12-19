@@ -1,0 +1,58 @@
+import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query';
+import { fetchHistory, fetchTicket, fetchTickets } from '@/api/endpoints/tickets';
+import type { Ticket, TicketId } from '@/domain/types';
+import { useIsSignedIn } from '../use-session';
+import { addUserRefs, knownTickets } from './cache';
+import { queryKeys } from './keys';
+import {
+  collectUserRefs,
+  historyEvents,
+  mapTicketDetail,
+  mapTicketList,
+  refUserId,
+} from './ticket-data';
+import { POLL, STALE } from './timing';
+
+/* Все заявки, доступные роли: ограничивает видимость сам бэкенд */
+export function useTickets() {
+  const qc = useQueryClient();
+  const signedIn = useIsSignedIn();
+  return useQuery({
+    queryKey: queryKeys.tickets.list,
+    queryFn: async (): Promise<Ticket[]> => {
+      const dtos = await fetchTickets();
+      addUserRefs(
+        qc,
+        dtos.flatMap(d => collectUserRefs(d)),
+      );
+      return mapTicketList(dtos, knownTickets(qc), refUserId);
+    },
+    enabled: signedIn,
+    staleTime: STALE.tickets,
+    refetchInterval: POLL.tickets,
+  });
+}
+
+/* Пока карточка грузится, показываем то, что уже есть в списке (isPlaceholderData) */
+export function useTicket(id: TicketId | null) {
+  const qc = useQueryClient();
+  const signedIn = useIsSignedIn();
+  return useQuery({
+    queryKey: queryKeys.tickets.detail(id ?? 0),
+    queryFn:
+      id === null
+        ? skipToken
+        : async (): Promise<Ticket> => {
+            const [dto, events] = await Promise.all([fetchTicket(id), fetchHistory(id)]);
+            const history = historyEvents(events);
+            addUserRefs(qc, collectUserRefs(dto, history));
+            const prev = qc.getQueryData<Ticket>(queryKeys.tickets.detail(id));
+            return mapTicketDetail(dto, history, prev, refUserId);
+          },
+    enabled: signedIn && id !== null,
+    staleTime: STALE.tickets,
+    refetchInterval: POLL.tickets,
+    placeholderData: () =>
+      qc.getQueryData<Ticket[]>(queryKeys.tickets.list)?.find(t => t.id === id),
+  });
+}
