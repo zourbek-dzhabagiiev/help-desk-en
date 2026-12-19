@@ -4,6 +4,7 @@ import { useMediaQuery } from '@/hooks/use-media-query';
 import { Icon } from './Icon';
 import type { IconName } from './icon-names';
 import { placeMenu } from './menu-position';
+import { rovingIndex } from './roving';
 
 export interface MenuItem {
   label: string;
@@ -42,16 +43,16 @@ function useMenuBehavior(anchor: HTMLElement, sheet: boolean, onClose: MenuProps
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const buttons = [...(ref.current?.querySelectorAll('button') ?? [])];
     const i = buttons.findIndex(b => b === document.activeElement);
-    const step = (d: number) => {
+    const target = rovingIndex(e.key, i, buttons.length, 'vertical');
+    if (target !== null) {
       e.preventDefault();
-      buttons[(i + d + buttons.length) % buttons.length]?.focus();
-    };
+      buttons[target]?.focus();
+      return;
+    }
     if (e.key === 'Escape') {
       e.preventDefault();
       onClose(true);
-    } else if (e.key === 'ArrowDown') step(1);
-    else if (e.key === 'ArrowUp') step(-1);
-    else if (e.key === 'Tab') onClose(false);
+    } else if (e.key === 'Tab') onClose(false);
   };
   return { ref, onKeyDown };
 }

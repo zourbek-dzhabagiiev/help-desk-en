@@ -4,7 +4,7 @@ import { Menu } from '@/components/Menu';
 import type { Me } from '@/domain/types';
 import { useMenuAnchor } from '@/hooks/use-menu-anchor';
 import { NavItemLink } from './NavItemLink';
-import { Pill } from './Pill';
+import { Pill } from '@/components/Pill';
 import { isCurrent, splitForTabBar, visibleNav } from './nav';
 import { usePendingUsers } from './use-pending-users';
 
