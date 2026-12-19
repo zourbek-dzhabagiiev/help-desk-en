@@ -16,11 +16,12 @@ export function Sidebar({ me, current }: SidebarProps) {
   const pending = usePendingUsers();
   return (
     <aside className="rail" aria-label="Разделы" id="rail">
-      <Link className="brand" to="/" aria-label="Campus Desk, на главную">
+      <Link className="brand" to="/">
         <BrandLogo />
         <span className="brand-t">
           <b>Campus Desk</b>
           <small>Служба АХО кампуса</small>
+          <span className="sr-only">, на главную</span>
         </span>
       </Link>
       <nav className="navs" aria-label="Основные разделы">

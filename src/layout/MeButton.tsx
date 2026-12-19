@@ -21,7 +21,7 @@ export function MeButton({ me, variant }: MeButtonProps) {
         type="button"
         className={variant === 'card' ? 'me-card me-btn' : 'me-mini me-btn'}
         aria-haspopup="menu"
-        aria-label={label}
+        aria-label={variant === 'mini' ? label : undefined}
         onClick={toggle}
       >
         <Avatar name={me.name} />
@@ -30,6 +30,7 @@ export function MeButton({ me, variant }: MeButtonProps) {
             <span className="me-t">
               <b>{me.name}</b>
               <small>{ROLES[primaryRole(me)]}</small>
+              <span className="sr-only">, профиль и настройки</span>
             </span>
             <Icon name="chevron-down" size="s" />
           </>
