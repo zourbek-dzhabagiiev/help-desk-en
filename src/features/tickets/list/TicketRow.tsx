@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { CategoryBadge } from '@/components/CategoryBadge';
-import { Icon } from '@/components/Icon';
 import { PriorityChip } from '@/components/PriorityChip';
 import { StatusChip } from '@/components/StatusChip';
 import { isExecutor } from '@/domain/permissions';
@@ -8,7 +7,7 @@ import { when } from '@/domain/format';
 import type { Me, Ticket } from '@/domain/types';
 import type { Refs } from '@/state/queries/refs-data';
 import type { ListColumns } from './columns';
-import { dueView } from './due';
+import { DueCell } from './DueCell';
 import { ExecSteps } from '../exec/ExecSteps';
 import { categoryName, placeOf } from './filter';
 import type { ExecMove } from '@/domain/constants/tickets';
@@ -21,16 +20,6 @@ interface TicketRowProps {
   assigneeName: string | undefined;
   execBusy: boolean;
   onMove: (ticket: Ticket, move: ExecMove) => void;
-}
-
-function DueCell({ ticket }: { ticket: Ticket }) {
-  const { tone, icon, text } = dueView(ticket);
-  return (
-    <span className={`due ${tone}`}>
-      <Icon name={icon} size="s" />
-      <span>{text}</span>
-    </span>
-  );
 }
 
 export function TicketRow(props: TicketRowProps) {
