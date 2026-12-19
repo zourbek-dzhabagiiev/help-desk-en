@@ -1,12 +1,20 @@
 import { QueryClientProvider } from '@tanstack/react-query';
+import { RouterProvider } from 'react-router-dom';
+import { createRouter } from '@/routes/router';
 import { queryClient } from '@/state/query-client';
 import { SessionProvider } from '@/state/session';
+import { UiPrefsProvider } from '@/state/ui-prefs';
 
-/* Экраны и маршруты подключаются в следующих задачах плана */
+const router = createRouter();
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <SessionProvider>{null}</SessionProvider>
+      <UiPrefsProvider>
+        <SessionProvider>
+          <RouterProvider router={router} />
+        </SessionProvider>
+      </UiPrefsProvider>
     </QueryClientProvider>
   );
 }
