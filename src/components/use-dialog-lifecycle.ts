@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { useUiPrefs } from '@/state/ui-prefs-context';
 
 const CLOSE_MS = 200;
+const FIRST_FIELD = '.db :is(input, textarea, select):not(:disabled):not([type="hidden"])';
 
 /* Открывает <dialog> модально при появлении, закрывает с анимацией и возвращает фокус на кнопку,
-   с которой диалог открыли */
+   с которой диалог открыли. Фокус при открытии уходит на первое поле, а не на «×» */
 export function useDialogLifecycle(ref: RefObject<HTMLDialogElement | null>, onClose: () => void) {
   const { prefs } = useUiPrefs();
   const [opener] = useState(() => document.activeElement);
@@ -17,7 +18,10 @@ export function useDialogLifecycle(ref: RefObject<HTMLDialogElement | null>, onC
 
   useEffect(() => {
     const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector<HTMLElement>(FIRST_FIELD)?.focus();
+    }
     const finish = () => {
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
       onCloseRef.current();

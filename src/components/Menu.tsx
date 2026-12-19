@@ -64,7 +64,8 @@ function MenuRow({ item, onClose }: { item: MenuItem; onClose: MenuProps['onClos
       role="menuitem"
       className={[item.danger && 'danger', item.current && 'cur'].filter(Boolean).join(' ')}
       onClick={() => {
-        onClose(false);
+        /* Фокус возвращается на кнопку меню до выбора: диалог из пункта запомнит её как место возврата */
+        onClose(true);
         item.onSelect();
       }}
     >
