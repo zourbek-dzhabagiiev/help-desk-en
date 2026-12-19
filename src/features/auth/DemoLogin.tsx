@@ -1,14 +1,6 @@
 import { Avatar } from '@/components/Avatar';
-import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@/config';
 import { firstName } from '@/domain/format';
-
-interface DemoAccount {
-  email: string;
-  name: string;
-  role: string;
-}
-
-const accounts: readonly DemoAccount[] = DEMO_ACCOUNTS;
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from './demo-accounts';
 
 interface DemoLoginProps {
   disabled: boolean;
@@ -16,12 +8,12 @@ interface DemoLoginProps {
 }
 
 export function DemoLogin({ disabled, onPick }: DemoLoginProps) {
-  if (accounts.length === 0) return null;
+  if (DEMO_ACCOUNTS.length === 0) return null;
   return (
     <div className="auth-demo">
       <span>Демо-вход на тестовом стенде</span>
       <div className="demo">
-        {accounts.map(u => (
+        {DEMO_ACCOUNTS.map(u => (
           <button
             key={u.email}
             type="button"
