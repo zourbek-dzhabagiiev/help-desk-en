@@ -1,7 +1,28 @@
-import { StatePanel } from '@/layout/states';
+import { Link } from 'react-router-dom';
+import { Icon } from '@/components/Icon';
+import { useSession } from '@/state/use-session';
+import { AuthLayout } from './AuthLayout';
+import { DemoLogin } from './DemoLogin';
+import { LoginForm } from './LoginForm';
+import { useLogin } from './use-login';
 
 export function LoginScreen() {
+  const { notice } = useSession();
+  const { busy, error, signIn } = useLogin();
   return (
-    <StatePanel icon="lock" title="Вход" text="Экран входа ещё переносится на новую версию." />
+    <AuthLayout title="Вход">
+      <h2 className="auth-title">Вход</h2>
+      {notice ? (
+        <p className="note warn" role="alert">
+          <Icon name="clock" />
+          <span>{notice}</span>
+        </p>
+      ) : null}
+      <LoginForm busy={busy} error={error} onSubmit={signIn} />
+      <p className="small muted">
+        Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
+      </p>
+      <DemoLogin disabled={busy} onPick={signIn} />
+    </AuthLayout>
   );
 }
