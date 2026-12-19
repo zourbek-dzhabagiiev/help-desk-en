@@ -1,0 +1,43 @@
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useUiPrefs } from '@/state/ui-prefs-context';
+
+const CLOSE_MS = 200;
+
+/* Открывает <dialog> модально при появлении, закрывает с анимацией и возвращает фокус на кнопку,
+   с которой диалог открыли */
+export function useDialogLifecycle(ref: RefObject<HTMLDialogElement | null>, onClose: () => void) {
+  const { prefs } = useUiPrefs();
+  const [opener] = useState(() => document.activeElement);
+  const [closing, setClosing] = useState(false);
+  const timer = useRef<number>(undefined);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (dialog && !dialog.open) dialog.showModal();
+    const finish = () => {
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+      onCloseRef.current();
+    };
+    dialog?.addEventListener('close', finish);
+    return () => {
+      dialog?.removeEventListener('close', finish);
+      window.clearTimeout(timer.current);
+    };
+  }, [ref, opener]);
+
+  const requestClose = useCallback(() => {
+    if (closing) return;
+    if (prefs.motion === 'off') {
+      ref.current?.close();
+      return;
+    }
+    setClosing(true);
+    timer.current = window.setTimeout(() => ref.current?.close(), CLOSE_MS);
+  }, [closing, prefs.motion, ref]);
+
+  return { closing, requestClose };
+}
