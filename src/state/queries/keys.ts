@@ -18,5 +18,7 @@ export const queryKeys = {
     unread: ['notifications', 'unread'] as const,
     prefs: ['notifications', 'prefs'] as const,
   },
+  /* Содержимое вложения не меняется: ключ — путь скачивания */
+  attachment: (downloadUrl: string) => ['attachments', downloadUrl] as const,
   reports: (query: ReportPeriodQuery) => ['reports', query] as const,
 };

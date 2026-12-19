@@ -1,6 +1,6 @@
-import { useId, type ReactNode } from 'react';
+import { useId, type HTMLAttributes, type ReactNode } from 'react';
 
-interface PanelProps {
+interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'className'> {
   title?: ReactNode;
   /* Доступное имя, если заголовка нет */
   label?: string;
@@ -12,11 +12,21 @@ interface PanelProps {
   children?: ReactNode;
 }
 
-export function Panel({ title, label, count, action, pad, className, children }: PanelProps) {
+export function Panel({
+  title,
+  label,
+  count,
+  action,
+  pad,
+  className,
+  children,
+  ...rest
+}: PanelProps) {
   const titleId = useId();
   const classes = ['panel', pad && 'pad', className].filter(Boolean).join(' ');
   return (
     <section
+      {...rest}
       className={classes}
       aria-labelledby={title ? titleId : undefined}
       aria-label={title ? undefined : label}

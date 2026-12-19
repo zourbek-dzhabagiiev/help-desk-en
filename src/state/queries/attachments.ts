@@ -1,0 +1,18 @@
+import { queryOptions, useQuery } from '@tanstack/react-query';
+import { downloadAttachment } from '@/api/endpoints/tickets';
+import { queryKeys } from './keys';
+
+/* Файл скачивается с токеном, поэтому <img src> на адрес API не подходит: получаем blob и
+   кладём в кэш его локальный адрес. Содержимое вложения не меняется, повторно не грузим;
+   адрес живёт до закрытия вкладки. */
+export const attachmentUrlOptions = (downloadUrl: string) =>
+  queryOptions({
+    queryKey: queryKeys.attachment(downloadUrl),
+    queryFn: async () => URL.createObjectURL(await downloadAttachment(downloadUrl)),
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+  });
+
+export const useAttachmentUrl = (downloadUrl: string, enabled: boolean) =>
+  useQuery({ ...attachmentUrlOptions(downloadUrl), enabled });
