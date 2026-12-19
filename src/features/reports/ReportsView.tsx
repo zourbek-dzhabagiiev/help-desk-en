@@ -4,6 +4,7 @@ import { Page } from '@/layout/Page';
 import { reportQuery, type ReportPeriod } from '@/state/queries/report-period';
 import { BarList } from './BarList';
 import { ExecutorsTable } from './ExecutorsTable';
+import { HowWeCount } from './HowWeCount';
 import { periodSub } from './period';
 import { PeriodBar } from './PeriodBar';
 import { categoryRows, locationRows, priorityRows, statusRows } from './rows';
@@ -51,20 +52,7 @@ export function ReportsView({ period, reports, categories }: ReportsViewProps) {
         </Panel>
       </div>
       <ExecutorsTable rows={execs} />
-      <section
-        className="panel pad"
-        aria-labelledby="report-how"
-        style={{ display: 'grid', gap: 8 }}
-      >
-        <h2 id="report-how" style={{ fontSize: 15 }}>
-          Как считаем
-        </h2>
-        <p className="small">
-          Данные считает сервер по заявкам, созданным за выбранный период. <b>Реакция вовремя</b> —
-          исполнителя назначили до срока реакции. <b>Выполнение вовремя</b> — работы завершили до
-          срока выполнения.
-        </p>
-      </section>
+      <HowWeCount />
     </Page>
   );
 }
