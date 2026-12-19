@@ -11,6 +11,8 @@ export interface SessionValue {
   notice: string | null;
   login: (email: string, password: string) => Promise<Me>;
   logout: () => Promise<void>;
+  /* Профиль изменили на сервере: оболочка и экраны сразу показывают новые данные */
+  updateMe: (me: Me) => void;
   dismissNotice: () => void;
 }
 

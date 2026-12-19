@@ -94,11 +94,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setState(anonymous());
   }, [queryClient]);
 
+  const updateMe = useCallback(
+    (me: Me) => setState(prev => (prev.me ? { ...prev, me } : prev)),
+    [],
+  );
+
   const dismissNotice = useCallback(() => setState(prev => ({ ...prev, notice: null })), []);
 
   const value = useMemo<SessionValue>(
-    () => ({ ...state, login, logout, dismissNotice }),
-    [state, login, logout, dismissNotice],
+    () => ({ ...state, login, logout, updateMe, dismissNotice }),
+    [state, login, logout, updateMe, dismissNotice],
   );
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
