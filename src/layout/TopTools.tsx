@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Icon } from '@/components/Icon';
 import { centerOf } from '@/motion/reveal';
 import { can } from '@/domain/permissions';
+import { plural } from '@/domain/format';
 import type { Me } from '@/domain/types';
 import { useUnreadCount } from '@/state/queries/notifications';
 import { useUiPrefs } from '@/state/ui-prefs-context';
@@ -30,7 +31,7 @@ function Bell({ active }: { active: boolean }) {
     <Link
       className={active ? 'ibtn bell on' : 'ibtn bell'}
       to="/notifications"
-      aria-label={`Уведомления${unread ? `, ${unread} непрочитанных` : ''}`}
+      aria-label={`Уведомления${unread ? `, ${unread} ${plural(unread, 'непрочитанное', 'непрочитанных', 'непрочитанных')}` : ''}`}
       title="Уведомления"
     >
       <Icon name="bell" />
