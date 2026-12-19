@@ -9,7 +9,7 @@ import { useProfileForm } from './use-profile-form';
 function ProfileForm({ me }: { me: Me }) {
   const form = useProfileForm(me);
   return (
-    <form className="fgrid" style={{ alignItems: 'start' }} noValidate onSubmit={form.submit}>
+    <form className="fgrid align-start" noValidate onSubmit={form.submit}>
       <Field label="Имя и фамилия" className="full" error={form.errors.name}>
         {control => (
           <input
@@ -51,11 +51,11 @@ export function IdentityPanel({ me }: { me: Me }) {
     .map(r => ROLES[r])
     .join(', ');
   return (
-    <section className="panel pad" aria-labelledby="pH" style={{ display: 'grid', gap: 14 }}>
+    <section className="panel pad grid-14" aria-labelledby="pH">
       <div className="row-flex">
         <Avatar name={me.name} size="l" />
         <div>
-          <h2 id="pH" style={{ fontSize: 17 }}>
+          <h2 id="pH" className="fs-17">
             {me.name}
           </h2>
           <p className="small muted">{roles}</p>

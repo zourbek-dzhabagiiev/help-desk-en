@@ -6,13 +6,7 @@ import { useRegister } from './use-register';
 export function RegisterForm({ onDone }: { onDone: () => void }) {
   const { formRef, errors, busy, error, submit, onChange } = useRegister(onDone);
   return (
-    <form
-      ref={formRef}
-      noValidate
-      style={{ display: 'grid', gap: 14 }}
-      onSubmit={submit}
-      onChange={onChange}
-    >
+    <form ref={formRef} noValidate className="grid-14" onSubmit={submit} onChange={onChange}>
       <Field label="Имя и фамилия" error={errors.name}>
         {control => <input {...control} className="inp" name="name" autoComplete="name" required />}
       </Field>

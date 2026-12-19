@@ -64,7 +64,7 @@ export function Composer({ ticket, staff }: ComposerProps) {
   };
 
   return (
-    <form className="composer" style={{ marginTop: 14 }} onSubmit={e => void submit(e)}>
+    <form className="composer mt-14" onSubmit={e => void submit(e)}>
       <label htmlFor="ctext" className="sr-only">
         Комментарий
       </label>

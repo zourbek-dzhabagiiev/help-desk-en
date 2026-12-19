@@ -33,7 +33,7 @@ export function NotificationsBar({
           },
         ]}
       />
-      <span style={{ marginLeft: 'auto' }} className="row-flex">
+      <span className="row-flex ml-auto">
         {unread > 0 && (
           <button type="button" className="btn sm" disabled={readingAll} onClick={onReadAll}>
             <Icon name="check" size="s" />

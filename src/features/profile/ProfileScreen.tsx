@@ -14,8 +14,8 @@ export function ProfileScreen() {
         <div className="stack">
           <IdentityPanel key={me.id} me={me} />
           <LookPanel />
-          <section className="panel pad" aria-labelledby="pwH" style={{ display: 'grid', gap: 10 }}>
-            <h2 id="pwH" style={{ fontSize: 15 }}>
+          <section className="panel pad grid-10" aria-labelledby="pwH">
+            <h2 id="pwH" className="fs-15">
               Пароль
             </h2>
             <p className="small muted">

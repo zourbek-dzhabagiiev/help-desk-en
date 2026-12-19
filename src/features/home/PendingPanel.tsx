@@ -9,9 +9,9 @@ export function PendingPanel({ users }: { users: readonly User[] }) {
       <div className="rows">
         {users.map(u => (
           <div key={u.id} className="rowi">
-            <span style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+            <span className="flex-center-10">
               <Avatar name={u.name} />
-              <span style={{ display: 'grid' }}>
+              <span className="d-grid">
                 <span className="t">{u.name}</span>
                 <span className="m">{u.email}</span>
               </span>

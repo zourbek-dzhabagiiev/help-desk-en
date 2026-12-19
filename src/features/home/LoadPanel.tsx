@@ -16,7 +16,7 @@ function LoadBar({ row, max }: { row: ExecutorLoad; max: number }) {
         {row.prog} в работе, {row.wait} {plural(row.wait, 'ждёт', 'ждут', 'ждут')}
         {row.over > 0 && (
           <>
-            , <span style={{ color: 'var(--danger)' }}>{row.over} просроч.</span>
+            , <span className="text-danger">{row.over} просроч.</span>
           </>
         )}
       </span>
@@ -30,7 +30,7 @@ function LoadBar({ row, max }: { row: ExecutorLoad; max: number }) {
 export function LoadPanel({ load, max }: { load: readonly ExecutorLoad[]; max: number }) {
   return (
     <Panel title="Исполнители сейчас">
-      <div className="pb bars" style={{ paddingTop: 4 }}>
+      <div className="pb bars pt-4">
         {load.map(row => (
           <LoadBar key={row.user.id} row={row} max={max} />
         ))}

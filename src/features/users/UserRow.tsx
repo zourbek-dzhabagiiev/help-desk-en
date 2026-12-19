@@ -53,7 +53,7 @@ export function UserRow({ user, isMe, tickets, actions, onAction }: UserRowProps
       <td className="c-main">
         <span className="who">
           <Avatar name={user.name} />
-          <span style={{ display: 'grid' }}>
+          <span className="d-grid">
             <b>
               {user.name}
               {isMe && <span className="muted"> (вы)</span>}
@@ -63,7 +63,7 @@ export function UserRow({ user, isMe, tickets, actions, onAction }: UserRowProps
         </span>
       </td>
       <td>
-        <span className="row-flex" style={{ gap: 4 }}>
+        <span className="row-flex gap-4">
           {visibleRoles(user.roles).map(r => (
             <span key={r} className="tag">
               {ROLES[r]}

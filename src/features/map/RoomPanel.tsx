@@ -57,7 +57,7 @@ export function RoomPanel({ me, refs, info, findUser }: RoomPanelProps) {
   const { location, tickets } = info;
   return (
     <Panel title={location.name}>
-      <div className="pb" style={{ display: 'grid', gap: 4 }}>
+      <div className="pb grid-4">
         <p className="small muted">
           {locLabel(location)} · {ZONES[location.zone].l}
         </p>
@@ -69,7 +69,7 @@ export function RoomPanel({ me, refs, info, findUser }: RoomPanelProps) {
       </div>
       {!tickets.length && <p className="pb small muted">Открытых заявок здесь нет.</p>}
       {can.create(me) && (
-        <div className="pb row-flex" style={{ paddingTop: 12 }}>
+        <div className="pb row-flex pt-12">
           <Link className="btn pri" to={`/new?loc=${location.id}`}>
             <Icon name="plus" />
             Заявка в этом помещении

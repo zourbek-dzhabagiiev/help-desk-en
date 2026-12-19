@@ -41,11 +41,11 @@ function BackgroundPicker() {
 export function LookPanel() {
   const { prefs, setTheme, setMotion } = useUiPrefs();
   return (
-    <section className="panel pad" aria-labelledby="lookH" style={{ display: 'grid', gap: 18 }}>
-      <h2 id="lookH" style={{ fontSize: 15.5 }}>
+    <section className="panel pad grid-18" aria-labelledby="lookH">
+      <h2 id="lookH" className="fs-15-5">
         Внешний вид
       </h2>
-      <div className="row-flex" style={{ gap: '16px 24px', alignItems: 'flex-start' }}>
+      <div className="row-flex look-row">
         <fieldset>
           <legend className="flabel">Тема</legend>
           <Segmented<Theme>

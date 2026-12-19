@@ -22,9 +22,9 @@ export function UsersSearch({ value, onSearch }: UsersSearchProps) {
 
   return (
     <form
-      className="search"
+      className="search ml-auto"
       role="search"
-      style={{ marginLeft: 'auto' }}
+
       onSubmit={e => {
         e.preventDefault();
         onSearch(text.trim());

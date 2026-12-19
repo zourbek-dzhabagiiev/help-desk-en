@@ -29,8 +29,7 @@ export function PeriodBar({ period, exporting, onExport }: PeriodBarProps) {
         onChange={p => navigate(`/reports?p=${p}`, { replace: true })}
       />
       <BusyButton
-        className="btn"
-        style={{ marginLeft: 'auto' }}
+        className="btn ml-auto"
         busy={exporting}
         busyLabel="Готовим файл…"
         onClick={onExport}

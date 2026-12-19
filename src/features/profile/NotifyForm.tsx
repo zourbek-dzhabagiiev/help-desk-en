@@ -14,7 +14,7 @@ interface TypeGroupsProps {
 
 function TypeGroups({ prefs, onChange }: TypeGroupsProps) {
   return NOTIFY_GROUPS.map(group => (
-    <fieldset key={group.title} disabled={!prefs.email} style={{ display: 'grid', gap: 8 }}>
+    <fieldset key={group.title} className="grid-8" disabled={!prefs.email}>
       <legend className="flabel">{group.title}</legend>
       {group.types.map(type => (
         <label key={type} className="check">
@@ -48,7 +48,7 @@ export function NotifyForm({ initial }: { initial: NotificationPrefs }) {
   };
 
   return (
-    <form style={{ display: 'grid', gap: 14 }} noValidate onSubmit={submit}>
+    <form className="grid-14" noValidate onSubmit={submit}>
       <label className="switch">
         <input
           type="checkbox"

@@ -4274,3 +4274,82 @@ dialog.dlg.out::backdrop {
   background: color-mix(in srgb, var(--ink) 10%, rgb(var(--surface)));
   border-color: color-mix(in srgb, var(--ink) 50%, rgb(var(--surface)));
 }
+
+/* ================================================================ утилиты
+   Короткие однозначные классы вместо статичных style="" в разметке. */
+.d-grid {
+  display: grid;
+}
+.grid-4 {
+  display: grid;
+  gap: 4px;
+}
+.grid-8 {
+  display: grid;
+  gap: 8px;
+}
+.grid-10 {
+  display: grid;
+  gap: 10px;
+}
+.grid-14 {
+  display: grid;
+  gap: 14px;
+}
+.grid-18 {
+  display: grid;
+  gap: 18px;
+}
+.flex-center-10 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.look-row {
+  gap: 16px 24px;
+  align-items: flex-start;
+}
+.gap-4 {
+  gap: 4px;
+}
+.align-start {
+  align-items: start;
+}
+.ml-auto {
+  margin-left: auto;
+}
+.mt-12 {
+  margin-top: 12px;
+}
+.mt-14 {
+  margin-top: 14px;
+}
+.pt-4 {
+  padding-top: 4px;
+}
+.pt-12 {
+  padding-top: 12px;
+}
+.fs-15 {
+  font-size: 15px;
+}
+.fs-15-5 {
+  font-size: 15.5px;
+}
+.fs-17 {
+  font-size: 17px;
+}
+.w-140 {
+  width: 140px;
+}
+.scroll-mt-90 {
+  scroll-margin-top: 90px;
+}
+.text-danger {
+  color: var(--danger);
+}
+.rule {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line2);
+}

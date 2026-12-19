@@ -68,7 +68,7 @@ export function DiscussionPanel({ ticket, me }: { ticket: Ticket; me: Me }) {
             {canComment(ticket, me) ? (
               <Composer key={ticket.id} ticket={ticket} staff={staff} />
             ) : (
-              <p className="hint" style={{ marginTop: 12 }}>
+              <p className="hint mt-12">
                 {isTerminal(ticket)
                   ? 'Заявка закрыта, обсуждение только для чтения.'
                   : 'Комментировать могут заявитель, исполнитель и диспетчер.'}

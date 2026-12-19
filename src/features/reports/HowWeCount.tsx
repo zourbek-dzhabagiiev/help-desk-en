@@ -1,7 +1,7 @@
 export function HowWeCount() {
   return (
-    <section className="panel pad" aria-labelledby="report-how" style={{ display: 'grid', gap: 8 }}>
-      <h2 id="report-how" style={{ fontSize: 15 }}>
+    <section className="panel pad grid-8" aria-labelledby="report-how">
+      <h2 id="report-how" className="fs-15">
         Как считаем
       </h2>
       <p className="small">

@@ -21,7 +21,7 @@ function ExecutorRow({ row }: { row: ReportExecutorRow }) {
         </td>
       ))}
       <td className="r num" data-l="Просрочено">
-        {row.overdue ? <span style={{ color: 'var(--danger)' }}>{row.overdue}</span> : 0}
+        {row.overdue ? <span className="text-danger">{row.overdue}</span> : 0}
       </td>
       <td className="r num" data-l="Оценка">
         {decimalText(row.avg_rating)}

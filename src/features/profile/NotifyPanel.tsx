@@ -12,7 +12,7 @@ function PrefsBody() {
   if (prefs.data) return <NotifyForm initial={prefs.data} />;
   if (prefs.isError)
     return (
-      <div role="alert" style={{ display: 'grid', gap: 10 }}>
+      <div role="alert" className="grid-10">
         <p className="small muted">Не получилось загрузить настройки.</p>
         <div>
           <button type="button" className="btn" onClick={() => void prefs.refetch()}>
@@ -42,12 +42,11 @@ export function NotifyPanel({ me }: { me: Me }) {
   return (
     <section
       ref={panelRef}
-      className="panel pad"
+      className="panel pad grid-14 scroll-mt-90"
       id="notify"
       aria-labelledby="nH"
-      style={{ display: 'grid', gap: 14, scrollMarginTop: 90 }}
     >
-      <h2 id="nH" style={{ fontSize: 15 }}>
+      <h2 id="nH" className="fs-15">
         {staff ? 'Уведомления на почту' : 'Выход'}
       </h2>
       {staff ? (
@@ -55,7 +54,7 @@ export function NotifyPanel({ me }: { me: Me }) {
       ) : (
         <p className="small muted">О ходе заявки сообщит администратор. Здесь можно выйти.</p>
       )}
-      <hr style={{ border: 0, borderTop: '1px solid var(--line2)', width: '100%' }} />
+      <hr className="rule" />
       <div className="row-flex">
         <button type="button" className="btn ghost" onClick={() => void logout()}>
           <Icon name="log-out" />

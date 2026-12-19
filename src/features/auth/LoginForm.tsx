@@ -63,13 +63,7 @@ export function LoginForm({ busy, error, onSubmit }: LoginFormProps) {
   };
 
   return (
-    <form
-      ref={formRef}
-      noValidate
-      style={{ display: 'grid', gap: 14 }}
-      onSubmit={submit}
-      onChange={onChange}
-    >
+    <form ref={formRef} noValidate className="grid-14" onSubmit={submit} onChange={onChange}>
       <LoginFields errors={errors} />
       <p className="err" role="alert">
         {error}

@@ -7,7 +7,7 @@ interface RolePickerProps {
 
 export function RolePicker({ value, onChange }: RolePickerProps) {
   return (
-    <fieldset style={{ display: 'grid', gap: 8 }}>
+    <fieldset className="grid-8">
       <legend className="flabel">Роль</legend>
       {PICKABLE_ROLES.map(role => (
         <label key={role} className="check">

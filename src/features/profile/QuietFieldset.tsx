@@ -10,7 +10,7 @@ interface QuietFieldsetProps {
 
 export function QuietFieldset({ prefs, problem, onChange }: QuietFieldsetProps) {
   return (
-    <fieldset style={{ display: 'grid', gap: 10 }}>
+    <fieldset className="grid-10">
       <legend className="flabel">Тихий режим</legend>
       <label className="switch">
         <input
@@ -30,9 +30,9 @@ export function QuietFieldset({ prefs, problem, onChange }: QuietFieldsetProps) 
             {control => (
               <input
                 {...control}
-                className="inp"
+                className="inp w-140"
                 type="time"
-                style={{ width: 140 }}
+
                 disabled={!prefs.quiet}
                 value={prefs[key]}
                 onChange={e => onChange({ ...prefs, [key]: e.target.value })}
