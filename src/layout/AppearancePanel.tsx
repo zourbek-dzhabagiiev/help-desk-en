@@ -1,3 +1,4 @@
+import type { ToggleEvent } from 'react';
 import { Icon } from '@/components/Icon';
 import { useToast } from '@/components/toast-context';
 import { saveCustomPhoto } from '@/state/custom-photo';
@@ -89,10 +90,16 @@ function PhotoUpload() {
   );
 }
 
+/* Popover не забирает фокус сам: переводим его на ползунок, чтобы с клавиатуры не искать панель */
+function focusOnOpen(e: ToggleEvent<HTMLElement>) {
+  if (e.newState === 'open')
+    e.currentTarget.querySelector<HTMLElement>('input[type="range"]')?.focus();
+}
+
 /* Окно «Оформление»: прозрачность стекла, фон и своё фото. Открывается из меню профиля. */
 export function AppearancePanel() {
   return (
-    <section popover="auto" id="wall" aria-labelledby="wallH">
+    <section popover="auto" id="wall" aria-labelledby="wallH" onToggle={focusOnOpen}>
       <div className="wall-h">
         <h2 id="wallH">Оформление</h2>
         <button
