@@ -19,18 +19,13 @@ const initialPrefs = (): UiPrefs => {
 
 export function UiPrefsProvider({ children }: { children: ReactNode }) {
   const [prefs, setPrefs] = useState(initialPrefs);
-  /* Значение ползунка во время перетаскивания: в хранилище не пишем, пока не отпустили */
-  const [livePreview, setLivePreview] = useState<number | null>(null);
   const phone = useMediaQuery('(max-width: 760px)');
 
   useEffect(() => savePrefs(localStorage, prefs), [prefs]);
   useEffect(() => paintTheme(prefs.theme), [prefs.theme]);
   useEffect(() => paintMotion(prefs.motion), [prefs.motion]);
   useEffect(() => paintBackground(prefs.bg), [prefs.bg]);
-  useEffect(
-    () => paintGlass(livePreview ?? prefs.transparency, phone),
-    [livePreview, prefs.transparency, phone],
-  );
+  useEffect(() => paintGlass(prefs.transparency, phone), [prefs.transparency, phone]);
 
   const patch = useCallback((change: Partial<UiPrefs>) => setPrefs(p => ({ ...p, ...change })), []);
 
@@ -40,11 +35,7 @@ export function UiPrefsProvider({ children }: { children: ReactNode }) {
       setTheme: (theme: Theme) => patch({ theme }),
       toggleTheme: () => patch({ theme: prefs.theme === 'light' ? 'dark' : 'light' }),
       setBackground: (bg: Background) => patch({ bg }),
-      previewTransparency: setLivePreview,
-      commitTransparency: (transparency: number) => {
-        setLivePreview(null);
-        patch({ transparency });
-      },
+      setTransparency: (transparency: number) => patch({ transparency }),
       setMotion: on => patch({ motion: on ? 'on' : 'off' }),
       toggleRail: () => patch({ railOff: !prefs.railOff }),
       setDraft: (key: string, draft: DraftValue) =>

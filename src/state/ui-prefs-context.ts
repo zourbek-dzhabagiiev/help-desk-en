@@ -6,9 +6,7 @@ export interface UiPrefsValue {
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
   setBackground: (bg: Background) => void;
-  /* Применяется сразу при перетаскивании, а в хранилище пишется отдельно — по окончании */
-  previewTransparency: (value: number) => void;
-  commitTransparency: (value: number) => void;
+  setTransparency: (value: number) => void;
   setMotion: (on: boolean) => void;
   toggleRail: () => void;
   setDraft: (key: string, value: DraftValue) => void;
