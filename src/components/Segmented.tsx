@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { useFlip } from '@/hooks/use-flip';
 import { Icon } from './Icon';
 import type { IconName } from './icon-names';
 
@@ -29,6 +30,7 @@ export function Segmented<T extends string>({
   onChange,
   flip,
 }: SegmentedProps<T>) {
+  const lens = useFlip<HTMLSpanElement>(flip);
   const selected = Math.max(
     0,
     options.findIndex(o => o.value === value),
@@ -36,7 +38,7 @@ export function Segmented<T extends string>({
   const vars = { '--n': options.length, '--i': selected } as CSSProperties;
   return (
     <div className="seg" role="radiogroup" aria-label={label} style={vars}>
-      <span className="lens" data-flip={flip} />
+      <span ref={lens} className="lens" />
       {options.map(option => (
         <label key={option.value} title={option.iconOnly ? option.label : undefined}>
           <input

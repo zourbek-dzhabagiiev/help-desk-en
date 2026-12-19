@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { useFlip } from '@/hooks/use-flip';
 import { BUILDINGS, type Building } from '@/domain/constants/campus';
 
 interface BuildingTabsProps {
@@ -9,11 +10,12 @@ interface BuildingTabsProps {
 
 /* Переключатель корпуса из ссылок: выбор живёт в адресе, поэтому это навигация, а не радиокнопки */
 export function BuildingTabs({ current, counts }: BuildingTabsProps) {
+  const lens = useFlip<HTMLSpanElement>('seg-map');
   const keys = Object.keys(BUILDINGS) as Building[];
   const vars = { '--n': keys.length, '--i': keys.indexOf(current) } as CSSProperties;
   return (
     <div className="seg" role="group" aria-label="Корпус" style={vars}>
-      <span className="lens" data-flip="seg-map" />
+      <span ref={lens} className="lens" />
       {keys.map(key => (
         <Link key={key} to={`?b=${key}`} aria-current={key === current ? 'page' : undefined}>
           {BUILDINGS[key]} <span className="num muted">{counts[key]}</span>

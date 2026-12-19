@@ -1,4 +1,7 @@
-/* «Пилюля» выбранного пункта. data-flip связывает её старое и новое место: она перетекает между ними */
+import { useFlip } from '@/hooks/use-flip';
+
+/* «Пилюля» выбранного пункта. Имя связывает её старое и новое место: при смене пункта она перетекает */
 export function Pill({ name }: { name: string }) {
-  return <span className="pill" aria-hidden="true" data-flip={name} />;
+  const ref = useFlip<HTMLSpanElement>(name);
+  return <span ref={ref} className="pill" aria-hidden="true" />;
 }

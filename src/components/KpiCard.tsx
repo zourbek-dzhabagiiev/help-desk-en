@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { CountUp } from './CountUp';
 import { Icon } from './Icon';
 import type { IconName } from './icon-names';
 
@@ -20,7 +21,9 @@ export function KpiCard({ value, label, to, detail, icon, bad }: KpiCardProps) {
           <Icon name={icon} />
         </span>
       ) : null}
-      <span className="v">{value}</span>
+      <span className="v">
+        <CountUp value={value} />
+      </span>
       <span className="l">{label}</span>
       {detail ? <span className="d">{detail}</span> : null}
     </Link>
