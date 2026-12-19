@@ -1,0 +1,36 @@
+import { isActive } from '@/domain/constants/statuses';
+import { plural } from '@/domain/format';
+import { isOverdue } from '@/domain/sla';
+import type { Ticket, User } from '@/domain/types';
+
+export interface ExecutorLoad {
+  user: User;
+  /* В работе сейчас */
+  prog: number;
+  /* Назначены, но ещё не начаты */
+  wait: number;
+  over: number;
+  total: number;
+}
+
+/* Активные исполнители, первым — самый свободный */
+export function executorLoad(users: readonly User[], tickets: readonly Ticket[]): ExecutorLoad[] {
+  return users
+    .filter(u => u.roles.includes('executor') && u.status === 'active')
+    .map(user => {
+      const mine = tickets.filter(t => String(t.assignee) === String(user.id) && isActive(t));
+      return {
+        user,
+        prog: mine.filter(t => t.status === 'in_progress').length,
+        wait: mine.filter(t => t.status !== 'in_progress').length,
+        over: mine.filter(isOverdue).length,
+        total: mine.length,
+      };
+    })
+    .sort((a, b) => a.total - b.total);
+}
+
+export const loadText = ({ prog, wait, over }: ExecutorLoad): string =>
+  `${prog} в работе, ${wait} ${plural(wait, 'ждёт', 'ждут', 'ждут')} начала${
+    over ? `, ${over} просрочено` : ''
+  }`;
