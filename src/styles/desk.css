@@ -2931,6 +2931,12 @@ dialog.dlg.out::backdrop {
   box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.6);
   animation: toast-in 0.5s var(--spring);
 }
+.toast[popover] {
+  top: auto;
+  margin: 0;
+  border: 0;
+  overflow: visible;
+}
 .toast[hidden] {
   display: none;
 }

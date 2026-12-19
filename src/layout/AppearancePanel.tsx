@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { Icon } from '@/components/Icon';
+import { useToast } from '@/components/toast-context';
 import { saveCustomPhoto } from '@/state/custom-photo';
 import { resetCustomBackground } from '@/state/ui-prefs-dom';
 import { useUiPrefs } from '@/state/ui-prefs-context';
@@ -58,7 +58,7 @@ function GlassSlider() {
 
 function PhotoUpload() {
   const { setBackground } = useUiPrefs();
-  const [error, setError] = useState('');
+  const toast = useToast();
 
   const upload = async (file: File | undefined) => {
     if (!file) return;
@@ -66,9 +66,8 @@ function PhotoUpload() {
       await saveCustomPhoto(file);
       resetCustomBackground();
       setBackground('custom');
-      setError('');
     } catch {
-      setError(PHOTO_ERROR);
+      toast(PHOTO_ERROR);
     }
   };
 
@@ -86,9 +85,6 @@ function PhotoUpload() {
           }}
         />
       </label>
-      <p className="err" role="alert">
-        {error}
-      </p>
     </>
   );
 }
