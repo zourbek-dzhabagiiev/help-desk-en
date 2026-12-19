@@ -14,7 +14,8 @@ const loc = (id: number, building: 'A' | 'B', floor: number): Location => ({
   name: `Каб. ${id}`,
   active: true,
 });
-const LOCS = [loc(1, 'A', 1), loc(2, 'A', 2), loc(3, 'A', 2), loc(4, 'B', 1)];
+const [L1, L2, L3, L4] = [loc(1, 'A', 1), loc(2, 'A', 2), loc(3, 'A', 2), loc(4, 'B', 1)] as const;
+const LOCS = [L1, L2, L3, L4];
 
 const me = (roles: Me['roles'], id = 5): Me =>
   ({ id, name: 'Я', email: 'me@example.com', phone: '', roles, status: 'active' }) as Me;
@@ -61,14 +62,14 @@ describe('помещения и этажи', () => {
   it('тон помещения: пусто, есть заявки, есть просрочка', () => {
     const ok = makeTicket({ location: 1 });
     const late = makeTicket({ id: 2, location: 2, due_at: hoursFromNow(-1) });
-    expect(roomInfo(LOCS[0]!, [ok, late]).tone).toBe('has');
-    expect(roomInfo(LOCS[1]!, [ok, late]).tone).toBe('bad');
-    expect(roomInfo(LOCS[2]!, [ok, late])).toMatchObject({ tone: '', tickets: [] });
+    expect(roomInfo(L1, [ok, late]).tone).toBe('has');
+    expect(roomInfo(L2, [ok, late]).tone).toBe('bad');
+    expect(roomInfo(L3, [ok, late])).toMatchObject({ tone: '', tickets: [] });
   });
 
   it('просроченная реакция тоже даёт тревожный тон', () => {
     const t = makeTicket({ location: 1, reaction_due_at: hoursFromNow(-1) });
-    expect(roomInfo(LOCS[0]!, [t]).tone).toBe('bad');
+    expect(roomInfo(L1, [t]).tone).toBe('bad');
   });
 
   it('этажи идут сверху вниз, помещения этажа сохраняют порядок', () => {
@@ -80,6 +81,6 @@ describe('помещения и этажи', () => {
   it('счётчик корпуса и подпись помещения', () => {
     const list = [makeTicket({ location: 1 }), makeTicket({ id: 2, location: 4 })];
     expect(countInBuilding(LOCS, list, 'A')).toBe(1);
-    expect(locLabel(LOCS[1]!)).toBe('Корпус А, 2 этаж');
+    expect(locLabel(L2)).toBe('Корпус А, 2 этаж');
   });
 });
