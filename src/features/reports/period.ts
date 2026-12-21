@@ -9,7 +9,7 @@ export const PERIOD_LABEL: Record<ReportPeriod, string> = {
 
 export const DEFAULT_PERIOD: ReportPeriod = '30';
 
-/* Период живёт в адресе: `#/reports?p=7`. Неизвестное значение — 30 дней, как раньше. */
+/* Период живёт в адресе: `#/reports?p=7`. Неизвестное значение — 30 дней. */
 export const parsePeriod = (raw: string | null): ReportPeriod =>
   isReportPeriod(raw) ? raw : DEFAULT_PERIOD;
 

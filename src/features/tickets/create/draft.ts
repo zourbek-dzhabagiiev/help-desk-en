@@ -2,11 +2,10 @@ import { BUILDINGS, type Building } from '@/domain/constants/campus';
 import { PRIORITY, type Priority } from '@/domain/constants/priority';
 import type { DraftValue } from '@/state/ui-prefs-storage';
 
-/* Ключ черновика в ui-prefs — тот же, что был в старой версии */
+/* Ключ черновика в ui-prefs */
 export const DRAFT_KEY = 'new';
 
-/* Поля формы создания заявки. Имена и формат совпадают с прежним черновиком в `desk.ui`,
-   чтобы незаконченная заявка не пропала при переходе на новую версию. */
+/* Поля формы создания заявки. Короткие имена — формат хранения в `desk.ui`, чтобы незаконченная заявка не пропала при переходе на новую версию. */
 export interface NewDraft {
   /* Выбранный раздел категорий */
   root: number | null;

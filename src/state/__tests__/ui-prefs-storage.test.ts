@@ -23,7 +23,7 @@ describe('parsePrefs', () => {
     expect(parsePrefs([])).toEqual(DEFAULT_PREFS);
   });
 
-  it('читает значения в формате старой версии', () => {
+  it('читает сохранённые значения', () => {
     const prefs = parsePrefs({
       theme: 'light',
       bg: 'none',
@@ -42,7 +42,7 @@ describe('parsePrefs', () => {
     });
   });
 
-  it('прежнее «как в системе» означает «анимации включены»', () => {
+  it('«как в системе» означает «анимации включены»', () => {
     expect(parsePrefs({ motion: 'system' }).motion).toBe('on');
   });
 
@@ -71,9 +71,9 @@ describe('savePrefs', () => {
   });
 
   it('не стирает чужие ключи', () => {
-    store.setItem(UI_KEY, JSON.stringify({ legacyKey: 1 }));
+    store.setItem(UI_KEY, JSON.stringify({ foreignKey: 1 }));
     savePrefs(store, DEFAULT_PREFS);
-    expect(JSON.parse(store.getItem(UI_KEY) ?? '{}')).toMatchObject({ legacyKey: 1 });
+    expect(JSON.parse(store.getItem(UI_KEY) ?? '{}')).toMatchObject({ foreignKey: 1 });
   });
 });
 

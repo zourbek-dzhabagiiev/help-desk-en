@@ -78,10 +78,7 @@ function BlockDialog({ user, onClose }: Omit<UserDialogProps, 'kind'>) {
         toast(`${user.name} заблокирован`);
       }}
     >
-      <p>
-        {user.name} не сможет войти. Разблокировать можно в админке Django — в API такого действия
-        нет.
-      </p>
+      <p>{user.name} не сможет войти. Разблокировать из приложения пока нельзя.</p>
     </Dialog>
   );
 }

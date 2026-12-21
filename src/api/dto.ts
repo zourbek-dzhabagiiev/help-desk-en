@@ -14,7 +14,7 @@ import type {
 
 /* Ответы сервера как есть (snake_case). Перевод в модели — domain/mappers.ts. */
 
-/* Страница списка DRF */
+/* Страница списка */
 export interface Page<T> {
   count: number;
   next: string | null;

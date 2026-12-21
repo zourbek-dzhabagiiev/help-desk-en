@@ -1,4 +1,4 @@
-/* Настройки вида живут в localStorage под тем же ключом и в том же формате, что и в старой версии */
+/* Настройки вида живут в localStorage */
 export const UI_KEY = 'desk.ui';
 export const CUSTOM_PHOTO_KEY = 'campus-photo';
 
@@ -78,7 +78,7 @@ function readStored(storage: Storage): Record<string, unknown> {
 
 export const loadPrefs = (storage: Storage): UiPrefs => parsePrefs(readStored(storage));
 
-/* Чужие ключи в desk.ui сохраняем как есть: их мог записать другой экран или старая версия */
+/* Чужие ключи в desk.ui сохраняем как есть: их мог записать другой экран */
 export function savePrefs(storage: Storage, prefs: UiPrefs): void {
   const { railOff, ...rest } = prefs;
   const next = { ...readStored(storage), ...rest, rail: railOff ? 'off' : 'on' };

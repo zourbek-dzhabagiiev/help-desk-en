@@ -49,7 +49,7 @@ export function viewsFor(me: ViewerOrNull): readonly ListView[] {
   return isExecutor(me) ? EXECUTOR_VIEWS : EMPLOYEE_VIEWS;
 }
 
-/* Неизвестная подборка в адресе открывает первую, как в старой версии */
+/* Неизвестная подборка в адресе открывает первую */
 export function currentView(views: readonly ListView[], id: string): ListView {
   const found = views.find(v => v.id === id) ?? views[0];
   if (!found) throw new Error('У роли нет подборок заявок');

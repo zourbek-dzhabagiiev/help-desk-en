@@ -32,7 +32,7 @@ function RowActions({
       </button>
     );
   if (user.status === 'blocked' && actions)
-    return <span className="small muted">Разблокировка — в админке</span>;
+    return <span className="small muted">Разблокировка недоступна</span>;
   if (!actions?.length) return null;
   return (
     <>

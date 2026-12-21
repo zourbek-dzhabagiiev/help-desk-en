@@ -74,7 +74,7 @@ describe('collectUserRefs', () => {
 });
 
 describe('historyEvents', () => {
-  it('принимает массив и страницу DRF', () => {
+  it('принимает массив и страницу списка', () => {
     const e = makeEventDto();
     expect(historyEvents([e])).toEqual([e]);
     expect(historyEvents({ results: [e] })).toEqual([e]);

@@ -20,7 +20,7 @@ export function Sidebar({ me, current }: SidebarProps) {
         <BrandLogo />
         <span className="brand-t">
           <b>Campus Desk</b>
-          <small>Служба АХО кампуса</small>
+          <small>Служба кампуса</small>
           <span className="sr-only">, на главную</span>
         </span>
       </Link>

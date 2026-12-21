@@ -111,7 +111,7 @@ export function nextStep(
   me: ViewerOrNull,
   findUser: (id: UserId | null) => Pick<User, 'name'> | undefined,
 ): NextStep {
-  /* заявителю исполнитель показывается по роли, без имени — как в бэкенде */
+  /* заявителю исполнитель показывается по роли, без имени, как и в ответах API */
   const assignee = t.assignee && isApplicant(me) ? { name: 'Исполнитель' } : findUser(t.assignee);
   const isMyTurn = !!me && t.assignee === me.id;
   switch (t.status) {

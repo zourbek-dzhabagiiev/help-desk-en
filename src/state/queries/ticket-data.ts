@@ -26,7 +26,7 @@ export function mapTicketDetail(
   return { ...ticket, history: events.map(e => mapEvent(e, refUser)) };
 }
 
-/* Журнал отдаётся то массивом, то страницей DRF */
+/* Журнал отдаётся то массивом, то страницей списка */
 export function historyEvents(
   raw: HistoryEventDto[] | { results: HistoryEventDto[] } | null,
 ): HistoryEventDto[] {

@@ -13,7 +13,7 @@ import {
 } from './ticket-data';
 import { POLL, STALE } from './timing';
 
-/* Все заявки, доступные роли: ограничивает видимость сам бэкенд */
+/* Все заявки, доступные роли: ограничивает видимость сам сервер */
 export function useTickets() {
   const qc = useQueryClient();
   const signedIn = useIsSignedIn();

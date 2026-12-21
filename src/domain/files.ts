@@ -9,7 +9,7 @@ interface FileLike {
   size: number;
 }
 
-/* проверка файла как в бэкенде; пустая строка — файл подходит */
+/* проверка файла по тем же правилам, что и на сервере; пустая строка — файл подходит */
 export function fileProblem(f: FileLike): string {
   const isVideo = f.type.startsWith('video/');
   if (!(ACCEPT_TYPES as readonly string[]).includes(f.type))

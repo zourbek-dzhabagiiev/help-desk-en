@@ -24,7 +24,7 @@ export function setOnExpired(fn: () => void): void {
   onExpired = fn;
 }
 
-/* '/api/v1/…' (так бэкенд отдаёт download_url) — от корня сервера, остальное — от API_BASE */
+/* '/api/v1/…' (так API отдаёт download_url) — от корня сервера, остальное — от API_BASE */
 export function buildUrl(path: string, query: Query = {}): URL {
   let url: URL;
   if (path.startsWith('http')) url = new URL(path);
@@ -117,7 +117,7 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
   return (type.includes('json') ? await r.json() : await r.text()) as T;
 }
 
-/* Все страницы списка DRF ({count, next, results}); остальные страницы — параллельно */
+/* Все страницы списка ({count, next, results}); остальные страницы — параллельно */
 export async function fetchAll<T>(path: string, query: Query = {}): Promise<T[]> {
   const first = await request<Page<T> | T[] | null>(path, { query });
   if (Array.isArray(first)) return first;

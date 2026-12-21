@@ -14,15 +14,6 @@ export function ProfileScreen() {
         <div className="stack">
           <IdentityPanel key={me.id} me={me} />
           <LookPanel />
-          <section className="panel pad grid-10" aria-labelledby="pwH">
-            <h2 id="pwH" className="fs-15">
-              Пароль
-            </h2>
-            <p className="small muted">
-              На тестовом стенде аккаунты общие, поэтому смену пароля в интерфейсе не показываем. В
-              API она есть: POST /auth/password/.
-            </p>
-          </section>
         </div>
         <NotifyPanel me={me} />
       </div>

@@ -15,7 +15,6 @@ export interface RouteSpec extends AccessRule {
   nav?: string;
 }
 
-/* Адреса и права те же, что были в прежней версии приложения */
 export const ROUTE_SPECS = [
   { path: '/login', public: true },
   { path: '/register', public: true },
