@@ -47,13 +47,13 @@ function backgroundSrc(bg: Exclude<Background, 'none'>): string {
 
 /* Фон — картинка за приложением, вне корня React: её подставляет и убирает эта функция */
 export function paintBackground(bg: Background): void {
-  const current = document.querySelector<HTMLImageElement>('.bgvideo');
+  const current = document.querySelector<HTMLImageElement>('.bg-photo');
   if (current?.dataset.bg === bg) return;
   current?.remove();
-  document.body.classList.toggle('has-video', bg !== 'none');
+  document.body.classList.toggle('has-photo', bg !== 'none');
   if (bg === 'none') return;
   const img = new Image();
-  img.className = 'bgvideo';
+  img.className = 'bg-photo';
   img.alt = '';
   img.src = backgroundSrc(bg);
   img.dataset.bg = bg;
@@ -63,5 +63,5 @@ export function paintBackground(bg: Background): void {
 
 /* Своя картинка заменяется на месте, даже если выбран тот же «custom» */
 export function resetCustomBackground(): void {
-  document.querySelector('.bgvideo[data-bg="custom"]')?.remove();
+  document.querySelector('.bg-photo[data-bg="custom"]')?.remove();
 }

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { useBackgroundVideoPause } from '@/hooks/use-background-video-pause';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { isStill } from '@/motion/policy';
 import { transitionTheme } from '@/motion/theme-transition';
@@ -26,7 +25,6 @@ export function UiPrefsProvider({ children }: { children: ReactNode }) {
   const [prefs, setPrefs] = useState(initialPrefs);
   const phone = useMediaQuery('(max-width: 760px)');
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  useBackgroundVideoPause();
 
   useEffect(() => savePrefs(localStorage, prefs), [prefs]);
   useEffect(() => paintTheme(prefs.theme), [prefs.theme]);

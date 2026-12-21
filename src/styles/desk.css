@@ -1,5 +1,5 @@
-/* Campus Desk · дизайн v3 — спокойное стекло поверх природы.
-   Идея прежняя: видео-фон (море, лес), тёплая тёмная и кремовая светлая темы, стекло, Golos Text.
+/* Campus Desk · дизайн v3 — спокойное стекло поверх фоновой картинки.
+   Тёплая тёмная и кремовая светлая темы, Golos Text.
    Всё в одном файле: токены → основа → оболочка → компоненты → экраны → адаптив → движение. */
 
 @font-face {
@@ -84,7 +84,7 @@
   --s-reopened: #f29cc7;
   --s-closed: #9ca59e;
   --s-cancelled: #80877f;
-  /* категории: у каждого раздела свой цвет (core.js → catStyle) */
+  /* категории: у каждого раздела свой цвет */
   --cat-plumbing: #6c9bff;
   --cat-electricity: #f2c94c;
   --cat-furniture: #dca06a;
@@ -340,11 +340,11 @@ hr {
   pointer-events: none;
   background: var(--canvas);
 }
-body.has-video .scene {
+body.has-photo .scene {
   background: var(--veil);
   opacity: calc(1 - var(--t) * 0.45);
 }
-.bgvideo {
+.bg-photo {
   position: fixed;
   inset: 0;
   z-index: -2;
@@ -3927,7 +3927,7 @@ dialog.dlg.out::backdrop {
   animation-delay: 0.24s;
 }
 
-/* View Transitions: старый экран тает поверх нового (пилюли перетекают отдельно — см. flipPlay в core.js) */
+/* View Transitions: старый экран тает поверх нового (пилюли перетекают отдельно — см. motion/flip.ts) */
 ::view-transition-old(root) {
   z-index: 1;
   mix-blend-mode: normal;
@@ -3960,7 +3960,7 @@ dialog.dlg.out::backdrop {
 }
 
 /* ================================================================ контраст (задание аудита, раздел 1–2)
-   Ползунок «Прозрачность стекла» по-прежнему 0–100 %, но всё, что несёт текст, не прозрачнее
+   Ползунок «Прозрачность стекла» 0–100 %, но всё, что несёт текст, не прозрачнее
    0,75 в тёмной теме и 0,78 в светлой; фон и вуаль следуют ползунку как раньше. */
 :root {
   --ga: calc(1 - var(--t) * 0.25);
