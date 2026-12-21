@@ -60,7 +60,10 @@ export function execMove(
 }
 
 /* какой вид файла этот пользователь может добавить к заявке сейчас */
-export function uploadKind(t: Ticket, me: Viewer): AttachmentKind | null {
+export function uploadKind(
+  t: Pick<Ticket, 'status' | 'applicant' | 'assignee'>,
+  me: Viewer,
+): AttachmentKind | null {
   if (isTerminal(t)) return null;
   if (isAdmin(me)) {
     if (t.status === 'in_progress') return 'after';
