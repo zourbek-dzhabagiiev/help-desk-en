@@ -1,6 +1,6 @@
 import { API_BASE } from '@/config';
 import type { Page, RefreshResponseDto } from './dto';
-import { errorFromResponse, networkError, sessionExpiredError } from './errors';
+import { ApiError, errorFromResponse, networkError, sessionExpiredError } from './errors';
 import { tokens } from './tokens';
 import { transport } from './transport';
 
@@ -38,21 +38,16 @@ export function buildUrl(path: string, query: Query = {}): URL {
 
 let refreshing: Promise<boolean> | null = null;
 
+/* false — сервер отказал, сессии больше нет. Сбой связи или сервера — это ошибка запроса,
+   а не конец сессии: токены остаются */
 async function doRefresh(refresh: string): Promise<boolean> {
-  try {
-    const r = await transport(API_BASE + '/auth/refresh/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ refresh }),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT),
-    });
-    if (!r.ok) return false;
-    const d = (await r.json()) as RefreshResponseDto;
-    tokens.set({ access: d.access, refresh: d.refresh || refresh });
-    return true;
-  } catch {
-    return false;
-  }
+  const url = new URL(API_BASE + '/auth/refresh/');
+  const r = await trySend(url, { method: 'POST', body: { refresh }, auth: false });
+  if (r.status >= 500 || r.status === 429) throw new ApiError(r.status);
+  if (!r.ok) return false;
+  const d = (await r.json()) as RefreshResponseDto;
+  tokens.set({ access: d.access, refresh: d.refresh || refresh });
+  return true;
 }
 
 /* Параллельные запросы с истёкшим access ждут одно общее обновление */

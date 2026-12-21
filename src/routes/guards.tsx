@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { isAdmin } from '@/domain/permissions';
 import { BootScreen } from '@/layout/BootScreen';
+import { RestoreError } from '@/layout/RestoreError';
 import { Shell } from '@/layout/Shell';
 import { Forbidden } from '@/layout/states';
 import { useSession } from '@/state/use-session';
@@ -11,6 +12,7 @@ import { isAllowed, type AccessRule } from './table';
 export function PublicGate() {
   const { status } = useSession();
   if (status === 'restoring') return <BootScreen />;
+  if (status === 'unreachable') return <RestoreError />;
   if (status === 'authenticated') return <Navigate to="/" replace />;
   return <Outlet />;
 }
@@ -19,6 +21,7 @@ export function PublicGate() {
 export function ProtectedShell() {
   const { status, me } = useSession();
   if (status === 'restoring') return <BootScreen />;
+  if (status === 'unreachable') return <RestoreError />;
   if (status === 'anonymous' || !me) return <Navigate to="/login" replace />;
   return <Shell me={me} />;
 }
