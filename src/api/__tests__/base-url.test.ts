@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { API_KEY, AUTH_KEY, isLocalUrl, pickApiBase, type KeyValueStore } from '../base-url';
-
-const STAND = 'https://urkash.194-5-65-28.sslip.io/api/v1';
+import {
+  API_KEY,
+  AUTH_KEY,
+  DEMO_BASE,
+  isLocalUrl,
+  pickApiBase,
+  type KeyValueStore,
+} from '../base-url';
 
 function memoryStore(initial: Record<string, string> = {}): KeyValueStore & {
   data: Map<string, string>;
@@ -32,13 +37,29 @@ describe('isLocalUrl', () => {
 });
 
 describe('pickApiBase', () => {
-  it('на чужом хосте — стенд', () => {
-    expect(pickApiBase(at('example.com'), memoryStore())).toBe(STAND);
+  it('без настроек работает демо-API', () => {
+    expect(pickApiBase(at('example.com'), memoryStore())).toBe(DEMO_BASE);
+    expect(DEMO_BASE).toContain('.invalid');
   });
 
-  it('на домене стенда — тот же адрес', () => {
-    const host = 'urkash.194-5-65-28.sslip.io';
-    expect(pickApiBase(at(host), memoryStore())).toBe(`https://${host}/api/v1`);
+  it('адрес из VITE_API_URL: полный или путь на том же домене', () => {
+    const external = 'https://api.example.com/api/v1/';
+    expect(pickApiBase(at('example.com'), memoryStore(), external)).toBe(
+      'https://api.example.com/api/v1',
+    );
+    expect(pickApiBase(at('example.com'), memoryStore(), '/api/v1')).toBe(
+      'https://example.com/api/v1',
+    );
+  });
+
+  it('смена адреса между сборками стирает токены', () => {
+    const store = memoryStore();
+    pickApiBase(at('example.com'), store, 'https://one.example.com');
+    store.setItem(AUTH_KEY, '{}');
+    pickApiBase(at('example.com'), store, 'https://one.example.com');
+    expect(store.data.has(AUTH_KEY)).toBe(true);
+    pickApiBase(at('example.com'), store, 'https://two.example.com');
+    expect(store.data.has(AUTH_KEY)).toBe(false);
   });
 
   it('?api= на локальном хосте запоминается без хвостового слэша, токены стираются', () => {
@@ -51,25 +72,26 @@ describe('pickApiBase', () => {
 
   it('?api= с чужим адресом на localhost игнорируется', () => {
     const store = memoryStore();
-    expect(pickApiBase(at('localhost', '?api=https://evil.example/api/v1'), store)).toBe(STAND);
+    expect(pickApiBase(at('localhost', '?api=https://evil.example/api/v1'), store)).toBe(DEMO_BASE);
     expect(store.data.has(API_KEY)).toBe(false);
   });
 
-  it('?api= на стенде игнорируется, сохранённый адрес и токены удаляются', () => {
+  it('?api= не на localhost игнорируется, сохранённый адрес и токены удаляются', () => {
     const store = memoryStore({ [API_KEY]: 'http://localhost:8000', [AUTH_KEY]: '{}' });
     const base = pickApiBase(at('example.com', '?api=http://localhost:9000'), store);
-    expect(base).toBe(STAND);
-    expect(store.data.size).toBe(0);
+    expect(base).toBe(DEMO_BASE);
+    expect(store.data.has(API_KEY)).toBe(false);
+    expect(store.data.has(AUTH_KEY)).toBe(false);
   });
 
   it('?api=default сбрасывает сохранённый адрес', () => {
     const store = memoryStore({ [API_KEY]: 'http://localhost:8000' });
-    expect(pickApiBase(at('localhost', '?api=default'), store)).toBe(STAND);
+    expect(pickApiBase(at('localhost', '?api=default'), store)).toBe(DEMO_BASE);
     expect(store.data.has(API_KEY)).toBe(false);
   });
 
   it('сохранённый нелокальный адрес отбрасывается', () => {
     const store = memoryStore({ [API_KEY]: 'https://evil.example' });
-    expect(pickApiBase(at('localhost'), store)).toBe(STAND);
+    expect(pickApiBase(at('localhost'), store)).toBe(DEMO_BASE);
   });
 });

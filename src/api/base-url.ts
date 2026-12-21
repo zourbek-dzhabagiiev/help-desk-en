@@ -4,9 +4,11 @@
    чужому серверу их отдавать нельзя. */
 export const API_KEY = 'desk.api';
 export const AUTH_KEY = 'desk.auth';
+const USED_KEY = 'desk.api.used';
 
-const STAND = 'https://urkash.194-5-65-28.sslip.io/api/v1';
-const SAME_ORIGIN_HOSTS = /(^|\.)urkash\.(194-5-65-28\.sslip\.io|tetrixuno\.ru)$/;
+/* Домен .invalid зарезервирован и не существует: демо-запросы не могут уйти наружу */
+export const DEMO_BASE = 'https://demo.invalid/api/v1';
+
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 
 export interface ApiLocation {
@@ -30,7 +32,10 @@ export function isLocalUrl(value: string): boolean {
   }
 }
 
-export function pickApiBase(loc: ApiLocation, store: KeyValueStore): string {
+const trimSlash = (url: string): string => url.replace(/\/+$/, '');
+
+/* Адрес из ?api=, запомненный на этом компьютере */
+function savedBase(loc: ApiLocation, store: KeyValueStore): string | null {
   let saved = store.getItem(API_KEY);
   const setSaved = (value: string | null) => {
     if (value === saved) return;
@@ -44,11 +49,18 @@ export function pickApiBase(loc: ApiLocation, store: KeyValueStore): string {
   else {
     const query = new URLSearchParams(loc.search).get('api');
     if (query === 'default') setSaved(null);
-    else if (query && isLocalUrl(query)) setSaved(query.replace(/\/+$/, ''));
+    else if (query && isLocalUrl(query)) setSaved(trimSlash(query));
     if (saved && !isLocalUrl(saved)) setSaved(null);
   }
+  return saved;
+}
 
-  if (saved) return saved;
-  if (SAME_ORIGIN_HOSTS.test(loc.hostname)) return loc.origin + '/api/v1';
-  return STAND;
+/* configured — адрес, заданный при сборке (VITE_API_URL); без него работает демо */
+export function pickApiBase(loc: ApiLocation, store: KeyValueStore, configured?: string): string {
+  const fallback = configured ? trimSlash(new URL(configured, loc.origin).href) : DEMO_BASE;
+  const base = savedBase(loc, store) ?? fallback;
+  const used = store.getItem(USED_KEY);
+  if (used && used !== base) store.removeItem(AUTH_KEY);
+  store.setItem(USED_KEY, base);
+  return base;
 }

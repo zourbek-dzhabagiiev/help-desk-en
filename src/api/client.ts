@@ -2,6 +2,7 @@ import { API_BASE } from '@/config';
 import type { Page, RefreshResponseDto } from './dto';
 import { errorFromResponse, networkError, sessionExpiredError } from './errors';
 import { tokens } from './tokens';
+import { transport } from './transport';
 
 /* Сервер может подвиснуть: 30 с на запрос, 2 мин на загрузку файла */
 const REQUEST_TIMEOUT = 30e3;
@@ -39,7 +40,7 @@ let refreshing: Promise<boolean> | null = null;
 
 async function doRefresh(refresh: string): Promise<boolean> {
   try {
-    const r = await fetch(API_BASE + '/auth/refresh/', {
+    const r = await transport(API_BASE + '/auth/refresh/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ refresh }),
@@ -79,7 +80,7 @@ function send(url: URL, opts: RequestOptions): Promise<Response> {
     payload = JSON.stringify(body);
   }
   const limit = form ? UPLOAD_TIMEOUT : REQUEST_TIMEOUT;
-  return fetch(url, { method, headers, body: payload, signal: AbortSignal.timeout(limit) });
+  return transport(url, { method, headers, body: payload, signal: AbortSignal.timeout(limit) });
 }
 
 async function trySend(url: URL, opts: RequestOptions): Promise<Response> {
