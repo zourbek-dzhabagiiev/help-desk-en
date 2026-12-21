@@ -4,6 +4,7 @@ import type { ReportPeriodQuery, TicketId } from '@/domain/types';
    invalidateQueries({ queryKey: queryKeys.tickets.all }) обновит и список, и все карточки. */
 export const queryKeys = {
   me: ['me'] as const,
+  consent: ['consent'] as const,
   directory: ['directory'] as const,
   refs: ['refs'] as const,
   users: ['users'] as const,

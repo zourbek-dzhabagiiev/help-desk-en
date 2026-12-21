@@ -1,10 +1,9 @@
-import { useQueryClient } from '@tanstack/react-query';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icon-names';
 import { useFailToast } from '@/components/use-fail-toast';
 import { firstName, formatFileSize } from '@/domain/format';
 import type { Attachment, User } from '@/domain/types';
-import { attachmentUrlOptions, useAttachmentUrl } from '@/state/queries/attachments';
+import { useAttachmentUrl, useLoadAttachment } from '@/state/queries/attachments';
 import { previewKind, type PreviewKind } from './attachments';
 import { saveUrl } from './save-url';
 
@@ -23,13 +22,13 @@ interface FileTileProps {
 export function FileTile({ file, author }: FileTileProps) {
   const failToast = useFailToast();
   const kind = previewKind(file.type);
-  const qc = useQueryClient();
+  const load = useLoadAttachment();
   const thumb = useAttachmentUrl(file.dl, kind === 'image' && !file.url);
   const src = file.url || thumb.data;
 
   const download = async () => {
     try {
-      saveUrl(await qc.fetchQuery(attachmentUrlOptions(file.dl)), file.name);
+      saveUrl(await load(file.dl), file.name);
     } catch (error) {
       failToast(error);
     }
