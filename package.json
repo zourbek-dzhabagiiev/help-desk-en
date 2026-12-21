@@ -1,7 +1,12 @@
 {
   "name": "campus-desk",
+  "description": "Веб-интерфейс help-desk кампуса: заявки, сроки SLA, роли и отчёты",
   "private": true,
+  "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
