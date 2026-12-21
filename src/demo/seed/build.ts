@@ -1,6 +1,6 @@
 import { PRIORITY } from '@/domain/constants/priority';
 import { isAwaitingAssignee, isFinished } from '@/domain/constants/statuses';
-import { nextId, type Db, type DbTicket, type DbUser } from '../db';
+import { nextId, nextTicketId, type Db, type DbTicket, type DbUser } from '../db';
 import { deadlines, logEvent, moveTo, notify } from '../events';
 import { TICKETS, type TicketSpec } from './tickets';
 import { seedUsers } from './users';
@@ -11,7 +11,7 @@ const ADMIN_ID = 3;
 const at = (ms: number): string => new Date(ms).toISOString();
 
 function draft(db: Db, spec: TicketSpec, created: number): DbTicket {
-  const id = nextId(db);
+  const id = nextTicketId(db);
   return {
     id,
     number: `${new Date(created).getFullYear()}-${String(id).padStart(5, '0')}`,

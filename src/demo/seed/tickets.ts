@@ -25,7 +25,7 @@ export const TICKETS: TicketSpec[] = [
   {
     title: 'Искрит розетка у окна',
     text: 'При включении зарядки из розетки летят искры.',
-    category: 102,
+    category: 105,
     location: 1,
     detail: 'ряд у окна',
     priority: 'critical',
@@ -37,7 +37,7 @@ export const TICKETS: TicketSpec[] = [
   {
     title: 'Не закрывается дверь переговорной',
     text: 'Доводчик сорван, дверь хлопает и не защёлкивается.',
-    category: 115,
+    category: 116,
     location: 5,
     priority: 'normal',
     status: 'new',
@@ -47,7 +47,7 @@ export const TICKETS: TicketSpec[] = [
   {
     title: 'Течёт кран на кухне',
     text: 'Капает из-под смесителя, на столешнице лужа.',
-    category: 101,
+    category: 103,
     location: 2,
     priority: 'high',
     status: 'assigned',
@@ -76,7 +76,7 @@ export const TICKETS: TicketSpec[] = [
     status: 'in_progress',
     by: 1,
     to: 2,
-    ago: 26,
+    ago: 10,
     comment: 'Особенно плохо в дальнем углу.',
   },
   {
@@ -125,7 +125,7 @@ export const TICKETS: TicketSpec[] = [
     by: 1,
     to: 2,
     ago: 50,
-    took: 10,
+    took: 47,
   },
   {
     title: 'Разлили кофе на ковёр',
@@ -143,7 +143,7 @@ export const TICKETS: TicketSpec[] = [
   {
     title: 'Заедает замок серверной',
     text: 'Ключ поворачивается с трудом.',
-    category: 114,
+    category: 115,
     location: 8,
     priority: 'high',
     status: 'closed',
@@ -182,7 +182,7 @@ export const TICKETS: TicketSpec[] = [
   {
     title: 'Не греет батарея',
     text: 'В переговорной холодно.',
-    category: 112,
+    category: 113,
     location: 5,
     priority: 'normal',
     status: 'closed',

@@ -28,6 +28,13 @@ async function setup() {
 }
 
 describe('демо-API: видимость', () => {
+  it('заявки нумеруются подряд', async () => {
+    const { admin, create } = await setup();
+    await create();
+    const ids = (await admin.tickets()).map(t => Number(t.number.split('-')[1]));
+    expect(ids.sort((a, b) => a - b)).toEqual(ids.map((_, i) => i + 1));
+  });
+
   it('каждая роль видит свои заявки', async () => {
     const { applicant, executor, admin, executorId } = await setup();
     const all = await admin.tickets();

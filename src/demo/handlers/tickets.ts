@@ -1,6 +1,6 @@
 import { PRIORITY, type Priority } from '@/domain/constants/priority';
 import { canSee, can, isApplicant } from '@/domain/permissions';
-import { nextId, type DbTicket } from '../db';
+import { nextTicketId, type DbTicket } from '../db';
 import { deadlines, logEvent, notify } from '../events';
 import { invalid, ok, refuse, required, text, type Ctx } from '../http';
 import { CATEGORIES, LOCATIONS } from '../seed/refs';
@@ -42,7 +42,7 @@ function category(ctx: Ctx): number | null {
 
 export function create(ctx: Ctx): Response {
   if (!can.create(ctx.me)) refuse(403, 'Заявки создают только заявители.');
-  const id = nextId(ctx.db);
+  const id = nextTicketId(ctx.db);
   const now = new Date(ctx.now).toISOString();
   const t: DbTicket = {
     id,
