@@ -1,28 +1,32 @@
-import type { ReactNode } from 'react';
+import type { ComponentType } from 'react';
 import { createHashRouter, type RouteObject } from 'react-router-dom';
-import { LoginScreen } from '@/features/auth/LoginScreen';
-import { RegisterScreen } from '@/features/auth/RegisterScreen';
-import { HomeScreen } from '@/features/home/HomeScreen';
-import { MapScreen } from '@/features/map/MapScreen';
-import { NotificationsScreen } from '@/features/notifications/NotificationsScreen';
-import { ProfileScreen } from '@/features/profile/ProfileScreen';
-import { ReportsScreen } from '@/features/reports/ReportsScreen';
-import { CreateTicketScreen } from '@/features/tickets/create/CreateTicketScreen';
-import { TicketScreen } from '@/features/tickets/detail/TicketScreen';
-import { TicketsScreen } from '@/features/tickets/list/TicketsScreen';
-import { UsersScreen } from '@/features/users/UsersScreen';
-import { animateRouter } from '@/motion/router-motion';
+import { BootScreen } from '@/layout/BootScreen';
 import { NotFound, RouteError } from '@/layout/states';
+import { animateRouter } from '@/motion/router-motion';
 import { HomeGate, ProtectedShell, PublicGate, RoleGuard } from './guards';
 import { specFor, type RoutePath } from './table';
 
+/* Каждый экран — отдельный чанк, он загружается при первом переходе */
+type ScreenLoader = () => Promise<ComponentType>;
+
+const screen =
+  (load: ScreenLoader, Wrap = ({ Screen }: { Screen: ComponentType }) => <Screen />) =>
+  async () => {
+    const Screen = await load();
+    return { element: <Wrap Screen={Screen} /> };
+  };
+
 /* Права и раздел меню берутся из таблицы маршрутов, чтобы они не расходились с экранами */
-function guarded(path: RoutePath, element: ReactNode): RouteObject {
+function guarded(path: RoutePath, load: ScreenLoader): RouteObject {
   const spec = specFor(path);
   return {
     path,
     handle: { nav: spec.nav },
-    element: <RoleGuard rule={spec}>{element}</RoleGuard>,
+    lazy: screen(load, ({ Screen }) => (
+      <RoleGuard rule={spec}>
+        <Screen />
+      </RoleGuard>
+    )),
   };
 }
 
@@ -30,31 +34,62 @@ export const routes: RouteObject[] = [
   {
     element: <PublicGate />,
     errorElement: <RouteError />,
+    HydrateFallback: BootScreen,
     children: [
-      { path: '/login', element: <LoginScreen /> },
-      { path: '/register', element: <RegisterScreen /> },
+      {
+        path: '/login',
+        lazy: screen(async () => (await import('@/features/auth/LoginScreen')).LoginScreen),
+      },
+      {
+        path: '/register',
+        lazy: screen(async () => (await import('@/features/auth/RegisterScreen')).RegisterScreen),
+      },
     ],
   },
   {
     element: <ProtectedShell />,
     errorElement: <RouteError />,
+    HydrateFallback: BootScreen,
     children: [
       {
         path: '/',
-        element: (
-          <HomeGate>
-            <HomeScreen />
-          </HomeGate>
+        lazy: screen(
+          async () => (await import('@/features/home/HomeScreen')).HomeScreen,
+          ({ Screen }) => (
+            <HomeGate>
+              <Screen />
+            </HomeGate>
+          ),
         ),
       },
-      guarded('/tickets', <TicketsScreen />),
-      guarded('/t/:id', <TicketScreen />),
-      guarded('/new', <CreateTicketScreen />),
-      guarded('/map', <MapScreen />),
-      guarded('/notifications', <NotificationsScreen />),
-      guarded('/profile', <ProfileScreen />),
-      guarded('/reports', <ReportsScreen />),
-      guarded('/users', <UsersScreen />),
+      guarded(
+        '/tickets',
+        async () => (await import('@/features/tickets/list/TicketsScreen')).TicketsScreen,
+      ),
+      guarded(
+        '/t/:id',
+        async () => (await import('@/features/tickets/detail/TicketScreen')).TicketScreen,
+      ),
+      guarded(
+        '/new',
+        async () =>
+          (await import('@/features/tickets/create/CreateTicketScreen')).CreateTicketScreen,
+      ),
+      guarded('/map', async () => (await import('@/features/map/MapScreen')).MapScreen),
+      guarded(
+        '/notifications',
+        async () =>
+          (await import('@/features/notifications/NotificationsScreen')).NotificationsScreen,
+      ),
+      guarded(
+        '/profile',
+        async () => (await import('@/features/profile/ProfileScreen')).ProfileScreen,
+      ),
+      guarded(
+        '/reports',
+        async () => (await import('@/features/reports/ReportsScreen')).ReportsScreen,
+      ),
+      guarded('/users', async () => (await import('@/features/users/UsersScreen')).UsersScreen),
       { path: '*', element: <NotFound /> },
     ],
   },
