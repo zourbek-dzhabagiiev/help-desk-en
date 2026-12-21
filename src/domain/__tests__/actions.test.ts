@@ -2,12 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { ACTIONS, actionsFor, type TicketAction } from '../actions';
 import { STATUS, type Status } from '../constants/statuses';
 import type { Role } from '../constants/roles';
-import legacy from './actions.legacy.json';
+import saved from './actions.snapshot.json';
 import { makeMe, makeTicket } from './factories';
 
-/* Снимок результатов таблицы ACTIONS из прежней версии приложения
-   на всех сочетаниях роли, статуса, исполнителя, числа переоткрытий и авторства заявки. */
-const snapshot: Record<string, string[]> = legacy;
+/* Эталонные результаты таблицы ACTIONS на всех сочетаниях роли, статуса, исполнителя, числа переоткрытий и авторства заявки. */
+const snapshot: Record<string, string[]> = saved;
 
 const ROLE_OF: Record<string, Role> = {
   applicant: 'employee',
@@ -19,7 +18,7 @@ const ASSIGNEE: Record<string, number | null> = { none: null, me: 10, other: 12 
 const describeAction = (a: TicketAction) =>
   `${a.label}|${a.key}|${a.primary ? 'p' : ''}${a.danger ? 'd' : ''}|${a.icon}`;
 
-describe('actionsFor совпадает с прежней версии', () => {
+describe('actionsFor совпадает со снимком', () => {
   it('снимок охватывает все сочетания', () => {
     expect(Object.keys(snapshot)).toHaveLength(3 * Object.keys(STATUS).length * 3 * 2 * 2);
   });
