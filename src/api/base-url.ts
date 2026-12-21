@@ -60,7 +60,7 @@ export function pickApiBase(loc: ApiLocation, store: KeyValueStore, configured?:
   const fallback = configured ? trimSlash(new URL(configured, loc.origin).href) : DEMO_BASE;
   const base = savedBase(loc, store) ?? fallback;
   const used = store.getItem(USED_KEY);
-  if (used && used !== base) store.removeItem(AUTH_KEY);
+  if (used !== base) store.removeItem(AUTH_KEY);
   store.setItem(USED_KEY, base);
   return base;
 }

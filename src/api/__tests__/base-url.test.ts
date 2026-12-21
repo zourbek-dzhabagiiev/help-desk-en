@@ -62,6 +62,12 @@ describe('pickApiBase', () => {
     expect(store.data.has(AUTH_KEY)).toBe(false);
   });
 
+  it('токены неизвестного происхождения не переживают запуск', () => {
+    const store = memoryStore({ [AUTH_KEY]: '{}' });
+    pickApiBase(at('example.com'), store, 'https://two.example.com');
+    expect(store.data.has(AUTH_KEY)).toBe(false);
+  });
+
   it('?api= на локальном хосте запоминается без хвостового слэша, токены стираются', () => {
     const store = memoryStore({ [AUTH_KEY]: '{}' });
     const base = pickApiBase(at('localhost', '?api=http://localhost:8000/api/v1/'), store);
