@@ -23,7 +23,7 @@ function BackgroundGrid() {
             style={
               key === 'none'
                 ? undefined
-                : { backgroundImage: `url(${import.meta.env.BASE_URL}assets/bg/${key}.jpg)` }
+                : { backgroundImage: `url(${import.meta.env.BASE_URL}assets/bg/${key}.webp)` }
             }
           />
           {BACKGROUNDS[key]}

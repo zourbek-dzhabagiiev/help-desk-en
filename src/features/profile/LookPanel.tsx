@@ -27,7 +27,7 @@ function BackgroundPicker() {
             <span
               className="pv"
               style={
-                key === 'none' ? undefined : { backgroundImage: `url(${base}assets/bg/${key}.jpg)` }
+                key === 'none' ? undefined : { backgroundImage: `url(${base}assets/bg/${key}.webp)` }
               }
             />
             {BACKGROUNDS[key]}

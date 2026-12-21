@@ -42,7 +42,7 @@ export function paintGlass(transparency: number, phone: boolean): void {
 
 function backgroundSrc(bg: Exclude<Background, 'none'>): string {
   if (bg === 'custom') return localStorage.getItem(CUSTOM_PHOTO_KEY) ?? '';
-  return `${import.meta.env.BASE_URL}assets/bg/${bg}.jpg`;
+  return `${import.meta.env.BASE_URL}assets/bg/${bg}.webp`;
 }
 
 /* Фон — картинка за приложением, вне корня React: её подставляет и убирает эта функция */
