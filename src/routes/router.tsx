@@ -39,11 +39,11 @@ export const routes: RouteObject[] = [
     children: [
       {
         path: '/login',
-        lazy: screen(async () => (await import('@/features/auth/LoginScreen')).LoginScreen),
+        lazy: screen(async () => (await import('@/pages/auth/ui/LoginScreen')).LoginScreen),
       },
       {
         path: '/register',
-        lazy: screen(async () => (await import('@/features/auth/RegisterScreen')).RegisterScreen),
+        lazy: screen(async () => (await import('@/pages/auth/ui/RegisterScreen')).RegisterScreen),
       },
     ],
   },
@@ -55,7 +55,7 @@ export const routes: RouteObject[] = [
       {
         path: '/',
         lazy: screen(
-          async () => (await import('@/features/home/HomeScreen')).HomeScreen,
+          async () => (await import('@/pages/home/ui/HomeScreen')).HomeScreen,
           ({ Screen }) => (
             <HomeGate>
               <Screen />
@@ -65,32 +65,32 @@ export const routes: RouteObject[] = [
       },
       guarded(
         '/tickets',
-        async () => (await import('@/features/tickets/list/TicketsScreen')).TicketsScreen,
+        async () => (await import('@/pages/tickets/ui/TicketsScreen')).TicketsScreen,
       ),
       guarded(
         '/t/:id',
-        async () => (await import('@/features/tickets/detail/TicketScreen')).TicketScreen,
+        async () => (await import('@/pages/ticket/ui/TicketScreen')).TicketScreen,
       ),
       guarded(
         '/new',
         async () =>
-          (await import('@/features/tickets/create/CreateTicketScreen')).CreateTicketScreen,
+          (await import('@/pages/create-ticket/ui/CreateTicketScreen')).CreateTicketScreen,
       ),
-      guarded('/map', async () => (await import('@/features/map/MapScreen')).MapScreen),
+      guarded('/map', async () => (await import('@/pages/map/ui/MapScreen')).MapScreen),
       guarded(
         '/notifications',
         async () =>
-          (await import('@/features/notifications/NotificationsScreen')).NotificationsScreen,
+          (await import('@/pages/notifications/ui/NotificationsScreen')).NotificationsScreen,
       ),
       guarded(
         '/profile',
-        async () => (await import('@/features/profile/ProfileScreen')).ProfileScreen,
+        async () => (await import('@/pages/profile/ui/ProfileScreen')).ProfileScreen,
       ),
       guarded(
         '/reports',
-        async () => (await import('@/features/reports/ReportsScreen')).ReportsScreen,
+        async () => (await import('@/pages/reports/ui/ReportsScreen')).ReportsScreen,
       ),
-      guarded('/users', async () => (await import('@/features/users/UsersScreen')).UsersScreen),
+      guarded('/users', async () => (await import('@/pages/users/ui/UsersScreen')).UsersScreen),
       { path: '*', element: <NotFound /> },
     ],
   },
