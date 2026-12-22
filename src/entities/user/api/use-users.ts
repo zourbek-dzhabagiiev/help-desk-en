@@ -1,12 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { fetchUsers } from '@/shared/api/endpoints/users';
-import { mergeUserRef } from '@/entities/user/model/user-ref';
+import { fetchUsers, queryKeys, STALE } from '@/shared/api';
+import { mergeUserRef } from '../model/user-ref';
 import { isAdmin } from '../model/roles';
-import type { User } from '@/shared/auth/user';
-import { useSession } from '@/shared/auth/use-session';
+import { type User, useSession } from '@/shared/auth';
 import { addUserRefs } from './add-user-refs';
-import { queryKeys } from '@/shared/api/query-keys';
-import { STALE } from '@/shared/api/timing';
 
 /* Список всех пользователей отдаётся только администраторам */
 export function useUsers() {

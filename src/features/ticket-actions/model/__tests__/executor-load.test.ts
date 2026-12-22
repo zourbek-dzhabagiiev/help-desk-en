@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { makeTicket } from '@/entities/ticket/testing/factories';
-import type { User } from '@/shared/auth/user';
+import { makeTicket } from '@/entities/ticket/testing';
+import type { User } from '@/shared/auth';
 import { executorLoad, loadText } from '../executor-load';
 
 const user = (id: number, over: Partial<User> = {}): User => ({

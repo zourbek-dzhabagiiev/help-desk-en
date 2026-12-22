@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeTicket } from '@/entities/ticket/testing/factories';
+import { makeTicket } from '@/entities/ticket/testing';
 import { editFormOf, editPatch, editProblem } from '../edit-form';
 
 const ticket = makeTicket({

@@ -1,6 +1,6 @@
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import type { User } from '@/shared/auth/user';
-import type { UserId } from '@/shared/config/ids';
+import type { Ticket } from '@/entities/ticket';
+import type { User } from '@/shared/auth';
+import type { UserId } from '@/shared/config';
 
 export const USER_TABS = ['all', 'pending', 'blocked'] as const;
 export type UserTab = (typeof USER_TABS)[number];

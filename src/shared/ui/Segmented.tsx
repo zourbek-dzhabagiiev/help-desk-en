@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { useFlip } from '@/shared/lib/hooks/use-flip';
+import { useFlip } from '@/shared/lib/hooks';
 import { Icon } from './Icon';
 import type { IconName } from './icon-names';
 

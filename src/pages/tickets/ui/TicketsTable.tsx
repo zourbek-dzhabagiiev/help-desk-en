@@ -1,8 +1,7 @@
-import type { ExecMove } from '@/shared/config/tickets';
-import { plural } from '@/shared/lib/format/format';
-import type { Me, User } from '@/shared/auth/user';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import type { Refs } from '@/entities/ticket/model/refs';
+import type { ExecMove } from '@/shared/config';
+import { plural } from '@/shared/lib/format';
+import type { Me, User } from '@/shared/auth';
+import type { Ticket, Refs } from '@/entities/ticket';
 import type { ListColumns } from '../model/columns';
 import { TicketRow } from './TicketRow';
 

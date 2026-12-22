@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import type { Ticket } from '@/entities/ticket/model/ticket';
+import { Icon } from '@/shared/ui';
+import type { Ticket } from '@/entities/ticket';
 import { slaSummary } from '../model/urgency';
 
 /* Экран «Заявка принята» */

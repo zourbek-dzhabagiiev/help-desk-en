@@ -1,10 +1,8 @@
-import { MS } from '@/shared/config/limits';
-import { isActive, isAwaitingAssignee, isFinished } from '@/shared/config/statuses';
-import { formatDuration } from '@/shared/lib/format/format';
-import { can, isApplicant, type ViewerOrNull } from '@/entities/user/model/roles';
+import { MS, isActive, isAwaitingAssignee, isFinished, type UserId } from '@/shared/config';
+import { formatDuration } from '@/shared/lib/format';
+import { can, isApplicant, type ViewerOrNull } from '@/entities/user/@x/ticket';
 import type { Ticket } from './ticket';
-import type { User } from '@/shared/auth/user';
-import type { UserId } from '@/shared/config/ids';
+import type { User } from '@/shared/auth';
 
 export type SlaState = 'off' | 'met' | 'missed' | 'over' | 'run';
 export type SlaTone = 'ok' | 'warn' | 'bad' | '';

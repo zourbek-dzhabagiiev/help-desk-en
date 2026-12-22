@@ -1,4 +1,4 @@
-import { Icon } from '@/shared/ui/Icon';
+import { Icon } from '@/shared/ui';
 
 const STARS = [1, 2, 3, 4, 5];
 

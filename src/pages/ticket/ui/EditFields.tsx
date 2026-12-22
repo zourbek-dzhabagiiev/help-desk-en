@@ -1,7 +1,6 @@
-import { Field } from '@/shared/ui/Field';
-import { PRIORITY, type Priority } from '@/shared/config/priority';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import type { Refs } from '@/entities/ticket/model/refs';
+import { Field } from '@/shared/ui';
+import { PRIORITY, type Priority } from '@/shared/config';
+import type { Ticket, Refs } from '@/entities/ticket';
 import { PlaceFields } from './PlaceFields';
 import type { EditForm } from '../model/edit-form';
 

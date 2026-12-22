@@ -1,6 +1,5 @@
-import type { NotificationPrefs } from '@/shared/api/notifications/notification';
-import type { UserId } from '@/shared/config/ids';
-import type { Role, UserStatus } from '@/shared/config/roles';
+import type { NotificationPrefs } from '@/shared/api';
+import type { UserId, Role, UserStatus } from '@/shared/config';
 
 export interface User {
   id: UserId;

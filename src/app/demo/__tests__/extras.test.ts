@@ -6,7 +6,7 @@ import type {
   TicketDetailDto,
   UnreadCountDto,
   UserDto,
-} from '@/shared/api/dto';
+} from '@/shared/api';
 import { createClient, NOW } from './client';
 
 async function setup() {

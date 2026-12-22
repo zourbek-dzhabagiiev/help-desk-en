@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIMITS } from '@/shared/config/limits';
+import { LIMITS } from '@/shared/config';
 import type { Attachment } from '../../model/ticket';
 import {
   groupAttachments,

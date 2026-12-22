@@ -1,6 +1,5 @@
-import { BUILDINGS, type Building } from '@/shared/config/campus';
-import { rootCategory } from '@/entities/ticket/model/categories';
-import type { Category, Location, Ticket } from '@/entities/ticket/model/ticket';
+import { BUILDINGS, type Building } from '@/shared/config';
+import { rootCategory, type Category, type Location, type Ticket } from '@/entities/ticket';
 
 export interface CategoryGroup {
   root: Category;

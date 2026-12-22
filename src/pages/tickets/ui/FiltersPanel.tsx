@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Icon } from '@/shared/ui/Icon';
-import { useMediaQuery } from '@/shared/lib/hooks/use-media-query';
+import { Icon } from '@/shared/ui';
+import { useMediaQuery } from '@/shared/lib/hooks';
 import { filterFieldSpecs, type FilterFieldsInput } from '../model/filter-fields';
 import { FilterSelect } from './FilterSelect';
 import { activeFilterCount } from '../model/query';

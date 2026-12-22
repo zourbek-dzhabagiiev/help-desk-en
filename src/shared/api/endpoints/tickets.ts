@@ -1,5 +1,4 @@
-import type { AttachmentKind } from '@/shared/config/tickets';
-import type { TicketId } from '@/shared/config/ids';
+import type { AttachmentKind, TicketId } from '@/shared/config';
 import type { HistoryEventDto, TicketDetailDto, TicketListDto } from '../dto';
 import type {
   AssignBody,

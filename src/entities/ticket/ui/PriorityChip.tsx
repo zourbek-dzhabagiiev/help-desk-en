@@ -1,4 +1,4 @@
-import { PRIORITY, type Priority } from '@/shared/config/priority';
+import { PRIORITY, type Priority } from '@/shared/config';
 import { BAR_SIZE, priorityBars } from './priority-bars';
 
 export function PriorityChip({ priority }: { priority: Priority }) {

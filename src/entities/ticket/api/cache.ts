@@ -1,10 +1,9 @@
 import type { QueryClient } from '@tanstack/react-query';
-import type { TicketDetailDto } from '@/shared/api/dto';
+import { type TicketDetailDto, queryKeys } from '@/shared/api';
 import { mapTicket } from '../model/ticket-mappers';
 import type { Ticket } from '../model/ticket';
-import type { TicketId } from '@/shared/config/ids';
-import { addUserRefs } from '@/entities/user/api/add-user-refs';
-import { queryKeys } from '@/shared/api/query-keys';
+import type { TicketId } from '@/shared/config';
+import { addUserRefs } from '@/entities/user/@x/ticket';
 import { collectUserRefs, refUserId, type TicketsById } from './ticket-data';
 
 /* Загруженные карточки: основа, на которую ложится списочный ответ */

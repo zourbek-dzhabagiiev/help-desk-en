@@ -1,9 +1,8 @@
 import type { CSSProperties } from 'react';
 import { categoryColorKey, categoryIcon } from '../model/categories';
 import type { Category } from '../model/ticket';
-import type { CategoryId } from '@/shared/config/ids';
-import { Icon } from '@/shared/ui/Icon';
-import { iconNameOr } from '@/shared/ui/icon-names';
+import type { CategoryId } from '@/shared/config';
+import { Icon, iconNameOr } from '@/shared/ui';
 
 interface CategoryBadgeProps {
   categories: readonly Category[];

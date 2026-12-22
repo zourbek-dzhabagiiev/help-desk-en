@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import { can } from '@/entities/user/model/roles';
-import { plural } from '@/shared/lib/format/format';
-import type { Me } from '@/shared/auth/user';
-import { useUnreadCount } from '@/shared/api/notifications/queries';
+import { Icon, ThemeToggle } from '@/shared/ui';
+import { can } from '@/entities/user';
+import { plural } from '@/shared/lib/format';
+import type { Me } from '@/shared/auth';
+import { useUnreadCount } from '@/shared/api';
 import { MeButton } from './MeButton';
-import { ThemeToggle } from '@/shared/ui/ThemeToggle';
 
 function Bell({ active }: { active: boolean }) {
   const { data: unread = 0 } = useUnreadCount();

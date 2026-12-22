@@ -1,4 +1,4 @@
-import type { NotificationPrefsDto } from '@/shared/api/dto';
+import type { NotificationPrefsDto } from '@/shared/api';
 import { noContent, ok, type Ctx } from '../http';
 
 const mine = (ctx: Ctx) => ctx.db.notifications.filter(n => n.userId === ctx.me.id);

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Location } from '@/entities/ticket/model/ticket';
-import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
+import type { Location } from '@/entities/ticket';
+import { useUiPrefs } from '@/shared/lib/ui-prefs';
 import { DRAFT_KEY, isEmptyDraft, parseDraft, type NewDraft } from './draft';
 import { withRoom } from './place';
 import { applyPrefill } from './prefill';

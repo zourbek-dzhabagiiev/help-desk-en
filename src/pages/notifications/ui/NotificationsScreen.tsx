@@ -1,8 +1,6 @@
-import { Icon } from '@/shared/ui/Icon';
-import { Page } from '@/shared/ui/page/Page';
-import { StatePanel } from '@/shared/ui/state-views';
-import { useNotifications } from '@/shared/api/notifications/queries';
-import { useTickets } from '@/entities/ticket/api/use-tickets';
+import { Icon, Page, StatePanel } from '@/shared/ui';
+import { useNotifications } from '@/shared/api';
+import { useTickets } from '@/entities/ticket';
 import { NotificationsView } from './NotificationsView';
 
 export function NotificationsScreen() {

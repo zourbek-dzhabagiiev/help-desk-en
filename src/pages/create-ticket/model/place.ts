@@ -1,6 +1,5 @@
-import type { Building } from '@/shared/config/campus';
-import type { Category, Location } from '@/entities/ticket/model/ticket';
-import { OTHER_CATEGORY_ID, rootCategory } from '@/entities/ticket/model/categories';
+import type { Building } from '@/shared/config';
+import { type Category, type Location, OTHER_CATEGORY_ID, rootCategory } from '@/entities/ticket';
 import type { NewDraft } from './draft';
 
 export const floorsOf = (locations: readonly Location[], building: Building): number[] =>

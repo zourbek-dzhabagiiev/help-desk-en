@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError, ERROR_CODES } from '@/shared/api/errors';
+import { ApiError, ERROR_CODES } from '@/shared/api';
 import { failText } from '../use-fail-toast';
 
 describe('текст ошибки для тоста', () => {

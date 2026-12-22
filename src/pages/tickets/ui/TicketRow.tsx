@@ -1,17 +1,20 @@
 import { Link } from 'react-router-dom';
-import { CategoryBadge } from '@/entities/ticket/ui/CategoryBadge';
-import { PriorityChip } from '@/entities/ticket/ui/PriorityChip';
-import { StatusChip } from '@/entities/ticket/ui/StatusChip';
-import { isExecutor } from '@/entities/user/model/roles';
-import { when } from '@/shared/lib/format/format';
-import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import type { Refs } from '@/entities/ticket/model/refs';
+import {
+  CategoryBadge,
+  PriorityChip,
+  StatusChip,
+  type Ticket,
+  type Refs,
+  DueCell,
+  categoryName,
+  placeOf,
+} from '@/entities/ticket';
+import { isExecutor } from '@/entities/user';
+import { when } from '@/shared/lib/format';
+import type { Me } from '@/shared/auth';
 import type { ListColumns } from '../model/columns';
-import { DueCell } from '@/entities/ticket/ui/DueCell';
-import { ExecSteps } from '@/features/ticket-actions/ui/ExecSteps';
-import { categoryName, placeOf } from '@/entities/ticket/lib/labels';
-import type { ExecMove } from '@/shared/config/tickets';
+import { ExecSteps } from '@/features/ticket-actions';
+import type { ExecMove } from '@/shared/config';
 
 interface TicketRowProps {
   ticket: Ticket;

@@ -1,5 +1,4 @@
-import { isApiError } from '@/shared/api/errors';
-import type { ConsentDto } from '@/shared/api/dto';
+import { isApiError, type ConsentDto } from '@/shared/api';
 import { useConsent } from '../api/consent';
 
 const describe = (c: ConsentDto) => `Версия ${String(c.version)}. ${String(c.body)}`;

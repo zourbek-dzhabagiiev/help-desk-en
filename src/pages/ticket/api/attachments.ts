@@ -1,6 +1,5 @@
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
-import { downloadAttachment } from '@/shared/api/endpoints/tickets';
-import { queryKeys } from '@/shared/api/query-keys';
+import { downloadAttachment, queryKeys } from '@/shared/api';
 
 /* Файл скачивается с токеном, поэтому <img src> на адрес API не подходит: получаем blob и
    кладём в кэш его локальный адрес. Содержимое вложения не меняется, повторно не грузим;

@@ -1,16 +1,10 @@
-import { LinkTabs } from '@/shared/ui/LinkTabs';
-import { Panel } from '@/shared/ui/Panel';
-import { can, isAdmin } from '@/entities/user/model/roles';
-import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import { Page } from '@/shared/ui/page/Page';
-import { useDirectory } from '@/entities/user/api/use-directory';
-import type { Refs } from '@/entities/ticket/model/refs';
-import { useUsers } from '@/entities/user/api/use-users';
-import { ExecMoveDialog } from '@/features/ticket-actions/ui/ExecMoveDialog';
+import { LinkTabs, Panel, Page } from '@/shared/ui';
+import { can, isAdmin, useDirectory, useUsers } from '@/entities/user';
+import type { Me } from '@/shared/auth';
+import type { Ticket, Refs } from '@/entities/ticket';
+import { ExecMoveDialog, useExecMoves } from '@/features/ticket-actions';
 import { FiltersPanel } from './FiltersPanel';
 import { ListBody } from './ListBody';
-import { useExecMoves } from '@/features/ticket-actions/model/use-exec-moves';
 import { useTicketList } from '../model/use-ticket-list';
 
 interface TicketsViewProps {

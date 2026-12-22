@@ -1,5 +1,5 @@
 import type { NotificationDto, NotificationPrefsDto } from '../dto';
-import type { UserId } from '@/shared/config/ids';
+import type { UserId } from '@/shared/config';
 import type { AppNotification, NotificationPrefs } from './notification';
 
 export const mapNotification = (n: NotificationDto, userId: UserId): AppNotification => ({

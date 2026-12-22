@@ -1,5 +1,5 @@
-import { ADMIN_ROLES, type Role } from '@/shared/config/roles';
-import type { User } from '@/shared/auth/user';
+import { ADMIN_ROLES, type Role } from '@/shared/config';
+import type { User } from '@/shared/auth';
 
 export type Viewer = Pick<User, 'id' | 'roles'>;
 export type ViewerOrNull = Viewer | null | undefined;

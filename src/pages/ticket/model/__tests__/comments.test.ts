@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Comment } from '@/entities/ticket/model/ticket';
+import type { Comment } from '@/entities/ticket';
 import { isSendable, isSubmitShortcut, visibleComments } from '../comments';
 
 const c = (id: number, internal: boolean): Comment => ({

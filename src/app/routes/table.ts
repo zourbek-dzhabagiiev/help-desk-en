@@ -1,5 +1,5 @@
-import { ADMIN_ROLES, STAFF_ROLES, type Role } from '@/shared/config/roles';
-import { hasRole, type ViewerOrNull } from '@/entities/user/model/roles';
+import { ADMIN_ROLES, STAFF_ROLES, type Role } from '@/shared/config';
+import { hasRole, type ViewerOrNull } from '@/entities/user';
 
 export interface AccessRule {
   /* Достаточно любой из ролей */

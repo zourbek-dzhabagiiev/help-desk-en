@@ -1,7 +1,6 @@
-import { Avatar } from '@/shared/ui/Avatar';
-import { Panel } from '@/shared/ui/Panel';
-import { plural } from '@/shared/lib/format/format';
-import type { ExecutorLoad } from '@/features/ticket-actions/model/executor-load';
+import { Avatar, Panel } from '@/shared/ui';
+import { plural } from '@/shared/lib/format';
+import type { ExecutorLoad } from '@/features/ticket-actions';
 import { loadTone, loadWidth } from '../model/overview';
 
 function LoadBar({ row, max }: { row: ExecutorLoad; max: number }) {

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { useMediaQuery } from '@/shared/lib/hooks/use-media-query';
+import { useMediaQuery } from '@/shared/lib/hooks';
 import { Icon } from './Icon';
 import type { IconName } from './icon-names';
 import { placeMenu } from './menu-position';

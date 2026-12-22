@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
-import { categoryColorKey, OTHER_CATEGORY_ID } from '@/entities/ticket/model/categories';
-import type { Category } from '@/entities/ticket/model/ticket';
+import { categoryColorKey, OTHER_CATEGORY_ID, type Category } from '@/entities/ticket';
 import { barWidth, type BarRow } from '../model/rows';
 
 interface BarListProps {

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { UploadItem } from '@/entities/ticket/api/upload';
-import { previewKind, selectFiles } from '@/entities/ticket/lib/attachments';
+import { type UploadItem, previewKind, selectFiles } from '@/entities/ticket';
 
 export interface NewFile {
   key: string;

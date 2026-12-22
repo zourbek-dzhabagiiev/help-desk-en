@@ -1,10 +1,8 @@
 import { useSearchParams } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import { Page } from '@/shared/ui/page/Page';
-import { StatePanel } from '@/shared/ui/state-views';
+import { Icon, Page, StatePanel } from '@/shared/ui';
 import { reportQuery } from '../model/report-period';
 import { useReports } from '../api/reports';
-import { useRefs } from '@/entities/ticket/api/use-refs';
+import { useRefs } from '@/entities/ticket';
 import { parsePeriod, periodSub } from '../model/period';
 import { ReportsView } from './ReportsView';
 

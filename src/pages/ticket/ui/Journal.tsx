@@ -1,5 +1,5 @@
-import { Icon } from '@/shared/ui/Icon';
-import { when } from '@/shared/lib/format/format';
+import { Icon } from '@/shared/ui';
+import { when } from '@/shared/lib/format';
 import type { JournalEntry, ChangePart } from '../model/journal';
 
 function Change({ parts }: { parts: readonly ChangePart[] }) {

@@ -1,4 +1,4 @@
-import { StatePanel } from '@/shared/ui/state-views';
+import { StatePanel } from '@/shared/ui';
 import type { UserTab } from '../model/filter';
 
 interface UsersEmptyProps {

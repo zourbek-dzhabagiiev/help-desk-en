@@ -1,4 +1,4 @@
-import { CUSTOM_PHOTO_KEY } from '@/shared/lib/ui-prefs/ui-prefs-storage';
+import { CUSTOM_PHOTO_KEY } from '@/shared/lib/ui-prefs';
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/webp', 'image/png'];
 const MAX_BYTES = 15 * 1024 * 1024;

@@ -1,15 +1,18 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Avatar } from '@/shared/ui/Avatar';
-import { CategoryBadge } from '@/entities/ticket/ui/CategoryBadge';
-import { Panel } from '@/shared/ui/Panel';
-import { findCategory, locationLabel, rootCategory } from '@/entities/ticket/model/categories';
-import { when } from '@/shared/lib/format/format';
-import { can, isAdmin, isApplicant } from '@/entities/user/model/roles';
-import type { Me, User } from '@/shared/auth/user';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import type { UserId } from '@/shared/config/ids';
-import type { Refs } from '@/entities/ticket/model/refs';
+import { Avatar, Panel } from '@/shared/ui';
+import {
+  CategoryBadge,
+  findCategory,
+  locationLabel,
+  rootCategory,
+  type Ticket,
+  type Refs,
+} from '@/entities/ticket';
+import { when } from '@/shared/lib/format';
+import { can, isAdmin, isApplicant } from '@/entities/user';
+import type { Me, User } from '@/shared/auth';
+import type { UserId } from '@/shared/config';
 
 interface DetailsPanelProps {
   ticket: Ticket;

@@ -1,6 +1,6 @@
-import type { UserRefDto } from '@/shared/api/dto';
-import type { UserId } from '@/shared/config/ids';
-import type { User } from '@/shared/auth/user';
+import type { UserRefDto } from '@/shared/api';
+import type { UserId } from '@/shared/config';
+import type { User } from '@/shared/auth';
 
 /* Заявителю служба приходит без id — её id строится по роли */
 export const userRefId = (u: UserRefDto): UserId => u.id ?? `role:${u.full_name || 'Служба'}`;

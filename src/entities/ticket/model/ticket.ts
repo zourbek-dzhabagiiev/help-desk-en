@@ -1,9 +1,15 @@
-import type { TicketId, UserId, CategoryId } from '@/shared/config/ids';
-import type { AttachmentKind, LinkKind } from '@/shared/config/tickets';
-import type { HistoryAction } from '@/shared/config/notifications';
-import type { Priority } from '@/shared/config/priority';
-import type { Status } from '@/shared/config/statuses';
-import type { Building, Zone } from '@/shared/config/campus';
+import type {
+  TicketId,
+  UserId,
+  CategoryId,
+  AttachmentKind,
+  LinkKind,
+  HistoryAction,
+  Priority,
+  Status,
+  Building,
+  Zone,
+} from '@/shared/config';
 
 /* Модели приложения — то, что получается из ответов API после мапперов. */
 

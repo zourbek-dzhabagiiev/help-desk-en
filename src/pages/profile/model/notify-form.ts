@@ -1,5 +1,5 @@
-import { NOTIFICATION_TYPE, type NotificationType } from '@/shared/config/notifications';
-import type { NotificationPrefs } from '@/shared/api/notifications/notification';
+import { NOTIFICATION_TYPE, type NotificationType } from '@/shared/config';
+import type { NotificationPrefs } from '@/shared/api';
 
 interface NotifyGroup {
   title: string;

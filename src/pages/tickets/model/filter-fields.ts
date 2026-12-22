@@ -1,7 +1,6 @@
-import { BUILDINGS } from '@/shared/config/campus';
-import { PRIORITY } from '@/shared/config/priority';
-import type { Category } from '@/entities/ticket/model/ticket';
-import type { User } from '@/shared/auth/user';
+import { BUILDINGS, PRIORITY } from '@/shared/config';
+import type { Category } from '@/entities/ticket';
+import type { User } from '@/shared/auth';
 import type { ListQuery } from './query';
 
 export type Option = readonly [value: string, label: string];

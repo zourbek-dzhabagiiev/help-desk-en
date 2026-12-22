@@ -8,13 +8,15 @@ import {
   type SetStateAction,
 } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { setOnExpired } from '@/shared/api/client';
-import { fetchMe, login as apiLogin, logout as apiLogout } from '@/shared/api/endpoints/auth';
-import { tokens } from '@/shared/api/tokens';
-import { mapMe } from '@/shared/auth/map-me';
-import type { Me } from '@/shared/auth/user';
+import {
+  setOnExpired,
+  fetchMe,
+  login as apiLogin,
+  logout as apiLogout,
+  tokens,
+} from '@/shared/api';
+import { mapMe, type Me, SessionContext, type SessionValue } from '@/shared/auth';
 import { anonymous, restoreSession, type SessionState } from './session-restore';
-import { SessionContext, type SessionValue } from '@/shared/auth/use-session';
 
 const EXPIRED_WITH_DRAFT_NOTICE =
   'Сессия завершилась. Войдите снова — введённые данные черновика сохранены.';

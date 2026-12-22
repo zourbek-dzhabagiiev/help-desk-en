@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Icon } from '@/shared/ui/Icon';
+import { Icon } from '@/shared/ui';
 
 const DELAY_MS = 250;
 

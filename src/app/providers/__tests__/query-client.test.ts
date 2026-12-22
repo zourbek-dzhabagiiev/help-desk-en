@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '@/shared/api/errors';
+import { ApiError } from '@/shared/api';
 import { shouldRetry } from '../query-client';
 
 describe('shouldRetry', () => {

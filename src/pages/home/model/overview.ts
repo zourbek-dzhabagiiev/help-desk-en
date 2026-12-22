@@ -1,8 +1,7 @@
-import { isAwaitingAssignee } from '@/shared/config/statuses';
-import { isOverdue, isReactOverdue } from '@/entities/ticket/model/sla';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import type { User } from '@/shared/auth/user';
-import { executorLoad, type ExecutorLoad } from '@/features/ticket-actions/model/executor-load';
+import { isAwaitingAssignee } from '@/shared/config';
+import { isOverdue, isReactOverdue, type Ticket } from '@/entities/ticket';
+import type { User } from '@/shared/auth';
+import { executorLoad, type ExecutorLoad } from '@/features/ticket-actions';
 
 export interface Overview {
   /* Ждут исполнителя, самые срочные по реакции — первыми */

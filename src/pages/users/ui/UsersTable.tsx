@@ -1,5 +1,5 @@
-import type { Me, User } from '@/shared/auth/user';
-import type { UserId } from '@/shared/config/ids';
+import type { Me, User } from '@/shared/auth';
+import type { UserId } from '@/shared/config';
 import { userActions, type UserAction } from '../model/actions';
 import { UserRow } from './UserRow';
 

@@ -1,4 +1,4 @@
-import { when } from '@/shared/lib/format/format';
+import { when } from '@/shared/lib/format';
 import type { SlaBoxView } from '../model/ticket-view';
 
 export function SlaBox({ label, part }: SlaBoxView) {

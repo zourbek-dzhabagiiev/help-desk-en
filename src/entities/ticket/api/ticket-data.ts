@@ -1,8 +1,8 @@
-import type { HistoryEventDto, TicketDetailDto, TicketListDto, UserRefDto } from '@/shared/api/dto';
-import { userRefId } from '@/entities/user/model/user-ref';
+import type { HistoryEventDto, TicketDetailDto, TicketListDto, UserRefDto } from '@/shared/api';
+import { userRefId } from '@/entities/user/@x/ticket';
 import { mapEvent, mapTicket, type RefUser } from '../model/ticket-mappers';
 import type { Ticket } from '../model/ticket';
-import type { TicketId } from '@/shared/config/ids';
+import type { TicketId } from '@/shared/config';
 
 export type TicketsById = ReadonlyMap<TicketId, Ticket>;
 

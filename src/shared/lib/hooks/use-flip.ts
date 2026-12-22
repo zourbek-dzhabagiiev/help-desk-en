@@ -1,6 +1,12 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
-import { playFlip, flipStep, rememberBox, takeBox } from '@/shared/lib/motion/flip';
-import { canAnimate, readMotionEnv } from '@/shared/lib/motion/policy';
+import {
+  playFlip,
+  flipStep,
+  rememberBox,
+  takeBox,
+  canAnimate,
+  readMotionEnv,
+} from '@/shared/lib/motion';
 
 /* Элемент с именем перетекает туда, где появился, с места, где только что исчез элемент с тем же именем.
    Так «пилюля» меню и вкладок переезжает на новый пункт, хотя в React это два разных узла. */

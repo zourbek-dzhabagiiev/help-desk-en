@@ -1,6 +1,6 @@
 import { Icon } from './Icon';
-import { centerOf } from '@/shared/lib/motion/reveal';
-import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
+import { centerOf } from '@/shared/lib/motion';
+import { useUiPrefs } from '@/shared/lib/ui-prefs';
 
 export function ThemeToggle() {
   const { prefs, toggleTheme } = useUiPrefs();

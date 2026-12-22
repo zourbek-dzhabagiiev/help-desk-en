@@ -1,9 +1,8 @@
-import { Avatar } from '@/shared/ui/Avatar';
-import { Icon } from '@/shared/ui/Icon';
-import { ROLES } from '@/shared/config/roles';
-import { primaryRole } from '@/entities/user/model/roles';
-import type { Me } from '@/shared/auth/user';
-import { useMenuAnchor } from '@/shared/lib/hooks/use-menu-anchor';
+import { Avatar, Icon } from '@/shared/ui';
+import { ROLES } from '@/shared/config';
+import { primaryRole } from '@/entities/user';
+import type { Me } from '@/shared/auth';
+import { useMenuAnchor } from '@/shared/lib/hooks';
 import { UserMenu } from './UserMenu';
 
 interface MeButtonProps {

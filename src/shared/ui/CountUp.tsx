@@ -1,4 +1,4 @@
-import { useCountUp } from '@/shared/lib/hooks/use-count-up';
+import { useCountUp } from '@/shared/lib/hooks';
 
 export function CountUp({ value }: { value: number | string }) {
   return <>{useCountUp(value)}</>;

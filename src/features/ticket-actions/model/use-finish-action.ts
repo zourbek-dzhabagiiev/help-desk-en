@@ -1,8 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useToast } from '@/shared/ui/toast-context';
-import { canSee } from '@/entities/ticket/model/permissions';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import { useSession } from '@/shared/auth/use-session';
+import { useToast } from '@/shared/ui';
+import { canSee, type Ticket } from '@/entities/ticket';
+import { useSession } from '@/shared/auth';
 
 /* После успешного действия: тост и, если заявка ушла из видимости (исполнитель вернул её
    администратору), возврат со страницы заявки к списку. В самом списке остаёмся на месте. */

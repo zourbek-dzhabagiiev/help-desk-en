@@ -1,4 +1,4 @@
-import type { IconName } from '@/shared/ui/icon-names';
+import type { IconName } from '@/shared/ui';
 import { dueLine, type DueLine } from './sla';
 import type { Ticket } from './ticket';
 

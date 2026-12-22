@@ -1,4 +1,4 @@
-import type { IconName } from '@/shared/ui/icon-names';
+import type { IconName } from '@/shared/ui';
 
 /* Диалоги с одним полем «причина»: отказ, переоткрытие, отмена */
 export type ReasonKey = 'reject' | 'reopen' | 'cancel' | 'exec_cancel';

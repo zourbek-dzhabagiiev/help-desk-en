@@ -1,9 +1,7 @@
-import { Avatar } from '@/shared/ui/Avatar';
-import { BusyButton } from '@/shared/ui/BusyButton';
-import { Field } from '@/shared/ui/Field';
-import { ROLES } from '@/shared/config/roles';
-import type { Me } from '@/shared/auth/user';
-import { visibleRoles } from '@/entities/user/model/user-roles';
+import { Avatar, BusyButton, Field } from '@/shared/ui';
+import { ROLES } from '@/shared/config';
+import type { Me } from '@/shared/auth';
+import { visibleRoles } from '@/entities/user';
 import { useProfileForm } from '../model/use-profile-form';
 
 function ProfileForm({ me }: { me: Me }) {

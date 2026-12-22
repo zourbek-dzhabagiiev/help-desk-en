@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchNotifications, fetchPrefs, fetchUnreadCount } from '../endpoints/notifications';
 import { mapNotification, mapPrefs } from './mappers';
 import type { AppNotification, NotificationPrefs } from './notification';
-import { useSession } from '@/shared/auth/use-session';
+import { useSession } from '@/shared/auth';
 import { queryKeys } from '../query-keys';
 import { POLL, STALE } from '../timing';
 

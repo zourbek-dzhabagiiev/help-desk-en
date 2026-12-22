@@ -1,7 +1,6 @@
-import { Panel } from '@/shared/ui/Panel';
-import type { Category } from '@/entities/ticket/model/ticket';
-import type { Reports } from '@/shared/api/reports-model';
-import { Page } from '@/shared/ui/page/Page';
+import { Panel, Page } from '@/shared/ui';
+import type { Category } from '@/entities/ticket';
+import type { Reports } from '@/shared/api';
 import { reportQuery, type ReportPeriod } from '../model/report-period';
 import { BarList } from './BarList';
 import { ExecutorsTable } from './ExecutorsTable';

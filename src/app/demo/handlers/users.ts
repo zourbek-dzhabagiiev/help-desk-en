@@ -1,4 +1,4 @@
-import { MANAGED_ROLES, type Role } from '@/shared/config/roles';
+import { MANAGED_ROLES, type Role } from '@/shared/config';
 import { invalid, ok, refuse, type Ctx } from '../http';
 import { findUser, userDto } from '../views';
 

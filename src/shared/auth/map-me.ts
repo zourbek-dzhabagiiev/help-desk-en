@@ -1,4 +1,4 @@
-import type { UserDto } from '@/shared/api/dto';
+import type { UserDto } from '@/shared/api';
 import type { Me } from './user';
 
 export const mapMe = (u: UserDto): Me => ({

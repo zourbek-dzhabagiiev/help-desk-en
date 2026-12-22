@@ -1,8 +1,6 @@
-import { isApiError } from '@/shared/api/errors';
+import { isApiError, addLink, createTicket, fetchTicketByNumber } from '@/shared/api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { addLink, createTicket, fetchTicketByNumber } from '@/shared/api/endpoints/tickets';
-import type { AttachmentKind, LinkKind } from '@/shared/config/tickets';
-import type { TicketId } from '@/shared/config/ids';
+import type { AttachmentKind, LinkKind, TicketId } from '@/shared/config';
 import { applyTicketDto } from './cache';
 import { createTicketBody, type NewTicket } from './bodies';
 import { refreshTickets, type WithUploadResult } from './ticket-actions';

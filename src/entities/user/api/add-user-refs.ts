@@ -1,6 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query';
-import type { UserRefDto } from '@/shared/api/dto';
-import { queryKeys } from '@/shared/api/query-keys';
+import { type UserRefDto, queryKeys } from '@/shared/api';
 import { withUserRefs, type UserDirectory } from '../model/directory';
 
 export function addUserRefs(qc: QueryClient, refs: Iterable<UserRefDto>): void {

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import { Pill } from '@/shared/ui/Pill';
+import { Icon, Pill } from '@/shared/ui';
 import type { NavItem } from './nav';
 
 interface NavItemLinkProps {

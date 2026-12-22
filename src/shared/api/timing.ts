@@ -1,4 +1,4 @@
-import { MS } from '@/shared/config/limits';
+import { MS } from '@/shared/config';
 
 /* Сколько данные считаются свежими: пока свежие, повторный запрос не уходит */
 export const STALE = {

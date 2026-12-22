@@ -1,10 +1,7 @@
-import { Icon } from '@/shared/ui/Icon';
-import { Page } from '@/shared/ui/page/Page';
-import { StatePanel } from '@/shared/ui/state-views';
-import { useRefs } from '@/entities/ticket/api/use-refs';
-import { useTickets } from '@/entities/ticket/api/use-tickets';
-import { useUsers } from '@/entities/user/api/use-users';
-import { useSession } from '@/shared/auth/use-session';
+import { Icon, Page, StatePanel } from '@/shared/ui';
+import { useRefs, useTickets } from '@/entities/ticket';
+import { useUsers } from '@/entities/user';
+import { useSession } from '@/shared/auth';
 import { HomeView } from './HomeView';
 
 export function HomeScreen() {

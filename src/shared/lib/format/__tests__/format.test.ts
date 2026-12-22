@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MS } from '@/shared/config/limits';
+import { MS } from '@/shared/config';
 import {
   ago,
   dayDiff,
@@ -10,7 +10,7 @@ import {
   plural,
   when,
 } from '../format';
-import { NOW } from '@/shared/lib/testing/clock';
+import { NOW } from '@/shared/lib/testing';
 
 describe('plural', () => {
   const word = (n: number) => plural(n, 'заявка', 'заявки', 'заявок');

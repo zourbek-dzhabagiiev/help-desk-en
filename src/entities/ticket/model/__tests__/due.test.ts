@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NOW, hoursFromNow, makeTicket } from '../../testing/factories';
+import { NOW, hoursFromNow, makeTicket } from '../../testing';
 import { dueView } from '../due';
 
 beforeEach(() => vi.useFakeTimers({ now: NOW }));

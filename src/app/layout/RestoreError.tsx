@@ -1,6 +1,5 @@
-import { Icon } from '@/shared/ui/Icon';
-import { useSession } from '@/shared/auth/use-session';
-import { StatePanel } from '@/shared/ui/state-views';
+import { Icon, StatePanel } from '@/shared/ui';
+import { useSession } from '@/shared/auth';
 
 /* Вход сохранён, но проверить его не вышло: предлагаем повторить, а не выкидываем на форму входа */
 export function RestoreError() {

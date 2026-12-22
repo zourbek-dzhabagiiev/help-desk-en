@@ -1,9 +1,15 @@
-import type { AttachmentKind, LinkKind } from '@/shared/config/tickets';
-import type { HistoryAction, NotificationType } from '@/shared/config/notifications';
-import type { Building, Zone } from '@/shared/config/campus';
-import type { Priority } from '@/shared/config/priority';
-import type { Role, UserStatus } from '@/shared/config/roles';
-import type { Status } from '@/shared/config/statuses';
+import type {
+  AttachmentKind,
+  LinkKind,
+  HistoryAction,
+  NotificationType,
+  Building,
+  Zone,
+  Priority,
+  Role,
+  UserStatus,
+  Status,
+} from '@/shared/config';
 import type {
   ReportCategoryRow,
   ReportExecutorRow,

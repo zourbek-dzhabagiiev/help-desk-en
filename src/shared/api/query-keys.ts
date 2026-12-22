@@ -1,5 +1,5 @@
 import type { ReportPeriodQuery } from './reports-model';
-import type { TicketId } from '@/shared/config/ids';
+import type { TicketId } from '@/shared/config';
 
 /* Ключи кэша TanStack Query. Общий префикс позволяет сбросить группу целиком:
    invalidateQueries({ queryKey: queryKeys.tickets.all }) обновит и список, и все карточки. */

@@ -1,9 +1,9 @@
 import type { ComponentType } from 'react';
 import { createHashRouter, type RouteObject } from 'react-router-dom';
 import { BootScreen } from '@/app/layout/BootScreen';
-import { NotFound } from '@/shared/ui/state-views';
+import { NotFound } from '@/shared/ui';
 import { RouteError } from '@/app/layout/RouteError';
-import { animateRouter } from '@/shared/lib/motion/router-motion';
+import { animateRouter } from '@/shared/lib/motion';
 import { HomeGate, ProtectedShell, PublicGate, RoleGuard } from './guards';
 import { specFor, type RoutePath } from './table';
 
@@ -39,11 +39,11 @@ export const routes: RouteObject[] = [
     children: [
       {
         path: '/login',
-        lazy: screen(async () => (await import('@/pages/auth/ui/LoginScreen')).LoginScreen),
+        lazy: screen(async () => (await import('@/pages/auth')).LoginScreen),
       },
       {
         path: '/register',
-        lazy: screen(async () => (await import('@/pages/auth/ui/RegisterScreen')).RegisterScreen),
+        lazy: screen(async () => (await import('@/pages/auth')).RegisterScreen),
       },
     ],
   },
@@ -55,7 +55,7 @@ export const routes: RouteObject[] = [
       {
         path: '/',
         lazy: screen(
-          async () => (await import('@/pages/home/ui/HomeScreen')).HomeScreen,
+          async () => (await import('@/pages/home')).HomeScreen,
           ({ Screen }) => (
             <HomeGate>
               <Screen />
@@ -63,31 +63,17 @@ export const routes: RouteObject[] = [
           ),
         ),
       },
-      guarded(
-        '/tickets',
-        async () => (await import('@/pages/tickets/ui/TicketsScreen')).TicketsScreen,
-      ),
-      guarded('/t/:id', async () => (await import('@/pages/ticket/ui/TicketScreen')).TicketScreen),
-      guarded(
-        '/new',
-        async () =>
-          (await import('@/pages/create-ticket/ui/CreateTicketScreen')).CreateTicketScreen,
-      ),
-      guarded('/map', async () => (await import('@/pages/map/ui/MapScreen')).MapScreen),
+      guarded('/tickets', async () => (await import('@/pages/tickets')).TicketsScreen),
+      guarded('/t/:id', async () => (await import('@/pages/ticket')).TicketScreen),
+      guarded('/new', async () => (await import('@/pages/create-ticket')).CreateTicketScreen),
+      guarded('/map', async () => (await import('@/pages/map')).MapScreen),
       guarded(
         '/notifications',
-        async () =>
-          (await import('@/pages/notifications/ui/NotificationsScreen')).NotificationsScreen,
+        async () => (await import('@/pages/notifications')).NotificationsScreen,
       ),
-      guarded(
-        '/profile',
-        async () => (await import('@/pages/profile/ui/ProfileScreen')).ProfileScreen,
-      ),
-      guarded(
-        '/reports',
-        async () => (await import('@/pages/reports/ui/ReportsScreen')).ReportsScreen,
-      ),
-      guarded('/users', async () => (await import('@/pages/users/ui/UsersScreen')).UsersScreen),
+      guarded('/profile', async () => (await import('@/pages/profile')).ProfileScreen),
+      guarded('/reports', async () => (await import('@/pages/reports')).ReportsScreen),
+      guarded('/users', async () => (await import('@/pages/users')).UsersScreen),
       { path: '*', element: <NotFound /> },
     ],
   },

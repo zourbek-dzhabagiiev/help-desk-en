@@ -1,11 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import { Page } from '@/shared/ui/page/Page';
-import { StatePanel } from '@/shared/ui/state-views';
-import { useRefs } from '@/entities/ticket/api/use-refs';
-import { useTicket } from '@/entities/ticket/api/use-tickets';
-import { useSession } from '@/shared/auth/use-session';
-import { parseTicketId } from '@/entities/ticket/lib/parse-id';
+import { Icon, Page, StatePanel } from '@/shared/ui';
+import { useRefs, useTicket, parseTicketId } from '@/entities/ticket';
+import { useSession } from '@/shared/auth';
 import { CreatedPanel } from './CreatedPanel';
 import { CreateForm } from './CreateForm';
 

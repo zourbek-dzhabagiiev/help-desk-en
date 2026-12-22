@@ -1,5 +1,5 @@
-import { Field } from '@/shared/ui/Field';
-import type { NotificationPrefs } from '@/shared/api/notifications/notification';
+import { Field } from '@/shared/ui';
+import type { NotificationPrefs } from '@/shared/api';
 import type { QuietError } from '../model/notify-form';
 
 interface QuietFieldsetProps {

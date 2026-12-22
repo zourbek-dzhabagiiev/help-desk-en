@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import type { EditTicketBody } from '@/shared/api/bodies';
-import type { TicketDetailDto } from '@/shared/api/dto';
 import {
+  type EditTicketBody,
+  type TicketDetailDto,
   addComment,
   assignTicket,
   cancelTicket,
@@ -11,11 +11,11 @@ import {
   reopenTicket,
   rejectTicket,
   startTicket,
-} from '@/shared/api/endpoints/tickets';
+  queryKeys,
+} from '@/shared/api';
 import type { Ticket } from '../model/ticket';
-import type { TicketId } from '@/shared/config/ids';
+import type { TicketId } from '@/shared/config';
 import { applyTicketDto } from './cache';
-import { queryKeys } from '@/shared/api/query-keys';
 import { uploadAll, type UploadItem } from './upload';
 
 export interface WithUploadResult {

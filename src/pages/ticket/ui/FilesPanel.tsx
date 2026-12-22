@@ -1,13 +1,12 @@
-import { Panel } from '@/shared/ui/Panel';
-import { LIMITS } from '@/shared/config/limits';
-import { uploadKind } from '@/entities/ticket/model/permissions';
-import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import { useDirectory } from '@/entities/user/api/use-directory';
+import { Panel } from '@/shared/ui';
+import { LIMITS } from '@/shared/config';
+import { uploadKind, type Ticket } from '@/entities/ticket';
+import type { Me } from '@/shared/auth';
+import { useDirectory } from '@/entities/user';
 import { AddFilesButton } from './AddFilesButton';
 import { FileGroups } from './FileGroups';
 import { useAddFiles } from '../model/use-add-files';
-import { useFileDrop } from '@/shared/lib/hooks/use-file-drop';
+import { useFileDrop } from '@/shared/lib/hooks';
 
 interface FilesPanelProps {
   ticket: Ticket;

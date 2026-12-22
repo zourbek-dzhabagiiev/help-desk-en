@@ -1,6 +1,5 @@
-import { isAdmin } from '@/entities/user/model/roles';
-import { useUsers } from '@/entities/user/api/use-users';
-import { useSession } from '@/shared/auth/use-session';
+import { isAdmin, useUsers } from '@/entities/user';
+import { useSession } from '@/shared/auth';
 
 /* Сколько аккаунтов ждёт подтверждения: счётчик в меню администратора */
 export function usePendingUsers(): number {

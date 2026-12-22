@@ -1,9 +1,6 @@
-import { Icon } from '@/shared/ui/Icon';
-import { Page } from '@/shared/ui/page/Page';
-import { StatePanel } from '@/shared/ui/state-views';
-import { useRefs } from '@/entities/ticket/api/use-refs';
-import { useTickets } from '@/entities/ticket/api/use-tickets';
-import { useSession } from '@/shared/auth/use-session';
+import { Icon, Page, StatePanel } from '@/shared/ui';
+import { useRefs, useTickets } from '@/entities/ticket';
+import { useSession } from '@/shared/auth';
 import { TicketsView } from './TicketsView';
 
 export function TicketsScreen() {

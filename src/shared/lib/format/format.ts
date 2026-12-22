@@ -1,4 +1,4 @@
-import { MS } from '@/shared/config/limits';
+import { MS } from '@/shared/config';
 
 const pad = (n: number): string => String(n).padStart(2, '0');
 

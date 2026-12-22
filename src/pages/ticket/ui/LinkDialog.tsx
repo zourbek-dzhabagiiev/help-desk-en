@@ -1,10 +1,7 @@
 import { useState } from 'react';
-import { Dialog } from '@/shared/ui/Dialog';
-import { Field } from '@/shared/ui/Field';
-import { useToast } from '@/shared/ui/toast-context';
-import type { LinkKind } from '@/shared/config/tickets';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import { useLinkTicketByNumber } from '@/entities/ticket/api/ticket-extras';
+import { Dialog, Field, useToast } from '@/shared/ui';
+import type { LinkKind } from '@/shared/config';
+import { type Ticket, useLinkTicketByNumber } from '@/entities/ticket';
 import { LinkKindField } from './LinkKindField';
 import { ticketNumberQuery } from '../model/link-number';
 

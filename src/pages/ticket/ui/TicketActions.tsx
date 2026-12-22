@@ -1,9 +1,6 @@
-import { Icon } from '@/shared/ui/Icon';
-import { Menu, type MenuEntry } from '@/shared/ui/Menu';
-import type { IconName } from '@/shared/ui/icon-names';
-import { useToast } from '@/shared/ui/toast-context';
-import type { TicketAction } from '@/entities/ticket/model/actions';
-import { useMenuAnchor } from '@/shared/lib/hooks/use-menu-anchor';
+import { Icon, Menu, type MenuEntry, type IconName, useToast } from '@/shared/ui';
+import type { TicketAction } from '@/entities/ticket';
+import { useMenuAnchor } from '@/shared/lib/hooks';
 import { MobileBar } from './MobileBar';
 import type { TicketActionsControl } from '../model/use-ticket-actions';
 import { ActionButton } from './ActionButton';

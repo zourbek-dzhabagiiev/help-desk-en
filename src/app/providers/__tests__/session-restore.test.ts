@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError, sessionExpiredError } from '@/shared/api/errors';
+import { ApiError, sessionExpiredError } from '@/shared/api';
 import { restoreSession } from '../session-restore';
 
 const user = { id: 1, email: 'u@example.com', status: 'active' as const };

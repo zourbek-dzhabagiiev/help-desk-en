@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '@/shared/api/errors';
+import { ApiError } from '@/shared/api';
 import { createTicketBody } from '../bodies';
 import { uploadAll } from '../upload';
 

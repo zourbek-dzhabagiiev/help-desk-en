@@ -1,5 +1,4 @@
-import { ACCEPT_TYPES } from '@/shared/config/tickets';
-import { LIMITS } from '@/shared/config/limits';
+import { ACCEPT_TYPES, LIMITS } from '@/shared/config';
 
 export const ACCEPT = ACCEPT_TYPES.join(',');
 

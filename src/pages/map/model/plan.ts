@@ -1,9 +1,6 @@
-import { BUILDINGS, type Building } from '@/shared/config/campus';
-import { isActive } from '@/shared/config/statuses';
-import { canSee } from '@/entities/ticket/model/permissions';
-import { isOverdue, isReactOverdue } from '@/entities/ticket/model/sla';
-import type { Location, Ticket } from '@/entities/ticket/model/ticket';
-import type { Me } from '@/shared/auth/user';
+import { BUILDINGS, type Building, isActive } from '@/shared/config';
+import { canSee, isOverdue, isReactOverdue, type Location, type Ticket } from '@/entities/ticket';
+import type { Me } from '@/shared/auth';
 
 export type RoomTone = 'bad' | 'has' | '';
 

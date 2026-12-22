@@ -1,4 +1,4 @@
-import type { Motion } from '@/shared/lib/ui-prefs/ui-prefs-storage';
+import type { Motion } from '@/shared/lib/ui-prefs';
 
 export interface MotionEnv {
   still: boolean;

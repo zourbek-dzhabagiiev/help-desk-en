@@ -1,10 +1,8 @@
 import { useNavigate } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import { Menu } from '@/shared/ui/Menu';
-import type { Me } from '@/shared/auth/user';
-import { useMenuAnchor } from '@/shared/lib/hooks/use-menu-anchor';
+import { Icon, Menu, Pill } from '@/shared/ui';
+import type { Me } from '@/shared/auth';
+import { useMenuAnchor } from '@/shared/lib/hooks';
 import { NavItemLink } from './NavItemLink';
-import { Pill } from '@/shared/ui/Pill';
 import { isCurrent, splitForTabBar, visibleNav } from './nav';
 import { usePendingUsers } from './use-pending-users';
 

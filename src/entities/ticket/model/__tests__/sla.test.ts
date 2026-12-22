@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Status } from '@/shared/config/statuses';
+import type { Status } from '@/shared/config';
 import { dueLine, isOverdue, isReactOverdue, slaOf } from '../sla';
-import { hoursFromNow, makeTicket, NOW } from '../../testing/factories';
+import { hoursFromNow, makeTicket, NOW } from '../../testing';
 
 beforeEach(() => {
   vi.useFakeTimers();

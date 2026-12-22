@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ACTIONS, actionsFor, type TicketAction } from '../actions';
-import { STATUS, type Status } from '@/shared/config/statuses';
-import type { Role } from '@/shared/config/roles';
+import { STATUS, type Status, type Role } from '@/shared/config';
 import saved from './actions.snapshot.json';
-import { makeMe, makeTicket } from '../../testing/factories';
+import { makeMe, makeTicket } from '../../testing';
 
 /* Эталонные результаты таблицы ACTIONS на всех сочетаниях роли, статуса, исполнителя, числа переоткрытий и авторства заявки. */
 const snapshot: Record<string, string[]> = saved;

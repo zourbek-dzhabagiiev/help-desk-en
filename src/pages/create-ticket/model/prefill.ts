@@ -1,4 +1,4 @@
-import type { Location } from '@/entities/ticket/model/ticket';
+import type { Location } from '@/entities/ticket';
 import type { NewDraft } from './draft';
 import { withRoom } from './place';
 

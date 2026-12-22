@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { CategoryBadge } from '@/entities/ticket/ui/CategoryBadge';
-import { Icon } from '@/shared/ui/Icon';
-import { StatusChip } from '@/entities/ticket/ui/StatusChip';
-import { isActive } from '@/shared/config/statuses';
-import { nextStep } from '@/entities/ticket/model/sla';
-import type { Me, User } from '@/shared/auth/user';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import type { UserId } from '@/shared/config/ids';
-import type { Refs } from '@/entities/ticket/model/refs';
-import { DueCell } from '@/entities/ticket/ui/DueCell';
-import { placeOf } from '@/entities/ticket/lib/labels';
+import {
+  CategoryBadge,
+  StatusChip,
+  nextStep,
+  type Ticket,
+  type Refs,
+  DueCell,
+  placeOf,
+} from '@/entities/ticket';
+import { Icon } from '@/shared/ui';
+import { isActive, type UserId } from '@/shared/config';
+import type { Me, User } from '@/shared/auth';
 
 interface QueueRowProps {
   ticket: Ticket;

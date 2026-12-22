@@ -1,7 +1,7 @@
-import { STATUS } from '@/shared/config/statuses';
-import { when } from '@/shared/lib/format/format';
-import type { HistoryEvent } from '@/entities/ticket/model/ticket';
-import type { IconName } from '@/shared/ui/icon-names';
+import { STATUS } from '@/shared/config';
+import { when } from '@/shared/lib/format';
+import type { HistoryEvent } from '@/entities/ticket';
+import type { IconName } from '@/shared/ui';
 
 /* Кусок строки об изменении: зачёркнутое старое, выделенное новое, номер заявки или обычный текст */
 export interface ChangePart {

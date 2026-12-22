@@ -1,12 +1,11 @@
-import { can } from '@/entities/user/model/roles';
-import type { Me } from '@/shared/auth/user';
-import { findUser, type UserDirectory } from '@/entities/user/model/directory';
-import type { Refs } from '@/entities/ticket/model/refs';
+import { can, findUser, type UserDirectory } from '@/entities/user';
+import type { Me } from '@/shared/auth';
+import type { Refs } from '@/entities/ticket';
 import { columnsFor } from '../model/columns';
 import { ListEmpty } from './ListEmpty';
 import { Pager } from './Pager';
 import { TicketsTable } from './TicketsTable';
-import type { useExecMoves } from '@/features/ticket-actions/model/use-exec-moves';
+import type { useExecMoves } from '@/features/ticket-actions';
 import type { useTicketList } from '../model/use-ticket-list';
 
 interface ListBodyProps {

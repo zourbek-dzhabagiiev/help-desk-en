@@ -1,6 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from 'react-router-dom';
-import { ToastProvider } from '@/shared/ui/ToastProvider';
+import { ToastProvider } from '@/shared/ui';
 import { createRouter } from '@/app/routes/router';
 import { queryClient } from '@/app/providers/query-client';
 import { SessionProvider } from '@/app/providers/session';

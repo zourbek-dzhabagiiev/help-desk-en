@@ -3,6 +3,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import boundaries from './eslint.boundaries.js';
 
 export default tseslint.config(
   { ignores: ['dist', 'node_modules'] },
@@ -24,4 +25,5 @@ export default tseslint.config(
     files: ['src/**/*.test.ts'],
     rules: { 'max-lines-per-function': 'off' },
   },
+  ...boundaries,
 );

@@ -1,5 +1,5 @@
-import { isAdmin } from '@/entities/user/model/roles';
-import type { Me, User } from '@/shared/auth/user';
+import { isAdmin } from '@/entities/user';
+import type { Me, User } from '@/shared/auth';
 
 export type UserAction = 'approve' | 'roles' | 'block';
 

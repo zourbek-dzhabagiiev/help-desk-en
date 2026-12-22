@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
+import { useUiPrefs } from '@/shared/lib/ui-prefs';
 
 const CLOSE_MS = 200;
 const PAGE = '#page';

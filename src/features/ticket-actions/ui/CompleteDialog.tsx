@@ -1,11 +1,7 @@
 import { useState } from 'react';
-import { Dialog } from '@/shared/ui/Dialog';
-import { Field } from '@/shared/ui/Field';
-import { useToast } from '@/shared/ui/toast-context';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import { useCompleteTicket } from '@/entities/ticket/api/ticket-actions';
+import { Dialog, Field, useToast } from '@/shared/ui';
+import { type Ticket, useCompleteTicket, TicketLine } from '@/entities/ticket';
 import { AfterPhotos } from './AfterPhotos';
-import { TicketLine } from '@/entities/ticket/ui/TicketLine';
 import { useAfterPhotos } from '../model/use-after-photos';
 import { useFinishAction } from '../model/use-finish-action';
 

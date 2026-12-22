@@ -1,4 +1,4 @@
-import { isApiError, isSessionExpired } from '@/shared/api/errors';
+import { isApiError, isSessionExpired } from '@/shared/api';
 import { useToast } from './toast-context';
 
 const FALLBACK = 'Что-то пошло не так. Попробуйте ещё раз.';

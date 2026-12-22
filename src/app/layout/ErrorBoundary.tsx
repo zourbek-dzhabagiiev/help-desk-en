@@ -1,6 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { Icon } from '@/shared/ui/Icon';
-import { StatePanel } from '@/shared/ui/state-views';
+import { Icon, StatePanel } from '@/shared/ui';
 
 interface ErrorBoundaryProps {
   children: ReactNode;

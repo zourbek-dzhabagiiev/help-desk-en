@@ -1,8 +1,6 @@
-import { LIMITS } from '@/shared/config/limits';
-import { LINK_KIND, type LinkKind } from '@/shared/config/tickets';
-import { fileProblem } from '@/entities/ticket/lib/files';
-import { can, isApplicant } from '@/entities/user/model/roles';
-import { canComment, canSee, uploadKind } from '@/entities/ticket/model/permissions';
+import { LIMITS, LINK_KIND, type LinkKind } from '@/shared/config';
+import { fileProblem, canComment, canSee, uploadKind } from '@/entities/ticket';
+import { can, isApplicant } from '@/entities/user';
 import { nextId, type DbFile } from '../db';
 import { logEvent, notify } from '../events';
 import { invalid, ok, refuse, required, type Ctx } from '../http';

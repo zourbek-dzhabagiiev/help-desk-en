@@ -1,6 +1,4 @@
-import { Icon } from '@/shared/ui/Icon';
-import { Page } from '@/shared/ui/page/Page';
-import { StatePanel } from '@/shared/ui/state-views';
+import { Icon, Page, StatePanel } from '@/shared/ui';
 
 const CRUMBS = [{ label: 'Заявки', to: '/tickets' }, { label: 'Заявка' }];
 

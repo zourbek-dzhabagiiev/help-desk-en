@@ -1,4 +1,4 @@
-import type { Refs } from '@/entities/ticket/model/refs';
+import type { Refs } from '@/entities/ticket';
 import { CategoryStep } from './CategoryStep';
 import { DescriptionStep } from './DescriptionStep';
 import type { NewDraft } from '../model/draft';

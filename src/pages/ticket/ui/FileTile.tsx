@@ -1,11 +1,8 @@
-import { Icon } from '@/shared/ui/Icon';
-import type { IconName } from '@/shared/ui/icon-names';
-import { useFailToast } from '@/shared/ui/use-fail-toast';
-import { firstName, formatFileSize } from '@/shared/lib/format/format';
-import type { Attachment } from '@/entities/ticket/model/ticket';
-import type { User } from '@/shared/auth/user';
+import { Icon, type IconName, useFailToast } from '@/shared/ui';
+import { firstName, formatFileSize } from '@/shared/lib/format';
+import { type Attachment, previewKind, type PreviewKind } from '@/entities/ticket';
+import type { User } from '@/shared/auth';
 import { useAttachmentUrl, useLoadAttachment } from '../api/attachments';
-import { previewKind, type PreviewKind } from '@/entities/ticket/lib/attachments';
 import { saveUrl } from '../lib/save-url';
 
 const FALLBACK_ICON: Record<PreviewKind, IconName> = {

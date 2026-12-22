@@ -1,10 +1,9 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import { can } from '@/entities/user/model/roles';
-import type { Me } from '@/shared/auth/user';
-import { useNotificationPrefs } from '@/shared/api/notifications/queries';
-import { useSession } from '@/shared/auth/use-session';
+import { Icon } from '@/shared/ui';
+import { can } from '@/entities/user';
+import { type Me, useSession } from '@/shared/auth';
+import { useNotificationPrefs } from '@/shared/api';
 import { NotifyForm } from './NotifyForm';
 
 function PrefsBody() {

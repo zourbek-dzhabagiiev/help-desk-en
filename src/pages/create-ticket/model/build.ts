@@ -1,4 +1,4 @@
-import type { NewTicket } from '@/entities/ticket/api/bodies';
+import type { NewTicket } from '@/entities/ticket';
 import type { NewDraft } from './draft';
 import { resolveTitle } from './validate';
 

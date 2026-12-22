@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { User } from '@/shared/auth/user';
+import type { User } from '@/shared/auth';
 import { userActions } from '../actions';
 import { filterUsers, parseTab, tabCount, ticketCounts } from '../filter';
 

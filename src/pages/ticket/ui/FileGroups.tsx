@@ -1,7 +1,5 @@
-import { findUser } from '@/entities/user/model/directory';
-import type { UserDirectory } from '@/entities/user/model/directory';
-import type { Attachment } from '@/entities/ticket/model/ticket';
-import { groupAttachments } from '@/entities/ticket/lib/attachments';
+import { findUser, type UserDirectory } from '@/entities/user';
+import { type Attachment, groupAttachments } from '@/entities/ticket';
 import { FileTile } from './FileTile';
 
 interface FileGroupsProps {

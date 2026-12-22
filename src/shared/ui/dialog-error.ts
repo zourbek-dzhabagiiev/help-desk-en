@@ -1,4 +1,4 @@
-import { ERROR_CODES, isApiError } from '@/shared/api/errors';
+import { ERROR_CODES, isApiError } from '@/shared/api';
 
 const FALLBACK = 'Не удалось сохранить. Попробуйте ещё раз.';
 

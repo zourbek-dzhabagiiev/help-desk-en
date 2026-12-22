@@ -1,7 +1,6 @@
-import { Field } from '@/shared/ui/Field';
-import { Segmented, type SegmentOption } from '@/shared/ui/Segmented';
-import { BUILDINGS, ZONES, type Building } from '@/shared/config/campus';
-import type { Location } from '@/entities/ticket/model/ticket';
+import { Field, Segmented, type SegmentOption } from '@/shared/ui';
+import { BUILDINGS, ZONES, type Building } from '@/shared/config';
+import type { Location } from '@/entities/ticket';
 import type { NewDraft } from '../model/draft';
 import { effectiveFloor, floorsOf, roomsOf } from '../model/place';
 import type { FormErrors } from '../model/validate';

@@ -1,6 +1,5 @@
-import { BUILDINGS, type Building } from '@/shared/config/campus';
-import { PRIORITY, type Priority } from '@/shared/config/priority';
-import type { DraftValue } from '@/shared/lib/ui-prefs/ui-prefs-storage';
+import { BUILDINGS, type Building, PRIORITY, type Priority } from '@/shared/config';
+import type { DraftValue } from '@/shared/lib/ui-prefs';
 
 /* Ключ черновика в ui-prefs */
 export const DRAFT_KEY = 'new';

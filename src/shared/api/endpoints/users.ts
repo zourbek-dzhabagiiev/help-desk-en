@@ -1,4 +1,4 @@
-import type { Role } from '@/shared/config/roles';
+import type { Role } from '@/shared/config';
 import type { UserDto } from '../dto';
 import { fetchAll, request } from '../client';
 

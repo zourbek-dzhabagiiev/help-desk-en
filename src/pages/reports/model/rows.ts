@@ -1,10 +1,5 @@
-import { PRIORITY, type Priority } from '@/shared/config/priority';
-import { STATUS, type Status } from '@/shared/config/statuses';
-import type {
-  ReportCategoryRow,
-  ReportLocationRow,
-  ReportSummary,
-} from '@/shared/api/reports-model';
+import { PRIORITY, type Priority, STATUS, type Status } from '@/shared/config';
+import type { ReportCategoryRow, ReportLocationRow, ReportSummary } from '@/shared/api';
 
 export type BarTone = 'bad' | 'warn';
 

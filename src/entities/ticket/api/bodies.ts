@@ -1,5 +1,5 @@
-import type { CreateTicketBody } from '@/shared/api/bodies';
-import type { CategoryId } from '@/shared/config/ids';
+import type { CreateTicketBody } from '@/shared/api';
+import type { CategoryId } from '@/shared/config';
 
 export interface NewTicket {
   title: string;

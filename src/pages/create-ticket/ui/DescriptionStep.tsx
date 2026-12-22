@@ -1,6 +1,5 @@
-import { Field } from '@/shared/ui/Field';
-import { findCategory } from '@/entities/ticket/model/categories';
-import type { Category } from '@/entities/ticket/model/ticket';
+import { Field } from '@/shared/ui';
+import { findCategory, type Category } from '@/entities/ticket';
 import type { NewDraft } from '../model/draft';
 import type { FormErrors } from '../model/validate';
 

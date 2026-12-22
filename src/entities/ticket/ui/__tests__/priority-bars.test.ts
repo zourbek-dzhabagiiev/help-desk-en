@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PRIORITY } from '@/shared/config/priority';
+import { PRIORITY } from '@/shared/config';
 import { priorityBars } from '../priority-bars';
 
 describe('столбики срочности', () => {

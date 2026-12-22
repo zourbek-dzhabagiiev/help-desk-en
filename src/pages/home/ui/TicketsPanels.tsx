@@ -1,10 +1,7 @@
-import { EmptyState } from '@/shared/ui/EmptyState';
-import { Icon } from '@/shared/ui/Icon';
-import { Panel } from '@/shared/ui/Panel';
-import type { Me, User } from '@/shared/auth/user';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import type { UserId } from '@/shared/config/ids';
-import type { Refs } from '@/entities/ticket/model/refs';
+import { EmptyState, Icon, Panel } from '@/shared/ui';
+import type { Me, User } from '@/shared/auth';
+import type { Ticket, Refs } from '@/entities/ticket';
+import type { UserId } from '@/shared/config';
 import { QueueRow } from './QueueRow';
 
 interface PanelsProps {

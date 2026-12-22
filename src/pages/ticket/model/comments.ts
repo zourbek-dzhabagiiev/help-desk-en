@@ -1,5 +1,5 @@
-import type { Comment } from '@/entities/ticket/model/ticket';
-import type { TicketId } from '@/shared/config/ids';
+import type { Comment } from '@/entities/ticket';
+import type { TicketId } from '@/shared/config';
 
 /* Служебные комментарии заявитель не видит */
 export const visibleComments = (comments: readonly Comment[], staff: boolean): Comment[] =>

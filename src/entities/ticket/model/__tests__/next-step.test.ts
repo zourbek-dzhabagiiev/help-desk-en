@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { STATUS, type Status } from '@/shared/config/statuses';
+import { STATUS, type Status } from '@/shared/config';
 import { nextStep } from '../sla';
-import type { User } from '@/shared/auth/user';
-import { makeMe, makeTicket, NOW } from '../../testing/factories';
+import type { User } from '@/shared/auth';
+import { makeMe, makeTicket, NOW } from '../../testing';
 
 beforeEach(() => {
   vi.useFakeTimers();

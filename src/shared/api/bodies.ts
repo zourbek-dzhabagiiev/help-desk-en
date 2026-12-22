@@ -1,7 +1,4 @@
-import type { Priority } from '@/shared/config/priority';
-import type { Role } from '@/shared/config/roles';
-import type { LinkKind } from '@/shared/config/tickets';
-import type { TicketId } from '@/shared/config/ids';
+import type { Priority, Role, LinkKind, TicketId } from '@/shared/config';
 
 /* Тела запросов к серверу */
 

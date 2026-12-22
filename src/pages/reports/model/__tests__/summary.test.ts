@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ReportSla, ReportSummary } from '@/shared/api/reports-model';
+import type { ReportSla, ReportSummary } from '@/shared/api';
 import { summaryCards } from '../summary';
 
 const summary: ReportSummary = {

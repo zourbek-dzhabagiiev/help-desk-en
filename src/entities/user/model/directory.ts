@@ -1,7 +1,7 @@
-import { mergeUserRef, userRefId } from '@/entities/user/model/user-ref';
-import type { UserRefDto } from '@/shared/api/dto';
-import type { User } from '@/shared/auth/user';
-import type { UserId } from '@/shared/config/ids';
+import { mergeUserRef, userRefId } from './user-ref';
+import type { UserRefDto } from '@/shared/api';
+import type { User } from '@/shared/auth';
+import type { UserId } from '@/shared/config';
 
 /* Все пользователи, которых мы видели: из /users/ и из вложенных объектов заявок.
    Нужен, чтобы по id показать имя автора, заявителя или исполнителя. */

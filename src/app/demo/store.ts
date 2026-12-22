@@ -1,4 +1,4 @@
-import type { KeyValueStore } from '@/shared/config/api/base-url';
+import type { KeyValueStore } from '@/shared/config/api';
 import type { Db } from './db';
 import { seedDb } from './seed/build';
 

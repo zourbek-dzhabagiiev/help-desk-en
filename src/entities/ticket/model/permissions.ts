@@ -1,8 +1,15 @@
-import type { EXEC_STEPS, AttachmentKind, ExecMove } from '@/shared/config/tickets';
-import type { Status } from '@/shared/config/statuses';
-import { isNotStarted, isReadyToStart, isTerminal, isWithExecutor } from '@/shared/config/statuses';
-import type { Me } from '@/shared/auth/user';
-import { can, hasRole, isAdmin, isExecutor, type Viewer } from '@/entities/user/model/roles';
+import {
+  type EXEC_STEPS,
+  type AttachmentKind,
+  type ExecMove,
+  type Status,
+  isNotStarted,
+  isReadyToStart,
+  isTerminal,
+  isWithExecutor,
+} from '@/shared/config';
+import type { Me } from '@/shared/auth';
+import { can, hasRole, isAdmin, isExecutor, type Viewer } from '@/entities/user/@x/ticket';
 import type { Ticket } from './ticket';
 
 type TicketParties = Pick<Ticket, 'applicant' | 'assignee'>;

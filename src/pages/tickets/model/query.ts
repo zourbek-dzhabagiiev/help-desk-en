@@ -1,5 +1,4 @@
-import { BUILDINGS } from '@/shared/config/campus';
-import { PRIORITY, type Priority } from '@/shared/config/priority';
+import { BUILDINGS, PRIORITY, type Priority } from '@/shared/config';
 
 export const SORT_KEYS = ['due', 'new', 'old'] as const;
 export type SortKey = (typeof SORT_KEYS)[number];

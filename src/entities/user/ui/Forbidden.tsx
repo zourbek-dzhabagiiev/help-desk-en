@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { useSession } from '@/shared/auth/use-session';
-import { ROLES, type Role } from '@/shared/config/roles';
-import { Page } from '@/shared/ui/page/Page';
-import { StatePanel } from '@/shared/ui/state-views';
+import { useSession } from '@/shared/auth';
+import { ROLES, type Role } from '@/shared/config';
+import { Page, StatePanel } from '@/shared/ui';
 import { primaryRole } from '../model/roles';
 
 interface ForbiddenProps {

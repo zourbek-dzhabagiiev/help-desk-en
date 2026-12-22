@@ -4,10 +4,9 @@ import {
   isFinished,
   isReadyToStart,
   isTerminal,
-} from '@/shared/config/statuses';
-import { isAdmin, isExecutor, type ViewerOrNull } from '@/entities/user/model/roles';
-import { isOverdue, isReactOverdue } from '@/entities/ticket/model/sla';
-import type { Ticket } from '@/entities/ticket/model/ticket';
+} from '@/shared/config';
+import { isAdmin, isExecutor, type ViewerOrNull } from '@/entities/user';
+import { isOverdue, isReactOverdue, type Ticket } from '@/entities/ticket';
 
 export interface ListView {
   id: string;

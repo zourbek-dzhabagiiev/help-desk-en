@@ -1,7 +1,7 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
-import type { UserId } from '@/shared/config/ids';
+import type { UserId } from '@/shared/config';
 import { findUser, type UserDirectory } from '../model/directory';
-import { queryKeys } from '@/shared/api/query-keys';
+import { queryKeys } from '@/shared/api';
 
 const EMPTY: UserDirectory = {};
 

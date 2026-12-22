@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
+import { useUiPrefs } from '@/shared/lib/ui-prefs';
 
 const SAVE_DELAY_MS = 300;
 

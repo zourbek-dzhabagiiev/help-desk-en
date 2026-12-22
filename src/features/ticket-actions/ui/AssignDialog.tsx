@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { Dialog } from '@/shared/ui/Dialog';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import { useTickets } from '@/entities/ticket/api/use-tickets';
-import { useUsers } from '@/entities/user/api/use-users';
-import { useAssignTicket } from '@/entities/ticket/api/ticket-actions';
-import type { Refs } from '@/entities/ticket/model/refs';
-import { placeOf } from '@/entities/ticket/lib/labels';
+import { Dialog } from '@/shared/ui';
+import {
+  type Ticket,
+  useTickets,
+  useAssignTicket,
+  type Refs,
+  placeOf,
+  TicketLine,
+} from '@/entities/ticket';
+import { useUsers } from '@/entities/user';
 import { executorLoad } from '../model/executor-load';
 import { ExecutorPick } from './ExecutorPick';
-import { TicketLine } from '@/entities/ticket/ui/TicketLine';
 import { useFinishAction } from '../model/use-finish-action';
 
 interface AssignDialogProps {

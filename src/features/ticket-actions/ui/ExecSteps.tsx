@@ -1,10 +1,7 @@
-import { Icon } from '@/shared/ui/Icon';
-import type { IconName } from '@/shared/ui/icon-names';
-import type { Status } from '@/shared/config/statuses';
-import { EXEC_STEPS, type ExecMove } from '@/shared/config/tickets';
-import { execMove } from '@/entities/ticket/model/permissions';
-import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/entities/ticket/model/ticket';
+import { Icon, type IconName } from '@/shared/ui';
+import { type Status, EXEC_STEPS, type ExecMove } from '@/shared/config';
+import { execMove, type Ticket } from '@/entities/ticket';
+import type { Me } from '@/shared/auth';
 
 interface ExecStepsProps {
   ticket: Ticket;

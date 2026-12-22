@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { Point } from '@/shared/lib/motion/reveal';
+import type { Point } from '@/shared/lib/motion';
 import type { Background, DraftValue, Theme, UiPrefs } from './ui-prefs-storage';
 
 export interface UiPrefsValue {

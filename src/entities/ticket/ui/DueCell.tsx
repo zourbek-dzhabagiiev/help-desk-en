@@ -1,4 +1,4 @@
-import { Icon } from '@/shared/ui/Icon';
+import { Icon } from '@/shared/ui';
 import type { Ticket } from '../model/ticket';
 import { dueView } from '../model/due';
 

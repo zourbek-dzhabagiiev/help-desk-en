@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { register } from '@/shared/api/endpoints/auth';
+import { register } from '@/shared/api';
 import { registerFailure } from './messages';
 import { useFormErrors } from './use-form-errors';
 import {

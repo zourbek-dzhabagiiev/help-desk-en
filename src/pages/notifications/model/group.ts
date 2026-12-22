@@ -1,5 +1,5 @@
-import { dateShort, dayDiff } from '@/shared/lib/format/format';
-import type { AppNotification } from '@/shared/api/notifications/notification';
+import { dateShort, dayDiff } from '@/shared/lib/format';
+import type { AppNotification } from '@/shared/api';
 
 export type NotificationFilter = 'all' | 'unread';
 

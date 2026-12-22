@@ -1,5 +1,4 @@
-import { findCategory } from '@/entities/ticket/model/categories';
-import type { Category } from '@/entities/ticket/model/ticket';
+import { findCategory, type Category } from '@/entities/ticket';
 import type { NewDraft } from './draft';
 import { selectedRoot } from './place';
 import { validate, type FormErrors } from './validate';

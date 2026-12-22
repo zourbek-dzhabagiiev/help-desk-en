@@ -1,7 +1,12 @@
-import { PRIORITY, type Priority } from '@/shared/config/priority';
-import type { HistoryAction, NotificationType } from '@/shared/config/notifications';
-import { STATUS, type Status } from '@/shared/config/statuses';
-import { isAdmin } from '@/entities/user/model/roles';
+import {
+  PRIORITY,
+  type Priority,
+  type HistoryAction,
+  type NotificationType,
+  STATUS,
+  type Status,
+} from '@/shared/config';
+import { isAdmin } from '@/entities/user';
 import { nextId, type Db, type DbEvent, type DbTicket, type DbUser } from './db';
 
 const HOUR = 3600e3;

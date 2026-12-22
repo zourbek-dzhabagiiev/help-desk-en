@@ -1,4 +1,4 @@
-import type { CategoryDto, LocationDto } from '@/shared/api/dto';
+import type { CategoryDto, LocationDto } from '@/shared/api';
 import type { Category, Location } from './ticket';
 
 const CATEGORY_ICONS: Record<string, string> = {

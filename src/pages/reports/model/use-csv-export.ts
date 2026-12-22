@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { fetchReportsCsv } from '@/shared/api/endpoints/reports';
-import { useFailToast } from '@/shared/ui/use-fail-toast';
-import { useToast } from '@/shared/ui/toast-context';
-import type { ReportPeriodQuery } from '@/shared/api/reports-model';
+import { fetchReportsCsv, type ReportPeriodQuery } from '@/shared/api';
+import { useFailToast, useToast } from '@/shared/ui';
 import { csvFileName, saveBlob } from './csv';
 
 export function useCsvExport(query: ReportPeriodQuery) {

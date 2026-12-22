@@ -1,9 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchCategories, fetchLocations } from '@/shared/api/endpoints/refs';
-import { useIsSignedIn } from '@/shared/auth/use-session';
-import { queryKeys } from '@/shared/api/query-keys';
+import { fetchCategories, fetchLocations, queryKeys, STALE } from '@/shared/api';
+import { useIsSignedIn } from '@/shared/auth';
 import { mapRefs, type Refs } from '../model/refs';
-import { STALE } from '@/shared/api/timing';
 
 /* Категории и помещения: меняются редко */
 export function useRefs() {

@@ -1,6 +1,6 @@
-import type { TicketDetailDto, TicketListDto } from '@/shared/api/dto';
+import type { TicketDetailDto, TicketListDto } from '@/shared/api';
 import { createDemoApi } from '../api';
-import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@/shared/config/demo-accounts';
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@/shared/config';
 
 export const NOW = Date.parse('2026-12-21T09:00:00Z');
 

@@ -1,4 +1,4 @@
-import type { Ticket } from '@/entities/ticket/model/ticket';
+import type { Ticket } from '@/entities/ticket';
 import { CompleteDialog } from './CompleteDialog';
 import { ReasonDialog } from './ReasonDialog';
 import type { DialogMove } from '../model/exec-copy';

@@ -1,11 +1,11 @@
-import type { NotificationType } from '@/shared/config/notifications';
 import {
+  type NotificationType,
   isActive,
   isAwaitingAssignee,
   isReadyToStart,
   isWithExecutor,
-} from '@/shared/config/statuses';
-import { isAdmin } from '@/entities/user/model/roles';
+} from '@/shared/config';
+import { isAdmin } from '@/entities/user';
 import type { DbTicket } from '../db';
 import { deadlines, logEvent, moveTo, notify, type Change } from '../events';
 import { invalid, ok, refuse, required, text, type Ctx, type Handler } from '../http';

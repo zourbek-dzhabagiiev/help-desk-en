@@ -1,5 +1,5 @@
-import { MS } from '@/shared/config/limits';
-import type { ReportPeriodQuery } from '@/shared/api/reports-model';
+import { MS } from '@/shared/config';
+import type { ReportPeriodQuery } from '@/shared/api';
 
 export const REPORT_PERIODS = ['7', '30', '90', 'all'] as const;
 export type ReportPeriod = (typeof REPORT_PERIODS)[number];

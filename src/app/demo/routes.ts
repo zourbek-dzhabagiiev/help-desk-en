@@ -1,4 +1,4 @@
-import { isAdmin } from '@/entities/user/model/roles';
+import { isAdmin } from '@/entities/user';
 import type { DbUser } from './db';
 import { ACTION_NAMES, runAction } from './handlers/actions';
 import * as auth from './handlers/auth';

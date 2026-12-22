@@ -1,6 +1,6 @@
-import { Icon } from '@/shared/ui/Icon';
-import { ATTACHMENT_KIND, type AttachmentKind } from '@/shared/config/tickets';
-import { ACCEPT } from '@/entities/ticket/lib/files';
+import { Icon } from '@/shared/ui';
+import { ATTACHMENT_KIND, type AttachmentKind } from '@/shared/config';
+import { ACCEPT } from '@/entities/ticket';
 
 interface AddFilesButtonProps {
   kind: AttachmentKind;

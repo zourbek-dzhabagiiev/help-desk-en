@@ -1,8 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NOW, hoursFromNow, makeMe, makeTicket } from '@/entities/ticket/testing/factories';
-import type { TicketAction } from '@/entities/ticket/model/actions';
-import type { ActionKey } from '@/shared/config/tickets';
-import { slaOf } from '@/entities/ticket/model/sla';
+import { NOW, hoursFromNow, makeMe, makeTicket } from '@/entities/ticket/testing';
+import { type TicketAction, slaOf } from '@/entities/ticket';
+import type { ActionKey } from '@/shared/config';
 import {
   isSlaBreached,
   nextStepHeading,

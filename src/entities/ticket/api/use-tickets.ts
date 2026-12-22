@@ -1,11 +1,10 @@
 import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query';
-import { fetchHistory, fetchTicket, fetchTickets } from '@/shared/api/endpoints/tickets';
+import { fetchHistory, fetchTicket, fetchTickets, queryKeys, POLL, STALE } from '@/shared/api';
 import type { Ticket } from '../model/ticket';
-import type { TicketId } from '@/shared/config/ids';
-import { useIsSignedIn } from '@/shared/auth/use-session';
+import type { TicketId } from '@/shared/config';
+import { useIsSignedIn } from '@/shared/auth';
 import { knownTickets } from './cache';
-import { addUserRefs } from '@/entities/user/api/add-user-refs';
-import { queryKeys } from '@/shared/api/query-keys';
+import { addUserRefs } from '@/entities/user/@x/ticket';
 import {
   collectUserRefs,
   historyEvents,
@@ -13,7 +12,6 @@ import {
   mapTicketList,
   refUserId,
 } from './ticket-data';
-import { POLL, STALE } from '@/shared/api/timing';
 
 /* Все заявки, доступные роли: ограничивает видимость сам сервер */
 export function useTickets() {

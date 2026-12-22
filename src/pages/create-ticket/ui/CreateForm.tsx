@@ -1,10 +1,9 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { BusyButton } from '@/shared/ui/BusyButton';
-import { Icon } from '@/shared/ui/Icon';
-import { can } from '@/entities/user/model/roles';
-import type { Me } from '@/shared/auth/user';
-import type { Refs } from '@/entities/ticket/model/refs';
+import { BusyButton, Icon } from '@/shared/ui';
+import { can } from '@/entities/user';
+import type { Me } from '@/shared/auth';
+import type { Refs } from '@/entities/ticket';
 import type { NewDraft } from '../model/draft';
 import { stepsFor } from '../model/steps';
 import { StepBody } from './StepBody';

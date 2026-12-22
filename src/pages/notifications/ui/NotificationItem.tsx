@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import { ago } from '@/shared/lib/format/format';
-import type { AppNotification } from '@/shared/api/notifications/notification';
+import { Icon } from '@/shared/ui';
+import { ago } from '@/shared/lib/format';
+import type { AppNotification } from '@/shared/api';
 import { notificationIcon, notificationText } from '../model/copy';
 
 interface NotificationItemProps {

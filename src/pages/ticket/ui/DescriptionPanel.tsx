@@ -1,6 +1,5 @@
-import { Icon } from '@/shared/ui/Icon';
-import { Panel } from '@/shared/ui/Panel';
-import type { Ticket } from '@/entities/ticket/model/ticket';
+import { Icon, Panel } from '@/shared/ui';
+import type { Ticket } from '@/entities/ticket';
 
 /* Описание и итоги работы: что сделано, причина отмены, оценка заявителя */
 export function DescriptionPanel({ ticket: t }: { ticket: Ticket }) {

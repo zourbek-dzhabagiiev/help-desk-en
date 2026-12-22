@@ -1,7 +1,5 @@
-import { isApiError } from '@/shared/api/errors';
-import { uploadAttachment } from '@/shared/api/endpoints/tickets';
-import type { AttachmentKind } from '@/shared/config/tickets';
-import type { TicketId } from '@/shared/config/ids';
+import { isApiError, uploadAttachment } from '@/shared/api';
+import type { AttachmentKind, TicketId } from '@/shared/config';
 
 export interface UploadItem {
   file: Blob;

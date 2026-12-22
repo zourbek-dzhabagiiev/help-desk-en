@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { useToast } from '@/shared/ui/toast-context';
-import { useFailToast } from '@/shared/ui/use-fail-toast';
-import type { AttachmentKind } from '@/shared/config/tickets';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import { useUploadAttachments } from '@/entities/ticket/api/ticket-extras';
-import { selectFiles, uploadedText, uploadingText } from '@/entities/ticket/lib/attachments';
+import { useToast, useFailToast } from '@/shared/ui';
+import type { AttachmentKind } from '@/shared/config';
+import {
+  type Ticket,
+  useUploadAttachments,
+  selectFiles,
+  uploadedText,
+  uploadingText,
+} from '@/entities/ticket';
 
 /* Проверка, загрузка по одному и сообщения: ошибки файлов остаются под списком,
    общий сбой уходит в тост */

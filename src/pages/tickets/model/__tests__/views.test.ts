@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NOW, hoursFromNow, makeMe, makeTicket } from '@/entities/ticket/testing/factories';
+import { NOW, hoursFromNow, makeMe, makeTicket } from '@/entities/ticket/testing';
 import { currentView, viewsFor } from '../views';
 
 const ids = (roles: Parameters<typeof makeMe>[0]) => viewsFor(makeMe(roles)).map(v => v.id);

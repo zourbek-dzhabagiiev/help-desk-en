@@ -1,5 +1,5 @@
-import type { Building } from '@/shared/config/campus';
-import type { Category, Location } from '@/entities/ticket/model/ticket';
+import type { Building } from '@/shared/config';
+import type { Category, Location } from '@/entities/ticket';
 import { EMPTY_DRAFT, type NewDraft } from '../draft';
 
 export const draftOf = (over: Partial<NewDraft> = {}): NewDraft => ({ ...EMPTY_DRAFT, ...over });

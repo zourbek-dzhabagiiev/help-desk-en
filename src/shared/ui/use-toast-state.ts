@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
+import { useUiPrefs } from '@/shared/lib/ui-prefs';
 import type { ShowToast } from './toast-context';
 import { toastLeaveTime, toastLifetime } from './toast-timing';
 

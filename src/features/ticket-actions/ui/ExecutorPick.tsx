@@ -1,5 +1,5 @@
-import { Avatar } from '@/shared/ui/Avatar';
-import type { UserId } from '@/shared/config/ids';
+import { Avatar } from '@/shared/ui';
+import type { UserId } from '@/shared/config';
 import { loadText, type ExecutorLoad } from '../model/executor-load';
 
 interface ExecutorPickProps {

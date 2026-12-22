@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import type { Me } from '@/shared/auth/user';
-import { BrandLogo } from '@/shared/ui/BrandLogo';
+import type { Me } from '@/shared/auth';
+import { BrandLogo } from '@/shared/ui';
 import { MeButton } from './MeButton';
 import { NavItemLink } from './NavItemLink';
 import { isCurrent, visibleNav } from './nav';

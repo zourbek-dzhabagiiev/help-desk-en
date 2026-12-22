@@ -1,8 +1,8 @@
-import type { Me } from '@/shared/auth/user';
+import type { Me } from '@/shared/auth';
 import type { Ticket } from '../model/ticket';
-import { hoursFromNow } from '@/shared/lib/testing/clock';
+import { hoursFromNow } from '@/shared/lib/testing';
 
-export { NOW, hoursFromNow } from '@/shared/lib/testing/clock';
+export { NOW, hoursFromNow } from '@/shared/lib/testing';
 
 export function makeTicket(over: Partial<Ticket> = {}): Ticket {
   return {

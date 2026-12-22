@@ -1,11 +1,7 @@
-import { Icon } from '@/shared/ui/Icon';
-import { Page } from '@/shared/ui/page/Page';
-import { StatePanel } from '@/shared/ui/state-views';
-import { findUser as lookupUser } from '@/entities/user/model/directory';
-import { useDirectory } from '@/entities/user/api/use-directory';
-import { useRefs } from '@/entities/ticket/api/use-refs';
-import { useTickets } from '@/entities/ticket/api/use-tickets';
-import { useSession } from '@/shared/auth/use-session';
+import { Icon, Page, StatePanel } from '@/shared/ui';
+import { findUser as lookupUser, useDirectory } from '@/entities/user';
+import { useRefs, useTickets } from '@/entities/ticket';
+import { useSession } from '@/shared/auth';
 import { MapView } from './MapView';
 
 export function MapScreen() {

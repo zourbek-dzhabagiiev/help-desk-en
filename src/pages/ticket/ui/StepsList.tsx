@@ -1,5 +1,5 @@
-import { when } from '@/shared/lib/format/format';
-import type { Status } from '@/shared/config/statuses';
+import { when } from '@/shared/lib/format';
+import type { Status } from '@/shared/config';
 import type { StepView } from '../model/ticket-view';
 
 interface StepsListProps {

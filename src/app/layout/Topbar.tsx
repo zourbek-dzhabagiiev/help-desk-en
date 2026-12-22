@@ -1,13 +1,11 @@
 import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import type { Me } from '@/shared/auth/user';
-import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
-import { BrandLogo } from '@/shared/ui/BrandLogo';
+import { Icon, BrandLogo, usePageMetaState, type PageMeta } from '@/shared/ui';
+import type { Me } from '@/shared/auth';
+import { useUiPrefs } from '@/shared/lib/ui-prefs';
 import { Crumbs } from './Crumbs';
 import { TicketSearch } from './TicketSearch';
 import { TopTools } from './TopTools';
-import { usePageMetaState, type PageMeta } from '@/shared/ui/page/page-meta';
 import { useTopbarScroll } from './use-topbar-scroll';
 
 interface TopbarProps {

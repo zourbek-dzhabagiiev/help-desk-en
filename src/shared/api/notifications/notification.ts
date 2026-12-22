@@ -1,5 +1,4 @@
-import type { TicketId, UserId } from '@/shared/config/ids';
-import type { NotificationType } from '@/shared/config/notifications';
+import type { TicketId, UserId, NotificationType } from '@/shared/config';
 
 export interface NotificationPrefs {
   email: boolean;

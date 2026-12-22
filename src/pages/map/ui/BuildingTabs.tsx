@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { useFlip } from '@/shared/lib/hooks/use-flip';
-import { BUILDINGS, type Building } from '@/shared/config/campus';
+import { useFlip } from '@/shared/lib/hooks';
+import { BUILDINGS, type Building } from '@/shared/config';
 
 interface BuildingTabsProps {
   current: Building;

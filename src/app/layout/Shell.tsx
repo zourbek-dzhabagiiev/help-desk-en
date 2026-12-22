@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Outlet, useLocation, useMatches } from 'react-router-dom';
-import type { Me } from '@/shared/auth/user';
-import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
+import type { Me } from '@/shared/auth';
+import { useUiPrefs } from '@/shared/lib/ui-prefs';
 import { AppearancePanel } from './AppearancePanel';
 import { ErrorBoundary } from './ErrorBoundary';
 import { Sidebar } from './Sidebar';
 import { TabBar } from './TabBar';
 import { Topbar } from './Topbar';
-import { EMPTY_META, PageMetaContext, type PageMeta } from '@/shared/ui/page/page-meta';
+import { EMPTY_META, PageMetaContext, type PageMeta } from '@/shared/ui';
 
 /* Раздел меню, подсвеченный на этом экране: карточка заявки подсвечивает «Заявки» (handle.nav в routes) */
 function useCurrentNav(pathname: string): string {

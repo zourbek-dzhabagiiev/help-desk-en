@@ -1,4 +1,4 @@
-import { initials } from '@/shared/lib/format/format';
+import { initials } from '@/shared/lib/format';
 
 interface AvatarProps {
   name: string | undefined;

@@ -1,5 +1,4 @@
-import { PRIORITY } from '@/shared/config/priority';
-import { STATUS } from '@/shared/config/statuses';
+import { PRIORITY, STATUS } from '@/shared/config';
 import type { DbTicket } from '../db';
 import type { Ctx } from '../http';
 import { categoryName, locationName } from '../views';

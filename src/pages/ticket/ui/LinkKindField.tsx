@@ -1,5 +1,5 @@
-import { Field } from '@/shared/ui/Field';
-import { LINK_KIND, type LinkKind } from '@/shared/config/tickets';
+import { Field } from '@/shared/ui';
+import { LINK_KIND, type LinkKind } from '@/shared/config';
 
 interface LinkKindFieldProps {
   value: LinkKind;

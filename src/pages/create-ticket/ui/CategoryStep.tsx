@@ -1,8 +1,6 @@
 import type { CSSProperties } from 'react';
-import { Icon } from '@/shared/ui/Icon';
-import { iconNameOr } from '@/shared/ui/icon-names';
-import { categoryColorKey } from '@/entities/ticket/model/categories';
-import type { Category } from '@/entities/ticket/model/ticket';
+import { Icon, iconNameOr } from '@/shared/ui';
+import { categoryColorKey, type Category } from '@/entities/ticket';
 import type { NewDraft } from '../model/draft';
 import { chooseRoot, rootCategories, selectedRoot, subCategories } from '../model/place';
 

@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { COUNT_DURATION, countTarget, countValue } from '@/shared/lib/motion/count';
-import { canAnimate, readMotionEnv } from '@/shared/lib/motion/policy';
+import {
+  COUNT_DURATION,
+  countTarget,
+  countValue,
+  canAnimate,
+  readMotionEnv,
+} from '@/shared/lib/motion';
 
 /* Число «добегает» до значения только при первом показе; обновление данных потом не пересчитывает его */
 export function useCountUp(value: number | string): number | string {

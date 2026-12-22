@@ -1,5 +1,5 @@
-import type { IconName } from '@/shared/ui/icon-names';
-import { can, isAdmin, type ViewerOrNull } from '@/entities/user/model/roles';
+import type { IconName } from '@/shared/ui';
+import { can, isAdmin, type ViewerOrNull } from '@/entities/user';
 
 export interface NavItem {
   path: string;

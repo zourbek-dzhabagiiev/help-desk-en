@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import { Panel } from '@/shared/ui/Panel';
-import { BUILDINGS, ZONES, type Building } from '@/shared/config/campus';
-import { plural } from '@/shared/lib/format/format';
+import { Icon, Panel } from '@/shared/ui';
+import { BUILDINGS, ZONES, type Building } from '@/shared/config';
+import { plural } from '@/shared/lib/format';
 import type { FloorInfo, RoomInfo } from '../model/plan';
 
 interface RoomCellProps {

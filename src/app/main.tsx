@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
-import { setDemoServer } from '@/shared/api/transport';
+import { setDemoServer } from '@/shared/api';
 import '@/app/styles/desk.css';
 
 /* Демо-сервер грузится отдельным чанком и только в демо-режиме */

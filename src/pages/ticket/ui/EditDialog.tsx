@@ -1,14 +1,11 @@
 import { useState } from 'react';
-import { Dialog } from '@/shared/ui/Dialog';
-import { Icon } from '@/shared/ui/Icon';
-import { can } from '@/entities/user/model/roles';
-import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import { useEditTicket } from '@/entities/ticket/api/ticket-actions';
-import type { Refs } from '@/entities/ticket/model/refs';
+import { Dialog, Icon } from '@/shared/ui';
+import { can } from '@/entities/user';
+import type { Me } from '@/shared/auth';
+import { type Ticket, useEditTicket, type Refs } from '@/entities/ticket';
 import { editFormOf, editPatch, editProblem, type EditForm } from '../model/edit-form';
 import { EditFields } from './EditFields';
-import { useFinishAction } from '@/features/ticket-actions/model/use-finish-action';
+import { useFinishAction } from '@/features/ticket-actions';
 
 interface EditDialogProps {
   ticket: Ticket;

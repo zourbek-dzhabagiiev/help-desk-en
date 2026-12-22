@@ -1,8 +1,5 @@
-import { rootCategory } from '@/entities/ticket/model/categories';
-import { isActive } from '@/shared/config/statuses';
-import type { Ticket } from '@/entities/ticket/model/ticket';
-import type { Refs } from '@/entities/ticket/model/refs';
-import { placeOf } from '@/entities/ticket/lib/labels';
+import { rootCategory, type Ticket, type Refs, placeOf } from '@/entities/ticket';
+import { isActive } from '@/shared/config';
 import { PAGE_SIZE, type ListQuery, type SortKey } from './query';
 
 export function filterTickets(tickets: readonly Ticket[], q: ListQuery, refs: Refs): Ticket[] {

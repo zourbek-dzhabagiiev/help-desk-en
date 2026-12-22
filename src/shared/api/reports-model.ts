@@ -1,5 +1,4 @@
-import type { Priority } from '@/shared/config/priority';
-import type { Status } from '@/shared/config/statuses';
+import type { Priority, Status } from '@/shared/config';
 
 export interface ReportPeriodQuery {
   date_from?: string;

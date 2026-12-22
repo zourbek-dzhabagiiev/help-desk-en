@@ -1,5 +1,4 @@
-import type { ReportsDto } from '@/shared/api/dto';
-import type { Reports } from '@/shared/api/reports-model';
+import type { ReportsDto, Reports } from '@/shared/api';
 
 export const mapReports = (d: ReportsDto): Reports => ({
   summary: d.summary,

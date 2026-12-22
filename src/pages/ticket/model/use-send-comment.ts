@@ -1,7 +1,6 @@
-import { useToast } from '@/shared/ui/toast-context';
-import { useFailToast } from '@/shared/ui/use-fail-toast';
-import type { TicketId } from '@/shared/config/ids';
-import { useAddComment } from '@/entities/ticket/api/ticket-actions';
+import { useToast, useFailToast } from '@/shared/ui';
+import type { TicketId } from '@/shared/config';
+import { useAddComment } from '@/entities/ticket';
 
 /* Отправка комментария: true — отправлен, false — сервер отказал (ошибка уже показана тостом) */
 export function useSendComment(id: TicketId) {

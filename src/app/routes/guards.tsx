@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
-import { isAdmin } from '@/entities/user/model/roles';
+import { isAdmin, Forbidden } from '@/entities/user';
 import { BootScreen } from '@/app/layout/BootScreen';
 import { RestoreError } from '@/app/layout/RestoreError';
 import { Shell } from '@/app/layout/Shell';
-import { Forbidden } from '@/entities/user/ui/Forbidden';
-import { useSession } from '@/shared/auth/use-session';
+import { useSession } from '@/shared/auth';
 import { isAllowed, type AccessRule } from './table';
 
 /* Экраны входа и регистрации: вошедшего пользователя отправляем на главную */

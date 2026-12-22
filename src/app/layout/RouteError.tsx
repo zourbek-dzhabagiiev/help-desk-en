@@ -1,6 +1,5 @@
 import { useRouteError } from 'react-router-dom';
-import { Icon } from '@/shared/ui/Icon';
-import { StatePanel } from '@/shared/ui/state-views';
+import { Icon, StatePanel } from '@/shared/ui';
 
 /* Ошибка самого маршрута (до того, как отрисовалась оболочка): остаётся только перезагрузить страницу */
 export function RouteError() {

@@ -1,17 +1,14 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { useMediaQuery } from '@/shared/lib/hooks/use-media-query';
-import { isStill } from '@/shared/lib/motion/policy';
-import { transitionTheme } from '@/shared/lib/motion/theme-transition';
-import type { Point } from '@/shared/lib/motion/reveal';
-import { UiPrefsContext, type UiPrefsValue } from '@/shared/lib/ui-prefs/ui-prefs-context';
+import { useMediaQuery } from '@/shared/lib/hooks';
+import { isStill, transitionTheme, type Point } from '@/shared/lib/motion';
 import {
+  UiPrefsContext,
+  type UiPrefsValue,
   paintBackground,
   paintGlass,
   paintMotion,
   paintTheme,
-} from '@/shared/lib/ui-prefs/ui-prefs-dom';
-import {
   backgroundFromQuery,
   loadPrefs,
   savePrefs,
@@ -19,7 +16,7 @@ import {
   type DraftValue,
   type Theme,
   type UiPrefs,
-} from '@/shared/lib/ui-prefs/ui-prefs-storage';
+} from '@/shared/lib/ui-prefs';
 
 const initialPrefs = (): UiPrefs => {
   const prefs = loadPrefs(localStorage);
