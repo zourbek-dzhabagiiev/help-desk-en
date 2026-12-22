@@ -1,9 +1,9 @@
 import { Icon } from '@/shared/ui/Icon';
 import { Page } from '@/shared/ui/page/Page';
 import { StatePanel } from '@/shared/ui/state-views';
-import { useRefs } from '@/state/queries/refs';
-import { useTickets } from '@/state/queries/tickets';
-import { useUsers } from '@/state/queries/users';
+import { useRefs } from '@/entities/ticket/api/use-refs';
+import { useTickets } from '@/entities/ticket/api/use-tickets';
+import { useUsers } from '@/entities/user/api/use-users';
 import { useSession } from '@/shared/auth/use-session';
 import { HomeView } from './HomeView';
 

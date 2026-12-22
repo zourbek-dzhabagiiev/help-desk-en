@@ -2,10 +2,10 @@ import { Icon } from '@/shared/ui/Icon';
 import type { IconName } from '@/shared/ui/icon-names';
 import { useFailToast } from '@/shared/ui/use-fail-toast';
 import { firstName, formatFileSize } from '@/shared/lib/format/format';
-import type { Attachment } from '@/domain/types';
+import type { Attachment } from '@/entities/ticket/model/ticket';
 import type { User } from '@/shared/auth/user';
 import { useAttachmentUrl, useLoadAttachment } from '@/state/queries/attachments';
-import { previewKind, type PreviewKind } from './attachments';
+import { previewKind, type PreviewKind } from '@/entities/ticket/lib/attachments';
 import { saveUrl } from './save-url';
 
 const FALLBACK_ICON: Record<PreviewKind, IconName> = {

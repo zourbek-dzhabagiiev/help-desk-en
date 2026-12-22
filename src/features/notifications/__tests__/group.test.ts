@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NOW, hoursFromNow } from '@/domain/__tests__/factories';
+import { NOW, hoursFromNow } from '@/entities/ticket/testing/factories';
 import type { AppNotification } from '@/shared/api/notifications/notification';
 import { notificationIcon, notificationText } from '../copy';
 import { applyFilter, groupByDay, parseFilter } from '../group';

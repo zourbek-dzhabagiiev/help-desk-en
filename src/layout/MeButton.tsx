@@ -1,7 +1,7 @@
 import { Avatar } from '@/shared/ui/Avatar';
 import { Icon } from '@/shared/ui/Icon';
 import { ROLES } from '@/shared/config/roles';
-import { primaryRole } from '@/domain/permissions';
+import { primaryRole } from '@/entities/user/model/roles';
 import type { Me } from '@/shared/auth/user';
 import { useMenuAnchor } from '@/shared/lib/hooks/use-menu-anchor';
 import { UserMenu } from './UserMenu';

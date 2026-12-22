@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useToast } from '@/shared/ui/toast-context';
 import { useFailToast } from '@/shared/ui/use-fail-toast';
 import type { ActionKey } from '@/shared/config/tickets';
-import type { Ticket } from '@/domain/types';
-import { useStartTicket } from '@/state/mutations/ticket-actions';
+import type { Ticket } from '@/entities/ticket/model/ticket';
+import { useStartTicket } from '@/entities/ticket/api/ticket-actions';
 
 export interface TicketActionsControl {
   run: (key: ActionKey) => void;

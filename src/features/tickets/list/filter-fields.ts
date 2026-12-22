@@ -1,6 +1,6 @@
 import { BUILDINGS } from '@/shared/config/campus';
 import { PRIORITY } from '@/shared/config/priority';
-import type { Category } from '@/domain/types';
+import type { Category } from '@/entities/ticket/model/ticket';
 import type { User } from '@/shared/auth/user';
 import type { ListQuery } from './query';
 

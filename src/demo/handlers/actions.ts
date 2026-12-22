@@ -5,7 +5,7 @@ import {
   isReadyToStart,
   isWithExecutor,
 } from '@/shared/config/statuses';
-import { isAdmin } from '@/domain/permissions';
+import { isAdmin } from '@/entities/user/model/roles';
 import type { DbTicket } from '../db';
 import { deadlines, logEvent, moveTo, notify, type Change } from '../events';
 import { invalid, ok, refuse, required, text, type Ctx, type Handler } from '../http';

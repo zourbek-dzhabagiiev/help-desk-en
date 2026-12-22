@@ -3,7 +3,7 @@ import { useToast } from '@/shared/ui/toast-context';
 import { useFailToast } from '@/shared/ui/use-fail-toast';
 import { plural } from '@/shared/lib/format/format';
 import type { AppNotification } from '@/shared/api/notifications/notification';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import { Page } from '@/shared/ui/page/Page';
 import { useMarkAllRead, useMarkRead } from '@/shared/api/notifications/mutations';
 import { applyFilter, parseFilter } from './group';

@@ -1,5 +1,5 @@
 import { Icon } from '@/shared/ui/Icon';
-import { ACCEPT } from '@/domain/files';
+import { ACCEPT } from '@/entities/ticket/lib/files';
 import type { PickedPhoto } from './use-after-photos';
 
 interface AfterPhotosProps {

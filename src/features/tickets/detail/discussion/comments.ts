@@ -1,4 +1,4 @@
-import type { Comment } from '@/domain/types';
+import type { Comment } from '@/entities/ticket/model/ticket';
 import type { TicketId } from '@/shared/config/ids';
 
 /* Служебные комментарии заявитель не видит */

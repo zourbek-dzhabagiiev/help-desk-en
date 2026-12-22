@@ -2,11 +2,11 @@ import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-q
 import type { UserDto } from '@/shared/api/dto';
 import { addUserRole, approveUser, blockUser, removeUserRole } from '@/shared/api/endpoints/users';
 import type { Role } from '@/shared/config/roles';
-import { mergeUserRef } from '@/domain/mappers';
+import { mergeUserRef } from '@/entities/user/model/user-ref';
 import type { User } from '@/shared/auth/user';
 import type { UserId } from '@/shared/config/ids';
-import { rolePlan } from '@/domain/user-roles';
-import { addUserRefs } from '../queries/cache';
+import { rolePlan } from '@/entities/user/model/user-roles';
+import { addUserRefs } from '@/entities/user/api/add-user-refs';
 import { queryKeys } from '@/shared/api/query-keys';
 
 /* Ответ сервера кладём в список сразу; полный перезапрос подтянет остальное */

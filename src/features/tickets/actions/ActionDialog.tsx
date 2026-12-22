@@ -1,7 +1,7 @@
 import type { ActionKey } from '@/shared/config/tickets';
 import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
-import type { Refs } from '@/state/queries/refs-data';
+import type { Ticket } from '@/entities/ticket/model/ticket';
+import type { Refs } from '@/entities/ticket/model/refs';
 import { AssignDialog } from './AssignDialog';
 import { CompleteDialog } from './CompleteDialog';
 import { ConfirmDialog } from './ConfirmDialog';

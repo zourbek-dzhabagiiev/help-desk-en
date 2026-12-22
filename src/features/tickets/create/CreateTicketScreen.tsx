@@ -2,10 +2,10 @@ import { useSearchParams } from 'react-router-dom';
 import { Icon } from '@/shared/ui/Icon';
 import { Page } from '@/shared/ui/page/Page';
 import { StatePanel } from '@/shared/ui/state-views';
-import { useRefs } from '@/state/queries/refs';
-import { useTicket } from '@/state/queries/tickets';
+import { useRefs } from '@/entities/ticket/api/use-refs';
+import { useTicket } from '@/entities/ticket/api/use-tickets';
 import { useSession } from '@/shared/auth/use-session';
-import { parseTicketId } from '../detail/parse-id';
+import { parseTicketId } from '@/entities/ticket/lib/parse-id';
 import { CreatedPanel } from './CreatedPanel';
 import { CreateForm } from './CreateForm';
 

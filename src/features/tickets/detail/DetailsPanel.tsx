@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Avatar } from '@/shared/ui/Avatar';
-import { CategoryBadge } from '@/components/CategoryBadge';
+import { CategoryBadge } from '@/entities/ticket/ui/CategoryBadge';
 import { Panel } from '@/shared/ui/Panel';
-import { findCategory, locationLabel, rootCategory } from '@/domain/categories';
+import { findCategory, locationLabel, rootCategory } from '@/entities/ticket/model/categories';
 import { when } from '@/shared/lib/format/format';
-import { can, isAdmin, isApplicant } from '@/domain/permissions';
+import { can, isAdmin, isApplicant } from '@/entities/user/model/roles';
 import type { Me, User } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import type { UserId } from '@/shared/config/ids';
-import type { Refs } from '@/state/queries/refs-data';
+import type { Refs } from '@/entities/ticket/model/refs';
 
 interface DetailsPanelProps {
   ticket: Ticket;

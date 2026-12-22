@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
-import { isAdmin } from '@/domain/permissions';
+import { isAdmin } from '@/entities/user/model/roles';
 import { BootScreen } from '@/layout/BootScreen';
 import { RestoreError } from '@/layout/RestoreError';
 import { Shell } from '@/layout/Shell';
-import { Forbidden } from '@/layout/states';
+import { Forbidden } from '@/entities/user/ui/Forbidden';
 import { useSession } from '@/shared/auth/use-session';
 import { isAllowed, type AccessRule } from './table';
 

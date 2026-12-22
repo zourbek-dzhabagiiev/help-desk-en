@@ -1,5 +1,5 @@
-import { findCategory } from '@/domain/categories';
-import type { Category } from '@/domain/types';
+import { findCategory } from '@/entities/ticket/model/categories';
+import type { Category } from '@/entities/ticket/model/ticket';
 import type { NewDraft } from './draft';
 import { selectedRoot } from './place';
 import { validate, type FormErrors } from './validate';

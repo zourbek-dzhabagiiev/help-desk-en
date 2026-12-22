@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '@/shared/ui/Icon';
 import { Panel } from '@/shared/ui/Panel';
-import { StatusChip } from '@/components/StatusChip';
+import { StatusChip } from '@/entities/ticket/ui/StatusChip';
 import { LINK_KIND } from '@/shared/config/tickets';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 
 interface LinksPanelProps {
   ticket: Ticket;

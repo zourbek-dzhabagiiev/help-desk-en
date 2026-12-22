@@ -1,4 +1,4 @@
-import type { NewTicket } from '@/state/mutations/bodies';
+import type { NewTicket } from '@/entities/ticket/api/bodies';
 import type { NewDraft } from './draft';
 import { resolveTitle } from './validate';
 

@@ -1,5 +1,5 @@
 import { Panel } from '@/shared/ui/Panel';
-import type { Category } from '@/domain/types';
+import type { Category } from '@/entities/ticket/model/ticket';
 import type { Reports } from '@/shared/api/reports-model';
 import { Page } from '@/shared/ui/page/Page';
 import { reportQuery, type ReportPeriod } from '@/state/queries/report-period';

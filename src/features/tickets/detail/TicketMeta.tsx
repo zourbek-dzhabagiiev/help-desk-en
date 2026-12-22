@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react';
 import { Icon } from '@/shared/ui/Icon';
 import { iconNameOr } from '@/shared/ui/icon-names';
-import { PriorityChip } from '@/components/PriorityChip';
-import { StatusChip } from '@/components/StatusChip';
-import { categoryColorKey, categoryIcon, findCategory } from '@/domain/categories';
-import { isApplicant } from '@/domain/permissions';
+import { PriorityChip } from '@/entities/ticket/ui/PriorityChip';
+import { StatusChip } from '@/entities/ticket/ui/StatusChip';
+import { categoryColorKey, categoryIcon, findCategory } from '@/entities/ticket/model/categories';
+import { isApplicant } from '@/entities/user/model/roles';
 import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
-import type { Refs } from '@/state/queries/refs-data';
+import type { Ticket } from '@/entities/ticket/model/ticket';
+import type { Refs } from '@/entities/ticket/model/refs';
 import { plural } from '@/shared/lib/format/format';
 
 interface TicketMetaProps {

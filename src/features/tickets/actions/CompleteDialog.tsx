@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Dialog } from '@/shared/ui/Dialog';
 import { Field } from '@/shared/ui/Field';
 import { useToast } from '@/shared/ui/toast-context';
-import type { Ticket } from '@/domain/types';
-import { useCompleteTicket } from '@/state/mutations/ticket-actions';
+import type { Ticket } from '@/entities/ticket/model/ticket';
+import { useCompleteTicket } from '@/entities/ticket/api/ticket-actions';
 import { AfterPhotos } from './AfterPhotos';
-import { TicketLine } from './TicketLine';
+import { TicketLine } from '@/entities/ticket/ui/TicketLine';
 import { useAfterPhotos } from './use-after-photos';
 import { useFinishAction } from './use-finish-action';
 

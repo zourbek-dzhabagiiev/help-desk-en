@@ -1,8 +1,8 @@
 import { Icon } from '@/shared/ui/Icon';
 import { Page } from '@/shared/ui/page/Page';
 import { StatePanel } from '@/shared/ui/state-views';
-import { useRefs } from '@/state/queries/refs';
-import { useTickets } from '@/state/queries/tickets';
+import { useRefs } from '@/entities/ticket/api/use-refs';
+import { useTickets } from '@/entities/ticket/api/use-tickets';
 import { useSession } from '@/shared/auth/use-session';
 import { TicketsView } from './TicketsView';
 

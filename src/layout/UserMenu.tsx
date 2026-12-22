@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Menu, type MenuEntry } from '@/shared/ui/Menu';
 import { ROLES } from '@/shared/config/roles';
-import { primaryRole } from '@/domain/permissions';
+import { primaryRole } from '@/entities/user/model/roles';
 import type { Me } from '@/shared/auth/user';
 import { useMediaQuery } from '@/shared/lib/hooks/use-media-query';
 import { useSession } from '@/shared/auth/use-session';

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Dialog } from '@/shared/ui/Dialog';
 import { Field } from '@/shared/ui/Field';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import {
   useCancelTicket,
   useRejectTicket,
   useReopenTicket,
-} from '@/state/mutations/ticket-actions';
+} from '@/entities/ticket/api/ticket-actions';
 import { REASON_COPY, type ReasonKey } from './action-copy';
-import { TicketLine } from './TicketLine';
+import { TicketLine } from '@/entities/ticket/ui/TicketLine';
 import { useFinishAction } from './use-finish-action';
 
 interface ReasonDialogProps {

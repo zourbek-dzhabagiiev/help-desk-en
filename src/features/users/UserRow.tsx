@@ -1,7 +1,7 @@
 import { Avatar } from '@/shared/ui/Avatar';
 import { ROLES } from '@/shared/config/roles';
 import type { User } from '@/shared/auth/user';
-import { visibleRoles } from '@/domain/user-roles';
+import { visibleRoles } from '@/entities/user/model/user-roles';
 import type { UserAction } from './actions';
 
 const STATUS_TAG = {

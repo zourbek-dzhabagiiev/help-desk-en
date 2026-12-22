@@ -1,6 +1,6 @@
 import type { EditTicketBody } from '@/shared/api/bodies';
 import type { Priority } from '@/shared/config/priority';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 
 export interface EditForm {
   title: string;

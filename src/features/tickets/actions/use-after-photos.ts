@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { previewKind, selectFiles } from '../detail/files/attachments';
+import { previewKind, selectFiles } from '@/entities/ticket/lib/attachments';
 
 export interface PickedPhoto {
   file: File;

@@ -1,14 +1,9 @@
-import { findCategory, rootCategory } from '@/domain/categories';
+import { rootCategory } from '@/entities/ticket/model/categories';
 import { isActive } from '@/shared/config/statuses';
-import type { Category, Location, Ticket } from '@/domain/types';
-import type { Refs } from '@/state/queries/refs-data';
+import type { Ticket } from '@/entities/ticket/model/ticket';
+import type { Refs } from '@/entities/ticket/model/refs';
+import { placeOf } from '@/entities/ticket/lib/labels';
 import { PAGE_SIZE, type ListQuery, type SortKey } from './query';
-
-export const placeOf = (t: Ticket, locations: readonly Location[]): string =>
-  locations.find(l => l.id === t.location)?.name || t.location_name || '—';
-
-export const categoryName = (t: Ticket, categories: readonly Category[]): string =>
-  findCategory(categories, t.category).name;
 
 export function filterTickets(tickets: readonly Ticket[], q: ListQuery, refs: Refs): Ticket[] {
   const text = q.q.toLowerCase();

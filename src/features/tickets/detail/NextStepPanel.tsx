@@ -1,6 +1,6 @@
-import { nextStep, slaOf } from '@/domain/sla';
+import { nextStep, slaOf } from '@/entities/ticket/model/sla';
 import type { Me, User } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import type { UserId } from '@/shared/config/ids';
 import { SlaBox } from './SlaBox';
 import { StepsList } from './StepsList';

@@ -2,7 +2,7 @@ import { Icon } from '@/shared/ui/Icon';
 import { Menu, type MenuEntry } from '@/shared/ui/Menu';
 import type { IconName } from '@/shared/ui/icon-names';
 import { useToast } from '@/shared/ui/toast-context';
-import type { TicketAction } from '@/domain/actions';
+import type { TicketAction } from '@/entities/ticket/model/actions';
 import { useMenuAnchor } from '@/shared/lib/hooks/use-menu-anchor';
 import { MobileBar } from '@/layout/MobileBar';
 import type { TicketActionsControl } from '../actions/use-ticket-actions';

@@ -1,12 +1,12 @@
 import { LinkTabs } from '@/shared/ui/LinkTabs';
 import { Panel } from '@/shared/ui/Panel';
-import { can, isAdmin } from '@/domain/permissions';
+import { can, isAdmin } from '@/entities/user/model/roles';
 import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import { Page } from '@/shared/ui/page/Page';
-import { useDirectory } from '@/state/queries/directory';
-import type { Refs } from '@/state/queries/refs-data';
-import { useUsers } from '@/state/queries/users';
+import { useDirectory } from '@/entities/user/api/use-directory';
+import type { Refs } from '@/entities/ticket/model/refs';
+import { useUsers } from '@/entities/user/api/use-users';
 import { ExecMoveDialog } from '../exec/ExecMoveDialog';
 import { FiltersPanel } from './FiltersPanel';
 import { ListBody } from './ListBody';

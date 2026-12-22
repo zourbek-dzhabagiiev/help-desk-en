@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { firstName, plural } from '@/shared/lib/format/format';
 import type { Me, User } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import { Page } from '@/shared/ui/page/Page';
-import { findUser as lookupUser } from '@/state/directory';
-import { useDirectory } from '@/state/queries/directory';
-import type { Refs } from '@/state/queries/refs-data';
+import { findUser as lookupUser } from '@/entities/user/model/directory';
+import { useDirectory } from '@/entities/user/api/use-directory';
+import type { Refs } from '@/entities/ticket/model/refs';
 import { AssignDialog } from '../tickets/actions/AssignDialog';
 import { Kpis } from './Kpis';
 import { LoadPanel } from './LoadPanel';

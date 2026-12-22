@@ -1,5 +1,5 @@
-import { isAdmin } from '@/domain/permissions';
-import { useUsers } from '@/state/queries/users';
+import { isAdmin } from '@/entities/user/model/roles';
+import { useUsers } from '@/entities/user/api/use-users';
 import { useSession } from '@/shared/auth/use-session';
 
 /* Сколько аккаунтов ждёт подтверждения: счётчик в меню администратора */

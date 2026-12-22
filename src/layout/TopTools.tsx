@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '@/shared/ui/Icon';
-import { can } from '@/domain/permissions';
+import { can } from '@/entities/user/model/roles';
 import { plural } from '@/shared/lib/format/format';
 import type { Me } from '@/shared/auth/user';
 import { useUnreadCount } from '@/shared/api/notifications/queries';

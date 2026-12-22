@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NOW, hoursFromNow, makeTicket } from '@/domain/__tests__/factories';
-import type { Location } from '@/domain/types';
+import { NOW, hoursFromNow, makeTicket } from '@/entities/ticket/testing/factories';
+import type { Location } from '@/entities/ticket/model/ticket';
 import type { Me } from '@/shared/auth/user';
 import { countInBuilding, floorsOf, locLabel, parseMapQuery, planTickets, roomInfo } from '../plan';
 

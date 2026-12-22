@@ -1,4 +1,4 @@
-import { isAdmin } from '@/domain/permissions';
+import { isAdmin } from '@/entities/user/model/roles';
 import type { Me, User } from '@/shared/auth/user';
 
 export type UserAction = 'approve' | 'roles' | 'block';

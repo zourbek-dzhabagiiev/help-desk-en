@@ -3,7 +3,7 @@ import { Dialog } from '@/shared/ui/Dialog';
 import { useToast } from '@/shared/ui/toast-context';
 import type { PickableRole } from '@/shared/config/roles';
 import type { User } from '@/shared/auth/user';
-import { workingRole } from '@/domain/user-roles';
+import { workingRole } from '@/entities/user/model/user-roles';
 import { useApproveUser, useBlockUser, useSetUserRole } from '@/state/mutations/users';
 import { RolePicker } from './RolePicker';
 

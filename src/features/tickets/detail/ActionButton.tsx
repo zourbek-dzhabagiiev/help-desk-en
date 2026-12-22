@@ -1,7 +1,7 @@
 import { BusyButton } from '@/shared/ui/BusyButton';
 import { Icon } from '@/shared/ui/Icon';
 import type { IconName } from '@/shared/ui/icon-names';
-import type { TicketAction } from '@/domain/actions';
+import type { TicketAction } from '@/entities/ticket/model/actions';
 
 interface ActionButtonProps {
   action: TicketAction;

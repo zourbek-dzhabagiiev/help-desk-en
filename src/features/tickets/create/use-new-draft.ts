@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Location } from '@/domain/types';
+import type { Location } from '@/entities/ticket/model/ticket';
 import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
 import { DRAFT_KEY, isEmptyDraft, parseDraft, type NewDraft } from './draft';
 import { withRoom } from './place';

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NOW, hoursFromNow, makeTicket } from '@/domain/__tests__/factories';
+import { NOW, hoursFromNow, makeTicket } from '@/entities/ticket/testing/factories';
 import type { User } from '@/shared/auth/user';
 import { buildOverview, greeting, loadTone, loadWidth } from '../overview';
 

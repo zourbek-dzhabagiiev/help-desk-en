@@ -1,4 +1,4 @@
-import { isAdmin, isApplicant, type ViewerOrNull } from '@/domain/permissions';
+import { isAdmin, isApplicant, type ViewerOrNull } from '@/entities/user/model/roles';
 
 export interface ListColumns {
   /* Приоритет и срок заявителю не показываем: у него только статус */

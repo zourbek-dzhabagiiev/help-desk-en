@@ -12,7 +12,7 @@ import type {
   ReportSummary,
 } from './reports-model';
 
-/* Ответы сервера как есть (snake_case). Перевод в модели — domain/mappers.ts. */
+/* Ответы сервера как есть (snake_case). Переводят в модели мапперы. */
 
 /* Страница списка */
 export interface Page<T> {

@@ -1,7 +1,7 @@
 import { Icon } from '@/shared/ui/Icon';
 import { LIMITS } from '@/shared/config/limits';
-import { ACCEPT } from '@/domain/files';
-import { useFileDrop } from '../detail/files/use-file-drop';
+import { ACCEPT } from '@/entities/ticket/lib/files';
+import { useFileDrop } from '@/shared/lib/hooks/use-file-drop';
 import type { NewFile } from './use-new-files';
 
 interface FilesFieldProps {

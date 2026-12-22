@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { hoursFromNow, makeTicket } from '@/domain/__tests__/factories';
-import type { Category, Location } from '@/domain/types';
-import { filterTickets, paginate, placeOf, sortTickets } from '../filter';
+import { hoursFromNow, makeTicket } from '@/entities/ticket/testing/factories';
+import type { Category, Location } from '@/entities/ticket/model/ticket';
+import { filterTickets, paginate, sortTickets } from '../filter';
+import { placeOf } from '@/entities/ticket/lib/labels';
 import { parseListQuery } from '../query';
 
 const locations: Location[] = [

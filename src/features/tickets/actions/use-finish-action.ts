@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useToast } from '@/shared/ui/toast-context';
-import { canSee } from '@/domain/permissions';
-import type { Ticket } from '@/domain/types';
+import { canSee } from '@/entities/ticket/model/permissions';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import { useSession } from '@/shared/auth/use-session';
 
 /* После успешного действия: тост и, если заявка ушла из видимости (исполнитель вернул её

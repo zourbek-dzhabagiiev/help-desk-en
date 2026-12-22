@@ -4,7 +4,7 @@ import { Page } from '@/shared/ui/page/Page';
 import { StatePanel } from '@/shared/ui/state-views';
 import { reportQuery } from '@/state/queries/report-period';
 import { useReports } from '@/state/queries/reports';
-import { useRefs } from '@/state/queries/refs';
+import { useRefs } from '@/entities/ticket/api/use-refs';
 import { parsePeriod, periodSub } from './period';
 import { ReportsView } from './ReportsView';
 

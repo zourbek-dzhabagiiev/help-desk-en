@@ -1,5 +1,6 @@
 import { PRIORITY, type Priority } from '@/shared/config/priority';
-import { canSee, can, isApplicant } from '@/domain/permissions';
+import { canSee } from '@/entities/ticket/model/permissions';
+import { can, isApplicant } from '@/entities/user/model/roles';
 import { nextTicketId, type DbTicket } from '../db';
 import { deadlines, logEvent, notify } from '../events';
 import { invalid, ok, refuse, required, text, type Ctx } from '../http';

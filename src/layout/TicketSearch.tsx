@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '@/shared/ui/Icon';
 import type { Me } from '@/shared/auth/user';
-import { useTickets } from '@/state/queries/tickets';
+import { useTickets } from '@/entities/ticket/api/use-tickets';
 import { searchTarget } from './find-ticket';
 
 interface TicketSearchProps {

@@ -1,4 +1,4 @@
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import type { User } from '@/shared/auth/user';
 import type { UserId } from '@/shared/config/ids';
 

@@ -1,6 +1,6 @@
-import { canSee } from '@/domain/permissions';
+import { canSee } from '@/entities/ticket/model/permissions';
 import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 
 /* Номер заявки можно ввести целиком или только цифрами без нулей: «42» найдёт «…-00042» */
 export function findTicketByQuery(

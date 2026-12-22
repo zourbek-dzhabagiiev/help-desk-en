@@ -1,7 +1,8 @@
 import type { TicketDetailDto, TicketListDto, UserDto, UserRefDto } from '@/shared/api/dto';
 import { isActive, isAwaitingAssignee } from '@/shared/config/statuses';
 import { ROLES } from '@/shared/config/roles';
-import { canSee, isAdmin, isApplicant, primaryRole } from '@/domain/permissions';
+import { canSee } from '@/entities/ticket/model/permissions';
+import { isAdmin, isApplicant, primaryRole } from '@/entities/user/model/roles';
 import type { DbTicket, DbUser } from './db';
 import { refuse, type Ctx } from './http';
 import { CATEGORIES, LOCATIONS } from './seed/refs';

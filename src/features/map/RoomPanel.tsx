@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
-import { CategoryBadge } from '@/components/CategoryBadge';
+import { CategoryBadge } from '@/entities/ticket/ui/CategoryBadge';
 import { Icon } from '@/shared/ui/Icon';
 import { Panel } from '@/shared/ui/Panel';
-import { StatusChip } from '@/components/StatusChip';
+import { StatusChip } from '@/entities/ticket/ui/StatusChip';
 import { ZONES } from '@/shared/config/campus';
-import { can } from '@/domain/permissions';
+import { can } from '@/entities/user/model/roles';
 import type { Me, User } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import type { UserId } from '@/shared/config/ids';
-import type { Refs } from '@/state/queries/refs-data';
-import { DueCell } from '../tickets/list/DueCell';
+import type { Refs } from '@/entities/ticket/model/refs';
+import { DueCell } from '@/entities/ticket/ui/DueCell';
 import { locLabel, type RoomInfo } from './plan';
 
 interface RoomPanelProps {

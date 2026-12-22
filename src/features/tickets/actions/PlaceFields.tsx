@@ -1,6 +1,6 @@
 import { Field } from '@/shared/ui/Field';
-import type { Ticket } from '@/domain/types';
-import type { Refs } from '@/state/queries/refs-data';
+import type { Ticket } from '@/entities/ticket/model/ticket';
+import type { Refs } from '@/entities/ticket/model/refs';
 import { categoryGroups, locationGroups } from './edit-options';
 import type { EditForm } from './edit-form';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { HistoryEvent } from '@/domain/types';
+import type { HistoryEvent } from '@/entities/ticket/model/ticket';
 import { journalEntries } from '../journal';
 
 let seq = 0;

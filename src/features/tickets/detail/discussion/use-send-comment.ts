@@ -1,7 +1,7 @@
 import { useToast } from '@/shared/ui/toast-context';
 import { useFailToast } from '@/shared/ui/use-fail-toast';
 import type { TicketId } from '@/shared/config/ids';
-import { useAddComment } from '@/state/mutations/ticket-actions';
+import { useAddComment } from '@/entities/ticket/api/ticket-actions';
 
 /* Отправка комментария: true — отправлен, false — сервер отказал (ошибка уже показана тостом) */
 export function useSendComment(id: TicketId) {

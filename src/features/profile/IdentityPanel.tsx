@@ -3,7 +3,7 @@ import { BusyButton } from '@/shared/ui/BusyButton';
 import { Field } from '@/shared/ui/Field';
 import { ROLES } from '@/shared/config/roles';
 import type { Me } from '@/shared/auth/user';
-import { visibleRoles } from '@/domain/user-roles';
+import { visibleRoles } from '@/entities/user/model/user-roles';
 import { useProfileForm } from './use-profile-form';
 
 function ProfileForm({ me }: { me: Me }) {

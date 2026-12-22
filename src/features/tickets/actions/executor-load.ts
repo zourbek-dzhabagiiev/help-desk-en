@@ -1,7 +1,7 @@
 import { isActive } from '@/shared/config/statuses';
 import { plural } from '@/shared/lib/format/format';
-import { isOverdue } from '@/domain/sla';
-import type { Ticket } from '@/domain/types';
+import { isOverdue } from '@/entities/ticket/model/sla';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import type { User } from '@/shared/auth/user';
 
 export interface ExecutorLoad {

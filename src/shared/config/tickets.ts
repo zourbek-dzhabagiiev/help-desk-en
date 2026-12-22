@@ -26,7 +26,7 @@ export const ACCEPT_TYPES = [
   'video/webm',
 ] as const;
 
-/* Ключи действий над заявкой; сама таблица ACTIONS — в domain/actions.ts */
+/* Ключи действий над заявкой; сама таблица ACTIONS — в entities/ticket/model/actions.ts */
 export const ACTION_KEYS = [
   'confirm',
   'reopen',

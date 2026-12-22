@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeTicket } from '@/domain/__tests__/factories';
+import { makeTicket } from '@/entities/ticket/testing/factories';
 import type { User } from '@/shared/auth/user';
 import { executorLoad, loadText } from '../executor-load';
 

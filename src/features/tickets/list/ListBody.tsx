@@ -1,7 +1,7 @@
-import { can } from '@/domain/permissions';
+import { can } from '@/entities/user/model/roles';
 import type { Me } from '@/shared/auth/user';
-import { findUser, type UserDirectory } from '@/state/directory';
-import type { Refs } from '@/state/queries/refs-data';
+import { findUser, type UserDirectory } from '@/entities/user/model/directory';
+import type { Refs } from '@/entities/ticket/model/refs';
 import { columnsFor } from './columns';
 import { ListEmpty } from './ListEmpty';
 import { Pager } from './Pager';

@@ -1,7 +1,7 @@
 import { ApiError, ERROR_CODES, isApiError } from '@/shared/api/errors';
 import { ROLES } from '@/shared/config/roles';
 import { firstName } from '@/shared/lib/format/format';
-import { primaryRole } from '@/domain/permissions';
+import { primaryRole } from '@/entities/user/model/roles';
 import type { Me } from '@/shared/auth/user';
 import type { RegisterField } from './validation';
 

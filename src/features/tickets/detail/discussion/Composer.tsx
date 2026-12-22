@@ -1,7 +1,7 @@
 import { useRef, type FormEvent, type KeyboardEvent, type RefObject } from 'react';
 import { BusyButton } from '@/shared/ui/BusyButton';
 import { Icon } from '@/shared/ui/Icon';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import { commentDraftKey, isSendable, isSubmitShortcut } from './comments';
 import { useCommentDraft } from './use-comment-draft';
 import { useSendComment } from './use-send-comment';

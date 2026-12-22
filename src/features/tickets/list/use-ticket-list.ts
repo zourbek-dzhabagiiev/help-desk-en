@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { rootCategory } from '@/domain/categories';
-import { canSee } from '@/domain/permissions';
+import { rootCategory } from '@/entities/ticket/model/categories';
+import { canSee } from '@/entities/ticket/model/permissions';
 import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
-import type { Refs } from '@/state/queries/refs-data';
+import type { Ticket } from '@/entities/ticket/model/ticket';
+import type { Refs } from '@/entities/ticket/model/refs';
 import { filterTickets, paginate, sortTickets } from './filter';
 import { hasFilters, parseListQuery, patchParams } from './query';
 import { currentView, viewsFor } from './views';

@@ -1,9 +1,9 @@
 import { Avatar } from '@/shared/ui/Avatar';
 import { Icon } from '@/shared/ui/Icon';
 import { ago } from '@/shared/lib/format/format';
-import type { Comment } from '@/domain/types';
+import type { Comment } from '@/entities/ticket/model/ticket';
 import type { UserId } from '@/shared/config/ids';
-import { findUser, type UserDirectory } from '@/state/directory';
+import { findUser, type UserDirectory } from '@/entities/user/model/directory';
 
 interface ChatProps {
   comments: readonly Comment[];

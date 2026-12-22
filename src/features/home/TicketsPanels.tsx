@@ -2,9 +2,9 @@ import { EmptyState } from '@/shared/ui/EmptyState';
 import { Icon } from '@/shared/ui/Icon';
 import { Panel } from '@/shared/ui/Panel';
 import type { Me, User } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import type { UserId } from '@/shared/config/ids';
-import type { Refs } from '@/state/queries/refs-data';
+import type { Refs } from '@/entities/ticket/model/refs';
 import { QueueRow } from './QueueRow';
 
 interface PanelsProps {

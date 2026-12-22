@@ -1,6 +1,6 @@
 import { Panel } from '@/shared/ui/Panel';
 import type { Me } from '@/shared/auth/user';
-import type { Ticket } from '@/domain/types';
+import type { Ticket } from '@/entities/ticket/model/ticket';
 import { ExecMoveDialog } from '../exec/ExecMoveDialog';
 import { ExecSteps } from '../exec/ExecSteps';
 import { useExecMoves } from '../exec/use-exec-moves';
