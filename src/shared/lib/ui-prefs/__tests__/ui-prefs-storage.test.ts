@@ -63,7 +63,7 @@ describe('savePrefs', () => {
     store = storage();
   });
 
-  it('пишет в desk.ui и читается обратно', () => {
+  it('пишет в desk-en.ui и читается обратно', () => {
     const prefs = { ...DEFAULT_PREFS, theme: 'light' as const, railOff: true };
     savePrefs(store, prefs);
     expect(loadPrefs(store)).toEqual(prefs);

@@ -42,7 +42,7 @@ describe('демо-API: вход', () => {
     const again = await api.as('').raw('POST', '/auth/register/', { body });
     expect(again.status).toBe(400);
     expect((await errorOf(again)).errors).toHaveProperty('email');
-    expect(api.storage.getItem('desk.demo')).not.toContain('password-1');
+    expect(api.storage.getItem('desk-en.demo')).not.toContain('password-1');
   });
 
   it('отдаёт согласие, справочники и сохраняет профиль', async () => {
@@ -98,7 +98,7 @@ describe('демо-API: хранение', () => {
 
   it('испорченное или переполненное хранилище не ломает демо', async () => {
     const storage = memoryStorage();
-    storage.setItem('desk.demo', '{не json');
+    storage.setItem('desk-en.demo', '{не json');
     storage.setItem = () => {
       throw new Error('QuotaExceededError');
     };

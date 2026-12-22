@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/shared/config/api', () => ({
   API_BASE: 'http://test/api/v1',
-  AUTH_KEY: 'desk.auth',
+  AUTH_KEY: 'desk-en.auth',
   IS_DEMO: false,
 }));
 
@@ -10,7 +10,7 @@ const unauthorized = () => new Response('{}', { status: 401 });
 
 /* /auth/me/ отвечает 401, а обновление токена — тем, что задано в тесте */
 async function requestWithRefresh(refresh: () => Response) {
-  const data = new Map([['desk.auth', '{"access":"a","refresh":"r"}']]);
+  const data = new Map([['desk-en.auth', '{"access":"a","refresh":"r"}']]);
   vi.stubGlobal('localStorage', {
     getItem: (k: string) => data.get(k) ?? null,
     setItem: (k: string, v: string) => void data.set(k, v),
@@ -25,7 +25,7 @@ async function requestWithRefresh(refresh: () => Response) {
     () => null,
     (e: unknown) => e,
   );
-  return { error, kept: data.has('desk.auth') };
+  return { error, kept: data.has('desk-en.auth') };
 }
 
 describe('обновление сессии', () => {

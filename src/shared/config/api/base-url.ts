@@ -2,9 +2,9 @@
    ?api= работает только когда приложение открыто с localhost и новый адрес тоже локальный.
    На других хостах сохранённый адрес удаляется, а при любой смене адреса токены стираются:
    чужому серверу их отдавать нельзя. */
-export const API_KEY = 'desk.api';
-export const AUTH_KEY = 'desk.auth';
-const USED_KEY = 'desk.api.used';
+export const API_KEY = 'desk-en.api';
+export const AUTH_KEY = 'desk-en.auth';
+const USED_KEY = 'desk-en.api.used';
 
 /* Домен .invalid зарезервирован и не существует: демо-запросы не могут уйти наружу */
 export const DEMO_BASE = 'https://demo.invalid/api/v1';

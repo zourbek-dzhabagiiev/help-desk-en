@@ -4,7 +4,10 @@ import { createTicketBody } from '../bodies';
 import { uploadAll } from '../upload';
 
 /* config.ts читает location и localStorage при загрузке — в Node их нет */
-vi.mock('@/shared/config/api', () => ({ API_BASE: 'http://test/api/v1', AUTH_KEY: 'desk.auth' }));
+vi.mock('@/shared/config/api', () => ({
+  API_BASE: 'http://test/api/v1',
+  AUTH_KEY: 'desk-en.auth',
+}));
 
 const blob = new Blob(['x']);
 

@@ -1,6 +1,6 @@
 {
-  "name": "campus-desk",
-  "description": "Веб-интерфейс help-desk кампуса: заявки, сроки SLA, роли и отчёты",
+  "name": "campus-desk-en",
+  "description": "Web interface for a campus help desk: tickets, SLA deadlines, roles and reports",
   "private": true,
   "license": "MIT",
   "type": "module",

@@ -2,7 +2,7 @@ import type { KeyValueStore } from '@/shared/config/api';
 import type { Db } from './db';
 import { seedDb } from './seed/build';
 
-export const DEMO_KEY = 'desk.demo';
+export const DEMO_KEY = 'desk-en.demo';
 const VERSION = 1;
 /* Сроки заявок отсчитываются от момента создания данных: старше суток — пересоздаём */
 const LIFETIME_MS = 864e5;

@@ -1,6 +1,6 @@
 /* Настройки вида живут в localStorage */
-export const UI_KEY = 'desk.ui';
-export const CUSTOM_PHOTO_KEY = 'campus-photo';
+export const UI_KEY = 'desk-en.ui';
+export const CUSTOM_PHOTO_KEY = 'campus-photo-en';
 
 export const BACKGROUNDS = { booths: 'Кабинки', none: 'Без фона' } as const;
 export type BuiltInBackground = keyof typeof BACKGROUNDS;
@@ -78,7 +78,7 @@ function readStored(storage: Storage): Record<string, unknown> {
 
 export const loadPrefs = (storage: Storage): UiPrefs => parsePrefs(readStored(storage));
 
-/* Чужие ключи в desk.ui сохраняем как есть: их мог записать другой экран */
+/* Чужие ключи в desk-en.ui сохраняем как есть: их мог записать другой экран */
 export function savePrefs(storage: Storage, prefs: UiPrefs): void {
   const { railOff, ...rest } = prefs;
   const next = { ...readStored(storage), ...rest, rail: railOff ? 'off' : 'on' };
