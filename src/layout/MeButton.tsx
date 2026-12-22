@@ -1,9 +1,9 @@
-import { Avatar } from '@/components/Avatar';
-import { Icon } from '@/components/Icon';
-import { ROLES } from '@/domain/constants/roles';
+import { Avatar } from '@/shared/ui/Avatar';
+import { Icon } from '@/shared/ui/Icon';
+import { ROLES } from '@/shared/config/roles';
 import { primaryRole } from '@/domain/permissions';
-import type { Me } from '@/domain/types';
-import { useMenuAnchor } from '@/hooks/use-menu-anchor';
+import type { Me } from '@/shared/auth/user';
+import { useMenuAnchor } from '@/shared/lib/hooks/use-menu-anchor';
 import { UserMenu } from './UserMenu';
 
 interface MeButtonProps {

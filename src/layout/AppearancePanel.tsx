@@ -1,10 +1,10 @@
 import type { ToggleEvent } from 'react';
-import { Icon } from '@/components/Icon';
-import { useToast } from '@/components/toast-context';
+import { Icon } from '@/shared/ui/Icon';
+import { useToast } from '@/shared/ui/toast-context';
 import { saveCustomPhoto } from '@/state/custom-photo';
-import { resetCustomBackground } from '@/state/ui-prefs-dom';
-import { useUiPrefs } from '@/state/ui-prefs-context';
-import { BACKGROUNDS, type BuiltInBackground } from '@/state/ui-prefs-storage';
+import { resetCustomBackground } from '@/shared/lib/ui-prefs/ui-prefs-dom';
+import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
+import { BACKGROUNDS, type BuiltInBackground } from '@/shared/lib/ui-prefs/ui-prefs-storage';
 
 const PHOTO_ERROR = 'Не удалось сохранить фото. Попробуйте другое изображение.';
 

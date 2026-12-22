@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Role } from '@/domain/constants/roles';
+import type { Role } from '@/shared/config/roles';
 import { isAllowed, ROUTE_SPECS, specFor } from '../table';
 
 const as = (...roles: Role[]) => ({ id: 1, roles });

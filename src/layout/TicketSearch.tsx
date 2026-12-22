@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Icon } from '@/components/Icon';
-import type { Me } from '@/domain/types';
+import { Icon } from '@/shared/ui/Icon';
+import type { Me } from '@/shared/auth/user';
 import { useTickets } from '@/state/queries/tickets';
 import { searchTarget } from './find-ticket';
 

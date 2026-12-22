@@ -1,4 +1,4 @@
-import { CountUp } from '@/components/CountUp';
+import { CountUp } from '@/shared/ui/CountUp';
 import type { StatCardData } from './summary';
 
 /* Счётчик без перехода: в отличие от KpiCard, показатель отчёта никуда не ведёт */

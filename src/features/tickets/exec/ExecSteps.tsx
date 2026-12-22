@@ -1,9 +1,10 @@
-import { Icon } from '@/components/Icon';
-import type { IconName } from '@/components/icon-names';
-import type { Status } from '@/domain/constants/statuses';
-import { EXEC_STEPS, type ExecMove } from '@/domain/constants/tickets';
+import { Icon } from '@/shared/ui/Icon';
+import type { IconName } from '@/shared/ui/icon-names';
+import type { Status } from '@/shared/config/statuses';
+import { EXEC_STEPS, type ExecMove } from '@/shared/config/tickets';
 import { execMove } from '@/domain/permissions';
-import type { Me, Ticket } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
 
 interface ExecStepsProps {
   ticket: Ticket;

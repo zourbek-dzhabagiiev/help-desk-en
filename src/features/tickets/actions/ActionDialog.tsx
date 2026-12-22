@@ -1,5 +1,6 @@
-import type { ActionKey } from '@/domain/constants/tickets';
-import type { Me, Ticket } from '@/domain/types';
+import type { ActionKey } from '@/shared/config/tickets';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
 import type { Refs } from '@/state/queries/refs-data';
 import { AssignDialog } from './AssignDialog';
 import { CompleteDialog } from './CompleteDialog';

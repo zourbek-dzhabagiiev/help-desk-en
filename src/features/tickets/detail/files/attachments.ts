@@ -1,6 +1,6 @@
-import { ATTACHMENT_KIND, type AttachmentKind } from '@/domain/constants/tickets';
-import { LIMITS } from '@/domain/constants/limits';
-import { plural } from '@/domain/format';
+import { ATTACHMENT_KIND, type AttachmentKind } from '@/shared/config/tickets';
+import { LIMITS } from '@/shared/config/limits';
+import { plural } from '@/shared/lib/format/format';
 import { fileProblem } from '@/domain/files';
 import type { Attachment } from '@/domain/types';
 

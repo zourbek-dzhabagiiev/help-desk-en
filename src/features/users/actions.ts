@@ -1,5 +1,5 @@
 import { isAdmin } from '@/domain/permissions';
-import type { Me, User } from '@/domain/types';
+import type { Me, User } from '@/shared/auth/user';
 
 export type UserAction = 'approve' | 'roles' | 'block';
 

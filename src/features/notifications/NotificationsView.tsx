@@ -1,10 +1,11 @@
 import { useSearchParams } from 'react-router-dom';
-import { useToast } from '@/components/toast-context';
-import { useFailToast } from '@/components/use-fail-toast';
-import { plural } from '@/domain/format';
-import type { AppNotification, Ticket } from '@/domain/types';
-import { Page } from '@/layout/Page';
-import { useMarkAllRead, useMarkRead } from '@/state/mutations/notifications';
+import { useToast } from '@/shared/ui/toast-context';
+import { useFailToast } from '@/shared/ui/use-fail-toast';
+import { plural } from '@/shared/lib/format/format';
+import type { AppNotification } from '@/shared/api/notifications/notification';
+import type { Ticket } from '@/domain/types';
+import { Page } from '@/shared/ui/page/Page';
+import { useMarkAllRead, useMarkRead } from '@/shared/api/notifications/mutations';
 import { applyFilter, parseFilter } from './group';
 import { NotificationsBar } from './NotificationsBar';
 import { NotificationsFeed } from './NotificationsFeed';

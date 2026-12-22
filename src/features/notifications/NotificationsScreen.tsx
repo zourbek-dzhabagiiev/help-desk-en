@@ -1,7 +1,7 @@
-import { Icon } from '@/components/Icon';
-import { Page } from '@/layout/Page';
-import { StatePanel } from '@/layout/states';
-import { useNotifications } from '@/state/queries/notifications';
+import { Icon } from '@/shared/ui/Icon';
+import { Page } from '@/shared/ui/page/Page';
+import { StatePanel } from '@/shared/ui/state-views';
+import { useNotifications } from '@/shared/api/notifications/queries';
 import { useTickets } from '@/state/queries/tickets';
 import { NotificationsView } from './NotificationsView';
 

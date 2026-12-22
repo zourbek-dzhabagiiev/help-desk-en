@@ -1,8 +1,8 @@
-import { ApiError, ERROR_CODES, isApiError } from '@/api/errors';
-import { ROLES } from '@/domain/constants/roles';
-import { firstName } from '@/domain/format';
+import { ApiError, ERROR_CODES, isApiError } from '@/shared/api/errors';
+import { ROLES } from '@/shared/config/roles';
+import { firstName } from '@/shared/lib/format/format';
 import { primaryRole } from '@/domain/permissions';
-import type { Me } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
 import type { RegisterField } from './validation';
 
 export function loginErrorText(e: unknown): string {

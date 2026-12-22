@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { LoginResponseDto, UserDto } from '@/api/dto';
-import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../credentials';
+import type { LoginResponseDto, UserDto } from '@/shared/api/dto';
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@/shared/config/demo-accounts';
 import { createClient, memoryStorage, NOW } from './client';
 
 const errorOf = async (r: Response) => (await r.json()) as { code?: string; errors?: object };

@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Panel } from '@/components/Panel';
-import { Tabs, type TabItem } from '@/components/Tabs';
-import { tabPanelProps } from '@/components/tab-ids';
-import { isTerminal } from '@/domain/constants/statuses';
+import { Panel } from '@/shared/ui/Panel';
+import { Tabs, type TabItem } from '@/shared/ui/Tabs';
+import { tabPanelProps } from '@/shared/ui/tab-ids';
+import { isTerminal } from '@/shared/config/statuses';
 import { can, canComment } from '@/domain/permissions';
-import type { Me, Ticket } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
 import { useDirectory } from '@/state/queries/directory';
 import { Chat } from './Chat';
 import { visibleComments } from './comments';

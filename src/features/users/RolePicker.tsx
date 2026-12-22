@@ -1,4 +1,4 @@
-import { PICKABLE_ROLES, ROLES, type PickableRole } from '@/domain/constants/roles';
+import { PICKABLE_ROLES, ROLES, type PickableRole } from '@/shared/config/roles';
 
 interface RolePickerProps {
   value: PickableRole;

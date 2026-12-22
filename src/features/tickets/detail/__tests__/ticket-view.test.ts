@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NOW, hoursFromNow, makeMe, makeTicket } from '@/domain/__tests__/factories';
 import type { TicketAction } from '@/domain/actions';
-import type { ActionKey } from '@/domain/constants/tickets';
+import type { ActionKey } from '@/shared/config/tickets';
 import { slaOf } from '@/domain/sla';
 import {
   isSlaBreached,

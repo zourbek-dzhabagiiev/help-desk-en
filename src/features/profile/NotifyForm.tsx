@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { BusyButton } from '@/components/BusyButton';
-import { useToast } from '@/components/toast-context';
-import { useFailToast } from '@/components/use-fail-toast';
-import type { NotificationPrefs } from '@/domain/types';
-import { useSaveNotificationPrefs } from '@/state/mutations/notifications';
+import { BusyButton } from '@/shared/ui/BusyButton';
+import { useToast } from '@/shared/ui/toast-context';
+import { useFailToast } from '@/shared/ui/use-fail-toast';
+import type { NotificationPrefs } from '@/shared/api/notifications/notification';
+import { useSaveNotificationPrefs } from '@/shared/api/notifications/mutations';
 import { NOTIFY_GROUPS, quietError, setTypeEnabled, typeLabel } from './notify-form';
 import { QuietFieldset } from './QuietFieldset';
 

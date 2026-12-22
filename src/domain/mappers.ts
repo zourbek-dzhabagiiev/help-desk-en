@@ -1,20 +1,7 @@
-import type {
-  CategoryDto,
-  LocationDto,
-  NotificationDto,
-  NotificationPrefsDto,
-  UserDto,
-  UserRefDto,
-} from '@/api/dto';
-import type {
-  AppNotification,
-  Category,
-  Location,
-  Me,
-  NotificationPrefs,
-  User,
-  UserId,
-} from './types';
+import type { CategoryDto, LocationDto, UserRefDto } from '@/shared/api/dto';
+import type { Category, Location } from './types';
+import type { User } from '@/shared/auth/user';
+import type { UserId } from '@/shared/config/ids';
 
 const CATEGORY_ICONS: Record<string, string> = {
   plumbing: 'droplet',
@@ -52,15 +39,6 @@ export function mergeUserRef(prev: User | undefined, u: UserRefDto): User {
   };
 }
 
-export const mapMe = (u: UserDto): Me => ({
-  id: u.id,
-  name: u.full_name || u.email,
-  email: u.email,
-  phone: u.phone || '',
-  roles: u.role_codes || [],
-  status: u.status,
-});
-
 /* ---------- справочники ---------- */
 export const mapCategory = (c: CategoryDto): Category => ({
   id: c.id,
@@ -78,34 +56,4 @@ export const mapLocation = (l: LocationDto): Location => ({
   zone: l.zone,
   name: l.name,
   active: l.is_active !== false,
-});
-
-/* ---------- уведомления ---------- */
-export const mapNotification = (n: NotificationDto, userId: UserId): AppNotification => ({
-  id: n.id,
-  user: userId,
-  type: n.type,
-  ticket: n.ticket,
-  number: n.ticket_number,
-  title: n.title,
-  body: n.body,
-  actor: n.actor_name,
-  at: n.created_at,
-  read: n.is_read,
-});
-
-export const mapPrefs = (p: NotificationPrefsDto): NotificationPrefs => ({
-  email: p.email,
-  off: p.email_disabled_types || [],
-  quiet: p.quiet_mode,
-  qs: (p.quiet_start || '22:00').slice(0, 5),
-  qe: (p.quiet_end || '08:00').slice(0, 5),
-});
-
-export const prefsToBody = (p: NotificationPrefs): NotificationPrefsDto => ({
-  email: p.email,
-  email_disabled_types: p.off,
-  quiet_mode: p.quiet,
-  quiet_start: p.quiet ? p.qs : null,
-  quiet_end: p.quiet ? p.qe : null,
 });

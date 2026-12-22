@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/components/Icon';
-import { useSession } from '@/state/use-session';
+import { Icon } from '@/shared/ui/Icon';
+import { useSession } from '@/shared/auth/use-session';
 import { AuthLayout } from './AuthLayout';
 import { DemoLogin } from './DemoLogin';
 import { LoginForm } from './LoginForm';

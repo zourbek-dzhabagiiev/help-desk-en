@@ -1,4 +1,4 @@
-import type { IconName } from '@/components/icon-names';
+import type { IconName } from '@/shared/ui/icon-names';
 import { can, isAdmin, type ViewerOrNull } from '@/domain/permissions';
 
 export interface NavItem {

@@ -1,4 +1,5 @@
-import type { Me, Ticket } from '../types';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '../types';
 
 export const NOW = new Date(2026, 11, 18, 12, 0, 0);
 

@@ -1,6 +1,6 @@
-import { BusyButton } from '@/components/BusyButton';
-import { Icon } from '@/components/Icon';
-import type { IconName } from '@/components/icon-names';
+import { BusyButton } from '@/shared/ui/BusyButton';
+import { Icon } from '@/shared/ui/Icon';
+import type { IconName } from '@/shared/ui/icon-names';
 import type { TicketAction } from '@/domain/actions';
 
 interface ActionButtonProps {

@@ -1,7 +1,8 @@
-import type { HistoryEventDto, TicketDetailDto, TicketListDto, UserRefDto } from '@/api/dto';
+import type { HistoryEventDto, TicketDetailDto, TicketListDto, UserRefDto } from '@/shared/api/dto';
 import { userRefId } from '@/domain/mappers';
 import { mapEvent, mapTicket, type RefUser } from '@/domain/ticket-mappers';
-import type { Ticket, TicketId } from '@/domain/types';
+import type { Ticket } from '@/domain/types';
+import type { TicketId } from '@/shared/config/ids';
 
 export type TicketsById = ReadonlyMap<TicketId, Ticket>;
 

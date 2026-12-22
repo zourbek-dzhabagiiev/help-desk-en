@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
-import { BusyButton } from '@/components/BusyButton';
-import { Icon } from '@/components/Icon';
-import { Segmented, type SegmentOption } from '@/components/Segmented';
+import { BusyButton } from '@/shared/ui/BusyButton';
+import { Icon } from '@/shared/ui/Icon';
+import { Segmented, type SegmentOption } from '@/shared/ui/Segmented';
 import { REPORT_PERIODS, type ReportPeriod } from '@/state/queries/report-period';
 import { PERIOD_LABEL } from './period';
 

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MS } from '../constants/limits';
+import { MS } from '@/shared/config/limits';
 import {
   ago,
   dayDiff,
@@ -9,7 +9,7 @@ import {
   initials,
   plural,
   when,
-} from '../format';
+} from '@/shared/lib/format/format';
 import { NOW } from './factories';
 
 describe('plural', () => {

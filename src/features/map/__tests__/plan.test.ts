@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NOW, hoursFromNow, makeTicket } from '@/domain/__tests__/factories';
-import type { Location, Me } from '@/domain/types';
+import type { Location } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
 import { countInBuilding, floorsOf, locLabel, parseMapQuery, planTickets, roomInfo } from '../plan';
 
 beforeEach(() => vi.useFakeTimers({ now: NOW }));

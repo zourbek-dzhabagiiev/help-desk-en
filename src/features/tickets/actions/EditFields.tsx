@@ -1,5 +1,5 @@
-import { Field } from '@/components/Field';
-import { PRIORITY, type Priority } from '@/domain/constants/priority';
+import { Field } from '@/shared/ui/Field';
+import { PRIORITY, type Priority } from '@/shared/config/priority';
 import type { Ticket } from '@/domain/types';
 import type { Refs } from '@/state/queries/refs-data';
 import { PlaceFields } from './PlaceFields';

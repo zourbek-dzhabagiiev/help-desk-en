@@ -1,5 +1,5 @@
-import { Icon } from '@/components/Icon';
-import { Panel } from '@/components/Panel';
+import { Icon } from '@/shared/ui/Icon';
+import { Panel } from '@/shared/ui/Panel';
 import type { Ticket } from '@/domain/types';
 
 /* Описание и итоги работы: что сделано, причина отмены, оценка заявителя */

@@ -1,8 +1,9 @@
 import type { ComponentType } from 'react';
 import { createHashRouter, type RouteObject } from 'react-router-dom';
 import { BootScreen } from '@/layout/BootScreen';
-import { NotFound, RouteError } from '@/layout/states';
-import { animateRouter } from '@/motion/router-motion';
+import { NotFound } from '@/shared/ui/state-views';
+import { RouteError } from '@/layout/states';
+import { animateRouter } from '@/shared/lib/motion/router-motion';
 import { HomeGate, ProtectedShell, PublicGate, RoleGuard } from './guards';
 import { specFor, type RoutePath } from './table';
 

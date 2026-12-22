@@ -1,6 +1,6 @@
-import type { TicketDetailDto, TicketListDto, UserDto, UserRefDto } from '@/api/dto';
-import { isActive, isAwaitingAssignee } from '@/domain/constants/statuses';
-import { ROLES } from '@/domain/constants/roles';
+import type { TicketDetailDto, TicketListDto, UserDto, UserRefDto } from '@/shared/api/dto';
+import { isActive, isAwaitingAssignee } from '@/shared/config/statuses';
+import { ROLES } from '@/shared/config/roles';
 import { canSee, isAdmin, isApplicant, primaryRole } from '@/domain/permissions';
 import type { DbTicket, DbUser } from './db';
 import { refuse, type Ctx } from './http';

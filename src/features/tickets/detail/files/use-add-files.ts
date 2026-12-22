@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useToast } from '@/components/toast-context';
-import { useFailToast } from '@/components/use-fail-toast';
-import type { AttachmentKind } from '@/domain/constants/tickets';
+import { useToast } from '@/shared/ui/toast-context';
+import { useFailToast } from '@/shared/ui/use-fail-toast';
+import type { AttachmentKind } from '@/shared/config/tickets';
 import type { Ticket } from '@/domain/types';
 import { useUploadAttachments } from '@/state/mutations/ticket-extras';
 import { selectFiles, uploadedText, uploadingText } from './attachments';

@@ -3,14 +3,15 @@ import { CategoryBadge } from '@/components/CategoryBadge';
 import { PriorityChip } from '@/components/PriorityChip';
 import { StatusChip } from '@/components/StatusChip';
 import { isExecutor } from '@/domain/permissions';
-import { when } from '@/domain/format';
-import type { Me, Ticket } from '@/domain/types';
+import { when } from '@/shared/lib/format/format';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
 import type { Refs } from '@/state/queries/refs-data';
 import type { ListColumns } from './columns';
 import { DueCell } from './DueCell';
 import { ExecSteps } from '../exec/ExecSteps';
 import { categoryName, placeOf } from './filter';
-import type { ExecMove } from '@/domain/constants/tickets';
+import type { ExecMove } from '@/shared/config/tickets';
 
 interface TicketRowProps {
   ticket: Ticket;

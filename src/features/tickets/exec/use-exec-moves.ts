@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { dialogErrorText } from '@/components/dialog-error';
-import { useToast } from '@/components/toast-context';
-import type { ExecMove } from '@/domain/constants/tickets';
+import { dialogErrorText } from '@/shared/ui/dialog-error';
+import { useToast } from '@/shared/ui/toast-context';
+import type { ExecMove } from '@/shared/config/tickets';
 import type { Ticket } from '@/domain/types';
 import { useStartTicket } from '@/state/mutations/ticket-actions';
 import type { PendingMove } from './ExecMoveDialog';

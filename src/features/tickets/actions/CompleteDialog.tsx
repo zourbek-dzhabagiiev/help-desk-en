@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Dialog } from '@/components/Dialog';
-import { Field } from '@/components/Field';
-import { useToast } from '@/components/toast-context';
+import { Dialog } from '@/shared/ui/Dialog';
+import { Field } from '@/shared/ui/Field';
+import { useToast } from '@/shared/ui/toast-context';
 import type { Ticket } from '@/domain/types';
 import { useCompleteTicket } from '@/state/mutations/ticket-actions';
 import { AfterPhotos } from './AfterPhotos';

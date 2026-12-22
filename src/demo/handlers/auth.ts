@@ -1,5 +1,5 @@
-import { ERROR_CODES } from '@/api/errors';
-import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../credentials';
+import { ERROR_CODES } from '@/shared/api/errors';
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@/shared/config/demo-accounts';
 import { nextId, type DbUser } from '../db';
 import { invalid, noContent, ok, refuse, required, text, type Ctx } from '../http';
 import { defaultPrefs } from '../seed/users';

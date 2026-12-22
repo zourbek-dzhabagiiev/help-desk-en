@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Dialog } from '@/components/Dialog';
-import { Field } from '@/components/Field';
+import { Dialog } from '@/shared/ui/Dialog';
+import { Field } from '@/shared/ui/Field';
 import { StarRating } from './StarRating';
-import { Icon } from '@/components/Icon';
+import { Icon } from '@/shared/ui/Icon';
 import type { Ticket } from '@/domain/types';
 import { useConfirmTicket } from '@/state/mutations/ticket-actions';
 import { TicketLine } from './TicketLine';

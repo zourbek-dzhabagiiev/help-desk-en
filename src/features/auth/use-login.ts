@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useToast } from '@/components/toast-context';
-import { useSession } from '@/state/use-session';
+import { useToast } from '@/shared/ui/toast-context';
+import { useSession } from '@/shared/auth/use-session';
 import { loginErrorText, welcomeText } from './messages';
 
 interface LoginState {

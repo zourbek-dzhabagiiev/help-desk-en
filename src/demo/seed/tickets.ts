@@ -1,5 +1,5 @@
-import type { Priority } from '@/domain/constants/priority';
-import type { Status } from '@/domain/constants/statuses';
+import type { Priority } from '@/shared/config/priority';
+import type { Status } from '@/shared/config/statuses';
 
 /* Пользователи по id из seed/users: 1 — Хади, 2 — Берс, 4 и 5 — исполнители, 6 — Амина */
 export interface TicketSpec {

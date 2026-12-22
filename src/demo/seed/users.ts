@@ -1,5 +1,5 @@
-import type { Role, UserStatus } from '@/domain/constants/roles';
-import { DEMO_ACCOUNTS } from '../credentials';
+import type { Role, UserStatus } from '@/shared/config/roles';
+import { DEMO_ACCOUNTS } from '@/shared/config/demo-accounts';
 import type { DbUser } from '../db';
 
 type Row = [email: string, name: string, roles: Role[], status?: UserStatus];

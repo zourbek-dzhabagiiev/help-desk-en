@@ -1,4 +1,4 @@
-import { BUILDINGS, type Building } from '@/domain/constants/campus';
+import { BUILDINGS, type Building } from '@/shared/config/campus';
 import { rootCategory } from '@/domain/categories';
 import type { Category, Location, Ticket } from '@/domain/types';
 

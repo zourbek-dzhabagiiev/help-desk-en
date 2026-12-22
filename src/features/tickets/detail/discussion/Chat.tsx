@@ -1,7 +1,8 @@
-import { Avatar } from '@/components/Avatar';
-import { Icon } from '@/components/Icon';
-import { ago } from '@/domain/format';
-import type { Comment, UserId } from '@/domain/types';
+import { Avatar } from '@/shared/ui/Avatar';
+import { Icon } from '@/shared/ui/Icon';
+import { ago } from '@/shared/lib/format/format';
+import type { Comment } from '@/domain/types';
+import type { UserId } from '@/shared/config/ids';
 import { findUser, type UserDirectory } from '@/state/directory';
 
 interface ChatProps {

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/components/Icon';
-import { LinkTabs } from '@/components/LinkTabs';
+import { Icon } from '@/shared/ui/Icon';
+import { LinkTabs } from '@/shared/ui/LinkTabs';
 import type { NotificationFilter } from './group';
 
 interface NotificationsBarProps {

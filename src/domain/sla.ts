@@ -1,8 +1,10 @@
-import { MS } from './constants/limits';
-import { isActive, isAwaitingAssignee, isFinished } from './constants/statuses';
-import { formatDuration } from './format';
+import { MS } from '@/shared/config/limits';
+import { isActive, isAwaitingAssignee, isFinished } from '@/shared/config/statuses';
+import { formatDuration } from '@/shared/lib/format/format';
 import { can, isApplicant, type ViewerOrNull } from './permissions';
-import type { Ticket, User, UserId } from './types';
+import type { Ticket } from './types';
+import type { User } from '@/shared/auth/user';
+import type { UserId } from '@/shared/config/ids';
 
 export type SlaState = 'off' | 'met' | 'missed' | 'over' | 'run';
 export type SlaTone = 'ok' | 'warn' | 'bad' | '';

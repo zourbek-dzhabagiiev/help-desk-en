@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent, type RefObject } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useToast } from '@/components/toast-context';
-import { isSessionExpired } from '@/api/errors';
+import { useToast } from '@/shared/ui/toast-context';
+import { isSessionExpired } from '@/shared/api/errors';
 import type { Category } from '@/domain/types';
 import { useCreateTicket } from '@/state/mutations/ticket-extras';
 import type { UploadItem } from '@/state/mutations/upload';

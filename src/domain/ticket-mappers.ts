@@ -6,9 +6,10 @@ import type {
   TicketLinkDto,
   TicketListDto,
   UserRefDto,
-} from '@/api/dto';
-import { STATUS, type Status } from './constants/statuses';
-import type { Attachment, Comment, HistoryEvent, Ticket, TicketLink, UserId } from './types';
+} from '@/shared/api/dto';
+import { STATUS, type Status } from '@/shared/config/statuses';
+import type { Attachment, Comment, HistoryEvent, Ticket, TicketLink } from './types';
+import type { UserId } from '@/shared/config/ids';
 
 const STATUS_BY_LABEL = Object.fromEntries(
   Object.entries(STATUS).map(([key, label]) => [label, key as Status]),

@@ -1,4 +1,4 @@
-import { PRIORITY, type Priority } from '@/domain/constants/priority';
+import { PRIORITY, type Priority } from '@/shared/config/priority';
 import { canSee, can, isApplicant } from '@/domain/permissions';
 import { nextTicketId, type DbTicket } from '../db';
 import { deadlines, logEvent, notify } from '../events';

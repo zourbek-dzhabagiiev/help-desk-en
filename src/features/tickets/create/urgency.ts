@@ -1,5 +1,5 @@
-import { PRIORITY, type Priority } from '@/domain/constants/priority';
-import { plural } from '@/domain/format';
+import { PRIORITY, type Priority } from '@/shared/config/priority';
+import { plural } from '@/shared/lib/format/format';
 
 export const URGENCY: readonly { value: Priority; label: string; hint: string }[] = [
   { value: 'low', label: 'Не горит', hint: 'Можно сделать на неделе' },

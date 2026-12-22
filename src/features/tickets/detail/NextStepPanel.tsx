@@ -1,5 +1,7 @@
 import { nextStep, slaOf } from '@/domain/sla';
-import type { Me, Ticket, User, UserId } from '@/domain/types';
+import type { Me, User } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
+import type { UserId } from '@/shared/config/ids';
 import { SlaBox } from './SlaBox';
 import { StepsList } from './StepsList';
 import { isSlaBreached, nextStepHeading, nextStepNote, slaBoxes, stepsView } from './ticket-view';

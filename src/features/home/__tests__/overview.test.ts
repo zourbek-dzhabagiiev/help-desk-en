@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NOW, hoursFromNow, makeTicket } from '@/domain/__tests__/factories';
-import type { User } from '@/domain/types';
+import type { User } from '@/shared/auth/user';
 import { buildOverview, greeting, loadTone, loadWidth } from '../overview';
 
 beforeEach(() => vi.useFakeTimers({ now: NOW }));

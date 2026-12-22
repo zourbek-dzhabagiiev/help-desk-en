@@ -1,6 +1,10 @@
-import { PRIORITY, type Priority } from '@/domain/constants/priority';
-import { STATUS, type Status } from '@/domain/constants/statuses';
-import type { ReportCategoryRow, ReportLocationRow, ReportSummary } from '@/domain/types';
+import { PRIORITY, type Priority } from '@/shared/config/priority';
+import { STATUS, type Status } from '@/shared/config/statuses';
+import type {
+  ReportCategoryRow,
+  ReportLocationRow,
+  ReportSummary,
+} from '@/shared/api/reports-model';
 
 export type BarTone = 'bad' | 'warn';
 

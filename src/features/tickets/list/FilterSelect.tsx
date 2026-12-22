@@ -1,4 +1,4 @@
-import { Field } from '@/components/Field';
+import { Field } from '@/shared/ui/Field';
 import type { FieldSpec } from './filter-fields';
 
 interface FilterSelectProps extends FieldSpec {

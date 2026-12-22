@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '@/api/errors';
+import { ApiError } from '@/shared/api/errors';
 import { createTicketBody } from '@/state/mutations/bodies';
 import { buildNewTicket, isReady } from '../build';
 import { submitFailure } from '../server-errors';

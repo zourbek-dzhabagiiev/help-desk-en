@@ -1,4 +1,6 @@
-import type { Ticket, User, UserId } from '@/domain/types';
+import type { Ticket } from '@/domain/types';
+import type { User } from '@/shared/auth/user';
+import type { UserId } from '@/shared/config/ids';
 
 export const USER_TABS = ['all', 'pending', 'blocked'] as const;
 export type UserTab = (typeof USER_TABS)[number];

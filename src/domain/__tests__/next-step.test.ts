@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { STATUS, type Status } from '../constants/statuses';
+import { STATUS, type Status } from '@/shared/config/statuses';
 import { nextStep } from '../sla';
-import type { User } from '../types';
+import type { User } from '@/shared/auth/user';
 import { makeMe, makeTicket, NOW } from './factories';
 
 beforeEach(() => {

@@ -1,4 +1,4 @@
-import type { CategoryDto, LocationDto } from '@/api/dto';
+import type { CategoryDto, LocationDto } from '@/shared/api/dto';
 import { mapCategory, mapLocation } from '@/domain/mappers';
 import type { Category, Location } from '@/domain/types';
 

@@ -1,4 +1,4 @@
-import { plural } from '@/domain/format';
+import { plural } from '@/shared/lib/format/format';
 import type { NewDraft } from './draft';
 
 export const MIN_TITLE = 5;

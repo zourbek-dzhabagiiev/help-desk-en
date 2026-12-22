@@ -1,6 +1,6 @@
-import type { IconName } from '@/components/icon-names';
-import { NOTIFICATION_TYPE, type NotificationType } from '@/domain/constants/notifications';
-import type { AppNotification } from '@/domain/types';
+import type { IconName } from '@/shared/ui/icon-names';
+import { NOTIFICATION_TYPE, type NotificationType } from '@/shared/config/notifications';
+import type { AppNotification } from '@/shared/api/notifications/notification';
 
 interface TypeView {
   icon: IconName;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIMITS } from '@/domain/constants/limits';
+import { LIMITS } from '@/shared/config/limits';
 import type { Attachment } from '@/domain/types';
 import {
   groupAttachments,

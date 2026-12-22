@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Avatar } from '@/components/Avatar';
+import { Avatar } from '@/shared/ui/Avatar';
 import { CategoryBadge } from '@/components/CategoryBadge';
-import { Panel } from '@/components/Panel';
+import { Panel } from '@/shared/ui/Panel';
 import { findCategory, locationLabel, rootCategory } from '@/domain/categories';
-import { when } from '@/domain/format';
+import { when } from '@/shared/lib/format/format';
 import { can, isAdmin, isApplicant } from '@/domain/permissions';
-import type { Me, Ticket, User, UserId } from '@/domain/types';
+import type { Me, User } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
+import type { UserId } from '@/shared/config/ids';
 import type { Refs } from '@/state/queries/refs-data';
 
 interface DetailsPanelProps {

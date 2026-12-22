@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react';
-import { BusyButton } from '@/components/BusyButton';
-import { Field } from '@/components/Field';
+import { BusyButton } from '@/shared/ui/BusyButton';
+import { Field } from '@/shared/ui/Field';
 import { useFormErrors } from './use-form-errors';
 import {
   hasErrors,

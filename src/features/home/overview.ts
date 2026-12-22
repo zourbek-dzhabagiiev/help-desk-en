@@ -1,6 +1,7 @@
-import { isAwaitingAssignee } from '@/domain/constants/statuses';
+import { isAwaitingAssignee } from '@/shared/config/statuses';
 import { isOverdue, isReactOverdue } from '@/domain/sla';
-import type { Ticket, User } from '@/domain/types';
+import type { Ticket } from '@/domain/types';
+import type { User } from '@/shared/auth/user';
 import { executorLoad, type ExecutorLoad } from '../tickets/actions/executor-load';
 
 export interface Overview {

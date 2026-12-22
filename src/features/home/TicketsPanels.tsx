@@ -1,7 +1,9 @@
-import { EmptyState } from '@/components/EmptyState';
-import { Icon } from '@/components/Icon';
-import { Panel } from '@/components/Panel';
-import type { Me, Ticket, User, UserId } from '@/domain/types';
+import { EmptyState } from '@/shared/ui/EmptyState';
+import { Icon } from '@/shared/ui/Icon';
+import { Panel } from '@/shared/ui/Panel';
+import type { Me, User } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
+import type { UserId } from '@/shared/config/ids';
 import type { Refs } from '@/state/queries/refs-data';
 import { QueueRow } from './QueueRow';
 

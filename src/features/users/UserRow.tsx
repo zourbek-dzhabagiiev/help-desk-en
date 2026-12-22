@@ -1,6 +1,6 @@
-import { Avatar } from '@/components/Avatar';
-import { ROLES } from '@/domain/constants/roles';
-import type { User } from '@/domain/types';
+import { Avatar } from '@/shared/ui/Avatar';
+import { ROLES } from '@/shared/config/roles';
+import type { User } from '@/shared/auth/user';
 import { visibleRoles } from '@/domain/user-roles';
 import type { UserAction } from './actions';
 

@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Dialog } from '@/components/Dialog';
-import { useToast } from '@/components/toast-context';
-import type { PickableRole } from '@/domain/constants/roles';
-import type { User } from '@/domain/types';
+import { Dialog } from '@/shared/ui/Dialog';
+import { useToast } from '@/shared/ui/toast-context';
+import type { PickableRole } from '@/shared/config/roles';
+import type { User } from '@/shared/auth/user';
 import { workingRole } from '@/domain/user-roles';
 import { useApproveUser, useBlockUser, useSetUserRole } from '@/state/mutations/users';
 import { RolePicker } from './RolePicker';

@@ -1,4 +1,4 @@
-import { isApiError } from '@/api/errors';
+import { isApiError } from '@/shared/api/errors';
 import type { FieldName, FormErrors } from './validate';
 
 /* Поля сервера → поля формы */

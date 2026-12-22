@@ -1,4 +1,5 @@
-import type { Comment, TicketId } from '@/domain/types';
+import type { Comment } from '@/domain/types';
+import type { TicketId } from '@/shared/config/ids';
 
 /* Служебные комментарии заявитель не видит */
 export const visibleComments = (comments: readonly Comment[], staff: boolean): Comment[] =>

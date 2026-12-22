@@ -1,6 +1,6 @@
-import { Avatar } from '@/components/Avatar';
-import { Panel } from '@/components/Panel';
-import { plural } from '@/domain/format';
+import { Avatar } from '@/shared/ui/Avatar';
+import { Panel } from '@/shared/ui/Panel';
+import { plural } from '@/shared/lib/format/format';
 import type { ExecutorLoad } from '../tickets/actions/executor-load';
 import { loadTone, loadWidth } from './overview';
 

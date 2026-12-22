@@ -1,8 +1,9 @@
-import { ADMIN_ROLES, type Role } from './constants/roles';
-import { EXEC_STEPS, type AttachmentKind, type ExecMove } from './constants/tickets';
-import type { Status } from './constants/statuses';
-import { isNotStarted, isReadyToStart, isTerminal, isWithExecutor } from './constants/statuses';
-import type { Me, Ticket, User } from './types';
+import { ADMIN_ROLES, type Role } from '@/shared/config/roles';
+import { EXEC_STEPS, type AttachmentKind, type ExecMove } from '@/shared/config/tickets';
+import type { Status } from '@/shared/config/statuses';
+import { isNotStarted, isReadyToStart, isTerminal, isWithExecutor } from '@/shared/config/statuses';
+import type { Me, User } from '@/shared/auth/user';
+import type { Ticket } from './types';
 
 type Viewer = Pick<User, 'id' | 'roles'>;
 export type ViewerOrNull = Viewer | null | undefined;

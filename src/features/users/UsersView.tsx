@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Icon } from '@/components/Icon';
-import { LinkTabs } from '@/components/LinkTabs';
-import { plural } from '@/domain/format';
+import { Icon } from '@/shared/ui/Icon';
+import { LinkTabs } from '@/shared/ui/LinkTabs';
+import { plural } from '@/shared/lib/format/format';
 import { can } from '@/domain/permissions';
-import type { Me, Ticket, User } from '@/domain/types';
-import { Page } from '@/layout/Page';
+import type { Me, User } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
+import { Page } from '@/shared/ui/page/Page';
 import type { UserAction } from './actions';
 import { TAB_LABEL, tabCount, ticketCounts, USER_TABS } from './filter';
 import { UserDialog, type UserDialogKind } from './UserDialogs';

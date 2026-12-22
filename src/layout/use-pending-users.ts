@@ -1,6 +1,6 @@
 import { isAdmin } from '@/domain/permissions';
 import { useUsers } from '@/state/queries/users';
-import { useSession } from '@/state/use-session';
+import { useSession } from '@/shared/auth/use-session';
 
 /* Сколько аккаунтов ждёт подтверждения: счётчик в меню администратора */
 export function usePendingUsers(): number {

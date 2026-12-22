@@ -1,5 +1,5 @@
-import { BusyButton } from '@/components/BusyButton';
-import { Field } from '@/components/Field';
+import { BusyButton } from '@/shared/ui/BusyButton';
+import { Field } from '@/shared/ui/Field';
 import { ConsentField } from './ConsentField';
 import { useRegister } from './use-register';
 

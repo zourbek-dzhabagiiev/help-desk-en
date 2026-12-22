@@ -1,8 +1,8 @@
-import type { UserDto } from '@/api/dto';
-import { isApiError, isSessionExpired } from '@/api/errors';
-import { mapMe } from '@/domain/mappers';
-import type { Me } from '@/domain/types';
-import type { SessionStatus } from './use-session';
+import type { UserDto } from '@/shared/api/dto';
+import { isApiError, isSessionExpired } from '@/shared/api/errors';
+import { mapMe } from '@/shared/auth/map-me';
+import type { Me } from '@/shared/auth/user';
+import type { SessionStatus } from '@/shared/auth/use-session';
 
 export const EXPIRED_NOTICE = 'Сессия завершилась. Войдите снова.';
 const UNKNOWN_FAILURE = 'Не удалось проверить вход.';

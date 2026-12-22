@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ACTIONS, actionsFor, type TicketAction } from '../actions';
-import { STATUS, type Status } from '../constants/statuses';
-import type { Role } from '../constants/roles';
+import { STATUS, type Status } from '@/shared/config/statuses';
+import type { Role } from '@/shared/config/roles';
 import saved from './actions.snapshot.json';
 import { makeMe, makeTicket } from './factories';
 

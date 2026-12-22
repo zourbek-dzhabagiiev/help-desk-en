@@ -1,5 +1,5 @@
-import type { AppNotification } from '@/domain/types';
-import { StatePanel } from '@/layout/states';
+import type { AppNotification } from '@/shared/api/notifications/notification';
+import { StatePanel } from '@/shared/ui/state-views';
 import { groupByDay, type NotificationFilter } from './group';
 import { NotificationItem } from './NotificationItem';
 

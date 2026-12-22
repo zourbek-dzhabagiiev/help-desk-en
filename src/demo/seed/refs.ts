@@ -1,5 +1,5 @@
-import type { CategoryDto, LocationDto } from '@/api/dto';
-import type { Building, Zone } from '@/domain/constants/campus';
+import type { CategoryDto, LocationDto } from '@/shared/api/dto';
+import type { Building, Zone } from '@/shared/config/campus';
 
 type Group = [slug: string, name: string, children: string[]];
 

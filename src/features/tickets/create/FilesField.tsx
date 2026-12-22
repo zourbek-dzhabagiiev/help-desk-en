@@ -1,5 +1,5 @@
-import { Icon } from '@/components/Icon';
-import { LIMITS } from '@/domain/constants/limits';
+import { Icon } from '@/shared/ui/Icon';
+import { LIMITS } from '@/shared/config/limits';
 import { ACCEPT } from '@/domain/files';
 import { useFileDrop } from '../detail/files/use-file-drop';
 import type { NewFile } from './use-new-files';

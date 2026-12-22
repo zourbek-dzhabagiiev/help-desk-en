@@ -1,9 +1,9 @@
-import { Icon } from '@/components/Icon';
-import { Menu, type MenuEntry } from '@/components/Menu';
-import type { IconName } from '@/components/icon-names';
-import { useToast } from '@/components/toast-context';
+import { Icon } from '@/shared/ui/Icon';
+import { Menu, type MenuEntry } from '@/shared/ui/Menu';
+import type { IconName } from '@/shared/ui/icon-names';
+import { useToast } from '@/shared/ui/toast-context';
 import type { TicketAction } from '@/domain/actions';
-import { useMenuAnchor } from '@/hooks/use-menu-anchor';
+import { useMenuAnchor } from '@/shared/lib/hooks/use-menu-anchor';
 import { MobileBar } from '@/layout/MobileBar';
 import type { TicketActionsControl } from '../actions/use-ticket-actions';
 import { ActionButton } from './ActionButton';

@@ -1,6 +1,7 @@
-import { Panel } from '@/components/Panel';
-import type { Category, Reports } from '@/domain/types';
-import { Page } from '@/layout/Page';
+import { Panel } from '@/shared/ui/Panel';
+import type { Category } from '@/domain/types';
+import type { Reports } from '@/shared/api/reports-model';
+import { Page } from '@/shared/ui/page/Page';
 import { reportQuery, type ReportPeriod } from '@/state/queries/report-period';
 import { BarList } from './BarList';
 import { ExecutorsTable } from './ExecutorsTable';

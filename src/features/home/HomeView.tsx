@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { firstName, plural } from '@/domain/format';
-import type { Me, Ticket, User } from '@/domain/types';
-import { Page } from '@/layout/Page';
+import { firstName, plural } from '@/shared/lib/format/format';
+import type { Me, User } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
+import { Page } from '@/shared/ui/page/Page';
 import { findUser as lookupUser } from '@/state/directory';
 import { useDirectory } from '@/state/queries/directory';
 import type { Refs } from '@/state/queries/refs-data';

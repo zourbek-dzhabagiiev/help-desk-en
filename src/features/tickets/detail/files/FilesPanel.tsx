@@ -1,7 +1,8 @@
-import { Panel } from '@/components/Panel';
-import { LIMITS } from '@/domain/constants/limits';
+import { Panel } from '@/shared/ui/Panel';
+import { LIMITS } from '@/shared/config/limits';
 import { uploadKind } from '@/domain/permissions';
-import type { Me, Ticket } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
 import { useDirectory } from '@/state/queries/directory';
 import { AddFilesButton } from './AddFilesButton';
 import { FileGroups } from './FileGroups';

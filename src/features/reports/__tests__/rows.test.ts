@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ReportSummary } from '@/domain/types';
+import type { ReportSummary } from '@/shared/api/reports-model';
 import { barWidth, categoryRows, locationRows, priorityRows, statusRows } from '../rows';
 
 const summary: ReportSummary = {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Dialog } from '@/components/Dialog';
-import { Field } from '@/components/Field';
+import { Dialog } from '@/shared/ui/Dialog';
+import { Field } from '@/shared/ui/Field';
 import type { Ticket } from '@/domain/types';
 import {
   useCancelTicket,

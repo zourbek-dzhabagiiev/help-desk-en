@@ -1,4 +1,4 @@
-import type { SlaBucket } from '@/domain/types';
+import type { SlaBucket } from '@/shared/api/reports-model';
 import type { DbTicket } from '../db';
 import { ok, type Ctx } from '../http';
 import { categoryName, locationName } from '../views';

@@ -1,6 +1,6 @@
-import { BUILDINGS, type Building } from '@/domain/constants/campus';
-import { PRIORITY, type Priority } from '@/domain/constants/priority';
-import type { DraftValue } from '@/state/ui-prefs-storage';
+import { BUILDINGS, type Building } from '@/shared/config/campus';
+import { PRIORITY, type Priority } from '@/shared/config/priority';
+import type { DraftValue } from '@/shared/lib/ui-prefs/ui-prefs-storage';
 
 /* Ключ черновика в ui-prefs */
 export const DRAFT_KEY = 'new';

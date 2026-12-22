@@ -4,7 +4,7 @@ import {
   isFinished,
   isReadyToStart,
   isTerminal,
-} from '@/domain/constants/statuses';
+} from '@/shared/config/statuses';
 import { isAdmin, isExecutor, type ViewerOrNull } from '@/domain/permissions';
 import { isOverdue, isReactOverdue } from '@/domain/sla';
 import type { Ticket } from '@/domain/types';

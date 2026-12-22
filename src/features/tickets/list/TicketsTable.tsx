@@ -1,6 +1,7 @@
-import type { ExecMove } from '@/domain/constants/tickets';
-import { plural } from '@/domain/format';
-import type { Me, Ticket, User } from '@/domain/types';
+import type { ExecMove } from '@/shared/config/tickets';
+import { plural } from '@/shared/lib/format/format';
+import type { Me, User } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
 import type { Refs } from '@/state/queries/refs-data';
 import type { ListColumns } from './columns';
 import { TicketRow } from './TicketRow';

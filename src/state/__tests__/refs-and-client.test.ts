@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '@/api/errors';
+import { ApiError } from '@/shared/api/errors';
 import { shouldRetry } from '../query-client';
 import { OTHER_CATEGORY, mapRefs } from '../queries/refs-data';
 import { mapReports } from '../queries/reports-data';

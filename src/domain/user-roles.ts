@@ -1,4 +1,4 @@
-import { ADMIN_ROLES, MANAGED_ROLES, type PickableRole, type Role } from './constants/roles';
+import { ADMIN_ROLES, MANAGED_ROLES, type PickableRole, type Role } from '@/shared/config/roles';
 
 /* Какая из трёх рабочих ролей сейчас у пользователя: администратор сильнее исполнителя */
 export function workingRole(roles: readonly Role[]): PickableRole {

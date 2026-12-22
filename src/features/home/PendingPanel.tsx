@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Avatar } from '@/components/Avatar';
-import { Panel } from '@/components/Panel';
-import type { User } from '@/domain/types';
+import { Avatar } from '@/shared/ui/Avatar';
+import { Panel } from '@/shared/ui/Panel';
+import type { User } from '@/shared/auth/user';
 
 export function PendingPanel({ users }: { users: readonly User[] }) {
   return (

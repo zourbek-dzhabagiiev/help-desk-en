@@ -1,8 +1,9 @@
-import { Icon } from '@/components/Icon';
-import type { IconName } from '@/components/icon-names';
-import { useFailToast } from '@/components/use-fail-toast';
-import { firstName, formatFileSize } from '@/domain/format';
-import type { Attachment, User } from '@/domain/types';
+import { Icon } from '@/shared/ui/Icon';
+import type { IconName } from '@/shared/ui/icon-names';
+import { useFailToast } from '@/shared/ui/use-fail-toast';
+import { firstName, formatFileSize } from '@/shared/lib/format/format';
+import type { Attachment } from '@/domain/types';
+import type { User } from '@/shared/auth/user';
 import { useAttachmentUrl, useLoadAttachment } from '@/state/queries/attachments';
 import { previewKind, type PreviewKind } from './attachments';
 import { saveUrl } from './save-url';

@@ -1,8 +1,9 @@
-import { LinkTabs } from '@/components/LinkTabs';
-import { Panel } from '@/components/Panel';
+import { LinkTabs } from '@/shared/ui/LinkTabs';
+import { Panel } from '@/shared/ui/Panel';
 import { can, isAdmin } from '@/domain/permissions';
-import type { Me, Ticket } from '@/domain/types';
-import { Page } from '@/layout/Page';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
+import { Page } from '@/shared/ui/page/Page';
 import { useDirectory } from '@/state/queries/directory';
 import type { Refs } from '@/state/queries/refs-data';
 import { useUsers } from '@/state/queries/users';

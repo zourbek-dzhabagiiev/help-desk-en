@@ -1,6 +1,6 @@
-import { useToast } from '@/components/toast-context';
-import { useFailToast } from '@/components/use-fail-toast';
-import type { TicketId } from '@/domain/types';
+import { useToast } from '@/shared/ui/toast-context';
+import { useFailToast } from '@/shared/ui/use-fail-toast';
+import type { TicketId } from '@/shared/config/ids';
 import { useAddComment } from '@/state/mutations/ticket-actions';
 
 /* Отправка комментария: true — отправлен, false — сервер отказал (ошибка уже показана тостом) */

@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/components/Icon';
-import { Panel } from '@/components/Panel';
+import { Icon } from '@/shared/ui/Icon';
+import { Panel } from '@/shared/ui/Panel';
 import { StatusChip } from '@/components/StatusChip';
-import { LINK_KIND } from '@/domain/constants/tickets';
+import { LINK_KIND } from '@/shared/config/tickets';
 import type { Ticket } from '@/domain/types';
 
 interface LinksPanelProps {

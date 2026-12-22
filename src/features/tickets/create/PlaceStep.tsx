@@ -1,6 +1,6 @@
-import { Field } from '@/components/Field';
-import { Segmented, type SegmentOption } from '@/components/Segmented';
-import { BUILDINGS, ZONES, type Building } from '@/domain/constants/campus';
+import { Field } from '@/shared/ui/Field';
+import { Segmented, type SegmentOption } from '@/shared/ui/Segmented';
+import { BUILDINGS, ZONES, type Building } from '@/shared/config/campus';
 import type { Location } from '@/domain/types';
 import type { NewDraft } from './draft';
 import { effectiveFloor, floorsOf, roomsOf } from './place';

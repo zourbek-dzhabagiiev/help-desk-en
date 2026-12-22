@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dialog } from '@/components/Dialog';
+import { Dialog } from '@/shared/ui/Dialog';
 import type { Ticket } from '@/domain/types';
 import { useTickets } from '@/state/queries/tickets';
 import { useUsers } from '@/state/queries/users';

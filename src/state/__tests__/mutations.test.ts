@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '@/api/errors';
+import { ApiError } from '@/shared/api/errors';
 import { createTicketBody } from '../mutations/bodies';
 import { uploadAll } from '../mutations/upload';
 
 /* config.ts читает location и localStorage при загрузке — в Node их нет */
-vi.mock('@/config', () => ({ API_BASE: 'http://test/api/v1', AUTH_KEY: 'desk.auth' }));
+vi.mock('@/shared/config/api', () => ({ API_BASE: 'http://test/api/v1', AUTH_KEY: 'desk.auth' }));
 
 const blob = new Blob(['x']);
 

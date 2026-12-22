@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Status } from '../constants/statuses';
+import type { Status } from '@/shared/config/statuses';
 import { dueLine, isOverdue, isReactOverdue, slaOf } from '../sla';
 import { hoursFromNow, makeTicket, NOW } from './factories';
 

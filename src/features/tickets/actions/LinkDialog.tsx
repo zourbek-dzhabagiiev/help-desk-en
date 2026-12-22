@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Dialog } from '@/components/Dialog';
-import { Field } from '@/components/Field';
-import { useToast } from '@/components/toast-context';
-import type { LinkKind } from '@/domain/constants/tickets';
+import { Dialog } from '@/shared/ui/Dialog';
+import { Field } from '@/shared/ui/Field';
+import { useToast } from '@/shared/ui/toast-context';
+import type { LinkKind } from '@/shared/config/tickets';
 import type { Ticket } from '@/domain/types';
 import { useLinkTicketByNumber } from '@/state/mutations/ticket-extras';
 import { LinkKindField } from './LinkKindField';

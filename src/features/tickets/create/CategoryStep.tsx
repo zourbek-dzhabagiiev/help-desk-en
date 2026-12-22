@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { Icon } from '@/components/Icon';
-import { iconNameOr } from '@/components/icon-names';
+import { Icon } from '@/shared/ui/Icon';
+import { iconNameOr } from '@/shared/ui/icon-names';
 import { categoryColorKey } from '@/domain/categories';
 import type { Category } from '@/domain/types';
 import type { NewDraft } from './draft';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { HistoryEventDto, TicketDetailDto, UserDto } from '@/api/dto';
+import type { HistoryEventDto, TicketDetailDto, UserDto } from '@/shared/api/dto';
 import { createClient } from './client';
 
 const newTicket = {

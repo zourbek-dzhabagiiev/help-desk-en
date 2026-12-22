@@ -1,8 +1,9 @@
-import { STATUS, STEPS, isActive, type Status } from '@/domain/constants/statuses';
+import { STATUS, STEPS, isActive, type Status } from '@/shared/config/statuses';
 import type { NextStep, Sla, SlaPart } from '@/domain/sla';
 import type { TicketAction } from '@/domain/actions';
 import { isAdmin, isApplicant, isExecutor, type ViewerOrNull } from '@/domain/permissions';
-import type { Me, Ticket } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
 
 export interface StepView {
   status: Status;

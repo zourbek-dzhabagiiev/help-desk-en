@@ -1,5 +1,5 @@
-import { Page } from '@/layout/Page';
-import { useSession } from '@/state/use-session';
+import { Page } from '@/shared/ui/page/Page';
+import { useSession } from '@/shared/auth/use-session';
 import { IdentityPanel } from './IdentityPanel';
 import { LookPanel } from './LookPanel';
 import { NotifyPanel } from './NotifyPanel';

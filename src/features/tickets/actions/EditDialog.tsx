@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Dialog } from '@/components/Dialog';
-import { Icon } from '@/components/Icon';
+import { Dialog } from '@/shared/ui/Dialog';
+import { Icon } from '@/shared/ui/Icon';
 import { can } from '@/domain/permissions';
-import type { Me, Ticket } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
 import { useEditTicket } from '@/state/mutations/ticket-actions';
 import type { Refs } from '@/state/queries/refs-data';
 import { editFormOf, editPatch, editProblem, type EditForm } from './edit-form';

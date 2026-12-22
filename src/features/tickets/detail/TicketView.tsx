@@ -1,7 +1,9 @@
 import { actionsFor } from '@/domain/actions';
 import { isAdmin } from '@/domain/permissions';
-import type { Me, Ticket, UserId } from '@/domain/types';
-import { Page } from '@/layout/Page';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
+import type { UserId } from '@/shared/config/ids';
+import { Page } from '@/shared/ui/page/Page';
 import { ActionDialog } from '../actions/ActionDialog';
 import { useTicketActions } from '../actions/use-ticket-actions';
 import { findUser as lookupUser } from '@/state/directory';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Location } from '@/domain/types';
-import { useUiPrefs } from '@/state/ui-prefs-context';
+import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
 import { DRAFT_KEY, isEmptyDraft, parseDraft, type NewDraft } from './draft';
 import { withRoom } from './place';
 import { applyPrefill } from './prefill';

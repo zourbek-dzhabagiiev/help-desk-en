@@ -1,9 +1,9 @@
-import type { NotificationPrefsDto } from '@/api/dto';
-import type { HistoryAction, NotificationType } from '@/domain/constants/notifications';
-import type { Priority } from '@/domain/constants/priority';
-import type { Role, UserStatus } from '@/domain/constants/roles';
-import type { Status } from '@/domain/constants/statuses';
-import type { AttachmentKind, LinkKind } from '@/domain/constants/tickets';
+import type { NotificationPrefsDto } from '@/shared/api/dto';
+import type { HistoryAction, NotificationType } from '@/shared/config/notifications';
+import type { Priority } from '@/shared/config/priority';
+import type { Role, UserStatus } from '@/shared/config/roles';
+import type { Status } from '@/shared/config/statuses';
+import type { AttachmentKind, LinkKind } from '@/shared/config/tickets';
 
 export interface DbUser {
   id: number;

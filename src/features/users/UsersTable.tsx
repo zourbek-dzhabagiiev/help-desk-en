@@ -1,4 +1,5 @@
-import type { Me, User, UserId } from '@/domain/types';
+import type { Me, User } from '@/shared/auth/user';
+import type { UserId } from '@/shared/config/ids';
 import { userActions, type UserAction } from './actions';
 import { UserRow } from './UserRow';
 

@@ -1,5 +1,5 @@
-import type { EditTicketBody } from '@/api/bodies';
-import type { Priority } from '@/domain/constants/priority';
+import type { EditTicketBody } from '@/shared/api/bodies';
+import type { Priority } from '@/shared/config/priority';
 import type { Ticket } from '@/domain/types';
 
 export interface EditForm {

@@ -1,4 +1,4 @@
-import { Icon } from '@/components/Icon';
+import { Icon } from '@/shared/ui/Icon';
 import { ACCEPT } from '@/domain/files';
 import type { PickedPhoto } from './use-after-photos';
 

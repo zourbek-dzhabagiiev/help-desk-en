@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
-import { Icon } from '@/components/Icon';
-import { Page } from '@/layout/Page';
-import { StatePanel } from '@/layout/states';
+import { Icon } from '@/shared/ui/Icon';
+import { Page } from '@/shared/ui/page/Page';
+import { StatePanel } from '@/shared/ui/state-views';
 import { reportQuery } from '@/state/queries/report-period';
 import { useReports } from '@/state/queries/reports';
 import { useRefs } from '@/state/queries/refs';

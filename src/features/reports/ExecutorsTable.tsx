@@ -1,6 +1,6 @@
-import { Avatar } from '@/components/Avatar';
-import { Panel } from '@/components/Panel';
-import type { ReportExecutorRow } from '@/domain/types';
+import { Avatar } from '@/shared/ui/Avatar';
+import { Panel } from '@/shared/ui/Panel';
+import type { ReportExecutorRow } from '@/shared/api/reports-model';
 import { decimalText } from './format';
 
 const COLUMNS = ['Назначено', 'В работе', 'Закрыто', 'Просрочено', 'Оценка'] as const;

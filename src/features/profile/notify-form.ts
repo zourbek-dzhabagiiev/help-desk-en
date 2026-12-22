@@ -1,5 +1,5 @@
-import { NOTIFICATION_TYPE, type NotificationType } from '@/domain/constants/notifications';
-import type { NotificationPrefs } from '@/domain/types';
+import { NOTIFICATION_TYPE, type NotificationType } from '@/shared/config/notifications';
+import type { NotificationPrefs } from '@/shared/api/notifications/notification';
 
 interface NotifyGroup {
   title: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { reportQuery } from '../queries/report-period';
-import { queryKeys } from '../queries/keys';
+import { queryKeys } from '@/shared/api/query-keys';
 
 const NOW = new Date(2026, 11, 18, 12).getTime();
 

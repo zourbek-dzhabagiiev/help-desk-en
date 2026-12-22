@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Icon } from '@/components/Icon';
+import { Icon } from '@/shared/ui/Icon';
 import type { Ticket } from '@/domain/types';
 import { slaSummary } from './urgency';
 

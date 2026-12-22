@@ -1,8 +1,9 @@
-import { BUILDINGS, type Building } from '@/domain/constants/campus';
-import { isActive } from '@/domain/constants/statuses';
+import { BUILDINGS, type Building } from '@/shared/config/campus';
+import { isActive } from '@/shared/config/statuses';
 import { canSee } from '@/domain/permissions';
 import { isOverdue, isReactOverdue } from '@/domain/sla';
-import type { Location, Me, Ticket } from '@/domain/types';
+import type { Location, Ticket } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
 
 export type RoomTone = 'bad' | 'has' | '';
 

@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import type { User } from '@/domain/types';
+import type { User } from '@/shared/auth/user';
 import { filterUsers, parseTab } from './filter';
 
 /* Вкладка и поиск живут в адресе: `#/users?tab=pending&q=анна` */

@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
-import { BrandLogo } from '@/layout/BrandLogo';
-import { ThemeToggle } from '@/layout/TopTools';
-import { Icon } from '@/components/Icon';
+import { BrandLogo } from '@/shared/ui/BrandLogo';
+import { ThemeToggle } from '@/shared/ui/ThemeToggle';
+import { Icon } from '@/shared/ui/Icon';
 
 const POINTS = [
   { icon: 'send', text: 'Заявка за минуту — с фото и точным местом' },

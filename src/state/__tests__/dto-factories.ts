@@ -1,4 +1,4 @@
-import type { HistoryEventDto, TicketDetailDto, TicketListDto } from '@/api/dto';
+import type { HistoryEventDto, TicketDetailDto, TicketListDto } from '@/shared/api/dto';
 
 export const makeListDto = (over: Partial<TicketListDto> = {}): TicketListDto => ({
   id: 1,

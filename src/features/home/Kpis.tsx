@@ -1,4 +1,4 @@
-import { KpiCard } from '@/components/KpiCard';
+import { KpiCard } from '@/shared/ui/KpiCard';
 import type { Overview } from './overview';
 
 export function Kpis({ queue, reactOver, over, inProgress }: Overview) {

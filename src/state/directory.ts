@@ -1,6 +1,7 @@
 import { mergeUserRef, userRefId } from '@/domain/mappers';
-import type { UserRefDto } from '@/api/dto';
-import type { User, UserId } from '@/domain/types';
+import type { UserRefDto } from '@/shared/api/dto';
+import type { User } from '@/shared/auth/user';
+import type { UserId } from '@/shared/config/ids';
 
 /* Все пользователи, которых мы видели: из /users/ и из вложенных объектов заявок.
    Нужен, чтобы по id показать имя автора, заявителя или исполнителя. */

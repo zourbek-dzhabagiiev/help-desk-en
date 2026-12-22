@@ -1,4 +1,4 @@
-import type { Building } from '@/domain/constants/campus';
+import type { Building } from '@/shared/config/campus';
 import type { Category, Location } from '@/domain/types';
 import { EMPTY_DRAFT, type NewDraft } from '../draft';
 

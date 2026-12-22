@@ -1,4 +1,4 @@
-import { Field } from '@/components/Field';
+import { Field } from '@/shared/ui/Field';
 import type { Ticket } from '@/domain/types';
 import type { Refs } from '@/state/queries/refs-data';
 import { categoryGroups, locationGroups } from './edit-options';

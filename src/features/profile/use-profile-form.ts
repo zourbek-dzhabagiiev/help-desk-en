@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { isApiError } from '@/api/errors';
-import { useToast } from '@/components/toast-context';
-import { failText } from '@/components/use-fail-toast';
-import type { Me } from '@/domain/types';
+import { isApiError } from '@/shared/api/errors';
+import { useToast } from '@/shared/ui/toast-context';
+import { failText } from '@/shared/ui/use-fail-toast';
+import type { Me } from '@/shared/auth/user';
 import { useSaveProfile } from '@/state/mutations/profile';
 import { nameError } from './notify-form';
 

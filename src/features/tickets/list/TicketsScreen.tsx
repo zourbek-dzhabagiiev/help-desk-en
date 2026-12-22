@@ -1,9 +1,9 @@
-import { Icon } from '@/components/Icon';
-import { Page } from '@/layout/Page';
-import { StatePanel } from '@/layout/states';
+import { Icon } from '@/shared/ui/Icon';
+import { Page } from '@/shared/ui/page/Page';
+import { StatePanel } from '@/shared/ui/state-views';
 import { useRefs } from '@/state/queries/refs';
 import { useTickets } from '@/state/queries/tickets';
-import { useSession } from '@/state/use-session';
+import { useSession } from '@/shared/auth/use-session';
 import { TicketsView } from './TicketsView';
 
 export function TicketsScreen() {

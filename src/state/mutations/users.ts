@@ -1,12 +1,13 @@
 import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import type { UserDto } from '@/api/dto';
-import { addUserRole, approveUser, blockUser, removeUserRole } from '@/api/endpoints/users';
-import type { Role } from '@/domain/constants/roles';
+import type { UserDto } from '@/shared/api/dto';
+import { addUserRole, approveUser, blockUser, removeUserRole } from '@/shared/api/endpoints/users';
+import type { Role } from '@/shared/config/roles';
 import { mergeUserRef } from '@/domain/mappers';
-import type { User, UserId } from '@/domain/types';
+import type { User } from '@/shared/auth/user';
+import type { UserId } from '@/shared/config/ids';
 import { rolePlan } from '@/domain/user-roles';
 import { addUserRefs } from '../queries/cache';
-import { queryKeys } from '../queries/keys';
+import { queryKeys } from '@/shared/api/query-keys';
 
 /* Ответ сервера кладём в список сразу; полный перезапрос подтянет остальное */
 function putUser(qc: QueryClient, dto: UserDto): void {

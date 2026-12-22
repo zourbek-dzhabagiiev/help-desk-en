@@ -1,11 +1,11 @@
-import { Segmented } from '@/components/Segmented';
-import { useUiPrefs } from '@/state/ui-prefs-context';
+import { Segmented } from '@/shared/ui/Segmented';
+import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
 import {
   BACKGROUNDS,
   type BuiltInBackground,
   type Motion,
   type Theme,
-} from '@/state/ui-prefs-storage';
+} from '@/shared/lib/ui-prefs/ui-prefs-storage';
 
 const base = import.meta.env.BASE_URL;
 

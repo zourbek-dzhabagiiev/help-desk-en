@@ -1,7 +1,7 @@
-import { Avatar } from '@/components/Avatar';
-import { IS_DEMO } from '@/config';
-import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@/demo/credentials';
-import { firstName } from '@/domain/format';
+import { Avatar } from '@/shared/ui/Avatar';
+import { IS_DEMO } from '@/shared/config/api';
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@/shared/config/demo-accounts';
+import { firstName } from '@/shared/lib/format/format';
 
 interface DemoLoginProps {
   disabled: boolean;

@@ -1,6 +1,7 @@
-import { BUILDINGS } from '@/domain/constants/campus';
-import { PRIORITY } from '@/domain/constants/priority';
-import type { Category, User } from '@/domain/types';
+import { BUILDINGS } from '@/shared/config/campus';
+import { PRIORITY } from '@/shared/config/priority';
+import type { Category } from '@/domain/types';
+import type { User } from '@/shared/auth/user';
 import type { ListQuery } from './query';
 
 export type Option = readonly [value: string, label: string];

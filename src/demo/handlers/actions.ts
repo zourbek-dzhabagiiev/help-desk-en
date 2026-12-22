@@ -1,10 +1,10 @@
-import type { NotificationType } from '@/domain/constants/notifications';
+import type { NotificationType } from '@/shared/config/notifications';
 import {
   isActive,
   isAwaitingAssignee,
   isReadyToStart,
   isWithExecutor,
-} from '@/domain/constants/statuses';
+} from '@/shared/config/statuses';
 import { isAdmin } from '@/domain/permissions';
 import type { DbTicket } from '../db';
 import { deadlines, logEvent, moveTo, notify, type Change } from '../events';

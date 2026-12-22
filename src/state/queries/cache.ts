@@ -1,9 +1,10 @@
 import type { QueryClient } from '@tanstack/react-query';
-import type { TicketDetailDto, UserRefDto } from '@/api/dto';
+import type { TicketDetailDto, UserRefDto } from '@/shared/api/dto';
 import { mapTicket } from '@/domain/ticket-mappers';
-import type { Ticket, TicketId } from '@/domain/types';
+import type { Ticket } from '@/domain/types';
+import type { TicketId } from '@/shared/config/ids';
 import { withUserRefs, type UserDirectory } from '../directory';
-import { queryKeys } from './keys';
+import { queryKeys } from '@/shared/api/query-keys';
 import { collectUserRefs, refUserId, type TicketsById } from './ticket-data';
 
 export function addUserRefs(qc: QueryClient, refs: Iterable<UserRefDto>): void {

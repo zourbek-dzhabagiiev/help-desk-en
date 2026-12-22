@@ -1,4 +1,4 @@
-import { ADMIN_ROLES, STAFF_ROLES, type Role } from '@/domain/constants/roles';
+import { ADMIN_ROLES, STAFF_ROLES, type Role } from '@/shared/config/roles';
 import { hasRole, type ViewerOrNull } from '@/domain/permissions';
 
 export interface AccessRule {

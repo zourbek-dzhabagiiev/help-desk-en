@@ -1,29 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/components/Icon';
-import { centerOf } from '@/motion/reveal';
+import { Icon } from '@/shared/ui/Icon';
 import { can } from '@/domain/permissions';
-import { plural } from '@/domain/format';
-import type { Me } from '@/domain/types';
-import { useUnreadCount } from '@/state/queries/notifications';
-import { useUiPrefs } from '@/state/ui-prefs-context';
+import { plural } from '@/shared/lib/format/format';
+import type { Me } from '@/shared/auth/user';
+import { useUnreadCount } from '@/shared/api/notifications/queries';
 import { MeButton } from './MeButton';
-
-export function ThemeToggle() {
-  const { prefs, toggleTheme } = useUiPrefs();
-  const light = prefs.theme === 'light';
-  const label = light ? 'Тёмная тема' : 'Светлая тема';
-  return (
-    <button
-      type="button"
-      className="ibtn theme-toggle"
-      aria-label={label}
-      title={label}
-      onClick={e => toggleTheme(centerOf(e.currentTarget))}
-    >
-      <Icon name={light ? 'moon' : 'sun'} />
-    </button>
-  );
-}
+import { ThemeToggle } from '@/shared/ui/ThemeToggle';
 
 function Bell({ active }: { active: boolean }) {
   const { data: unread = 0 } = useUnreadCount();

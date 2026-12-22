@@ -1,4 +1,4 @@
-import { Icon } from '@/components/Icon';
+import { Icon } from '@/shared/ui/Icon';
 import type { Ticket } from '@/domain/types';
 import { dueView } from './due';
 

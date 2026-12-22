@@ -1,4 +1,4 @@
-import type { ReportSla, ReportSummary, SlaBucket } from '@/domain/types';
+import type { ReportSla, ReportSummary, SlaBucket } from '@/shared/api/reports-model';
 import { decimalText, percentText } from './format';
 
 export interface StatCardData {

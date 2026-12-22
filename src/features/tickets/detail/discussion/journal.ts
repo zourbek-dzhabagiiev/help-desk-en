@@ -1,7 +1,7 @@
-import { STATUS } from '@/domain/constants/statuses';
-import { when } from '@/domain/format';
+import { STATUS } from '@/shared/config/statuses';
+import { when } from '@/shared/lib/format/format';
 import type { HistoryEvent } from '@/domain/types';
-import type { IconName } from '@/components/icon-names';
+import type { IconName } from '@/shared/ui/icon-names';
 
 /* Кусок строки об изменении: зачёркнутое старое, выделенное новое, номер заявки или обычный текст */
 export interface ChangePart {

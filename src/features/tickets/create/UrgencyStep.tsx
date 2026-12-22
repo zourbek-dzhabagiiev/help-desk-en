@@ -1,5 +1,5 @@
-import { Icon } from '@/components/Icon';
-import type { Priority } from '@/domain/constants/priority';
+import { Icon } from '@/shared/ui/Icon';
+import type { Priority } from '@/shared/config/priority';
 import { URGENCY, slaSummary } from './urgency';
 
 interface UrgencyStepProps {

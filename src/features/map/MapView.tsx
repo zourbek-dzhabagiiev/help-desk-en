@@ -1,10 +1,12 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { BUILDINGS, type Building } from '@/domain/constants/campus';
-import { plural } from '@/domain/format';
+import { BUILDINGS, type Building } from '@/shared/config/campus';
+import { plural } from '@/shared/lib/format/format';
 import { can } from '@/domain/permissions';
-import type { Me, Ticket, User, UserId } from '@/domain/types';
-import { Page } from '@/layout/Page';
+import type { Me, User } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
+import type { UserId } from '@/shared/config/ids';
+import { Page } from '@/shared/ui/page/Page';
 import type { Refs } from '@/state/queries/refs-data';
 import { BuildingTabs, Legend } from './BuildingTabs';
 import { Plan } from './Plan';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { NOTIFICATION_TYPE } from '@/domain/constants/notifications';
-import type { NotificationPrefs } from '@/domain/types';
+import { NOTIFICATION_TYPE } from '@/shared/config/notifications';
+import type { NotificationPrefs } from '@/shared/api/notifications/notification';
 import { NOTIFY_GROUPS, nameError, quietError, setTypeEnabled } from '../notify-form';
 
 const prefs = (over: Partial<NotificationPrefs> = {}): NotificationPrefs => ({

@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CategoryBadge } from '@/components/CategoryBadge';
-import { Icon } from '@/components/Icon';
+import { Icon } from '@/shared/ui/Icon';
 import { StatusChip } from '@/components/StatusChip';
-import { isActive } from '@/domain/constants/statuses';
+import { isActive } from '@/shared/config/statuses';
 import { nextStep } from '@/domain/sla';
-import type { Me, Ticket, User, UserId } from '@/domain/types';
+import type { Me, User } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
+import type { UserId } from '@/shared/config/ids';
 import type { Refs } from '@/state/queries/refs-data';
 import { DueCell } from '../tickets/list/DueCell';
 import { placeOf } from '../tickets/list/filter';

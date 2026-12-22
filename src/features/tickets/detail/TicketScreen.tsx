@@ -1,10 +1,11 @@
 import { useParams } from 'react-router-dom';
-import { ApiError } from '@/api/errors';
+import { ApiError } from '@/shared/api/errors';
 import { canSee } from '@/domain/permissions';
-import { Forbidden, NotFound } from '@/layout/states';
+import { Forbidden } from '@/layout/states';
+import { NotFound } from '@/shared/ui/state-views';
 import { useRefs } from '@/state/queries/refs';
 import { useTicket } from '@/state/queries/tickets';
-import { useSession } from '@/state/use-session';
+import { useSession } from '@/shared/auth/use-session';
 import { parseTicketId } from './parse-id';
 import { TicketLoadError, TicketLoading } from './TicketStates';
 import { TicketView } from './TicketView';

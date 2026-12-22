@@ -1,4 +1,4 @@
-import type { KeyValueStore } from '@/api/base-url';
+import type { KeyValueStore } from '@/shared/config/api/base-url';
 import type { Db, DbUser } from './db';
 import { ACCESS_PREFIX } from './handlers/auth';
 import { ok, Refusal, refuse, type Ctx } from './http';

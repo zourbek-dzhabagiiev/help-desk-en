@@ -1,6 +1,6 @@
-import { PRIORITY, type Priority } from '@/domain/constants/priority';
-import type { HistoryAction, NotificationType } from '@/domain/constants/notifications';
-import { STATUS, type Status } from '@/domain/constants/statuses';
+import { PRIORITY, type Priority } from '@/shared/config/priority';
+import type { HistoryAction, NotificationType } from '@/shared/config/notifications';
+import { STATUS, type Status } from '@/shared/config/statuses';
 import { isAdmin } from '@/domain/permissions';
 import { nextId, type Db, type DbEvent, type DbTicket, type DbUser } from './db';
 

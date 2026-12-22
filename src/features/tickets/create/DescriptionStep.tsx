@@ -1,4 +1,4 @@
-import { Field } from '@/components/Field';
+import { Field } from '@/shared/ui/Field';
 import { findCategory } from '@/domain/categories';
 import type { Category } from '@/domain/types';
 import type { NewDraft } from './draft';

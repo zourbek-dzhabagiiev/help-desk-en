@@ -1,5 +1,5 @@
-import { LIMITS } from '@/domain/constants/limits';
-import { LINK_KIND, type LinkKind } from '@/domain/constants/tickets';
+import { LIMITS } from '@/shared/config/limits';
+import { LINK_KIND, type LinkKind } from '@/shared/config/tickets';
 import { fileProblem } from '@/domain/files';
 import { can, canComment, canSee, isApplicant, uploadKind } from '@/domain/permissions';
 import { nextId, type DbFile } from '../db';

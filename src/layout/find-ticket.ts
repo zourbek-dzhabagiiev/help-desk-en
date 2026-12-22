@@ -1,5 +1,6 @@
 import { canSee } from '@/domain/permissions';
-import type { Me, Ticket } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from '@/domain/types';
 
 /* Номер заявки можно ввести целиком или только цифрами без нулей: «42» найдёт «…-00042» */
 export function findTicketByQuery(

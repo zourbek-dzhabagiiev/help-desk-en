@@ -1,5 +1,5 @@
-import { PRIORITY } from '@/domain/constants/priority';
-import { STATUS } from '@/domain/constants/statuses';
+import { PRIORITY } from '@/shared/config/priority';
+import { STATUS } from '@/shared/config/statuses';
 import type { DbTicket } from '../db';
 import type { Ctx } from '../http';
 import { categoryName, locationName } from '../views';

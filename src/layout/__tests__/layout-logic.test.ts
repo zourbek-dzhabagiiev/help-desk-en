@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeMe, makeTicket } from '@/domain/__tests__/factories';
-import type { Me } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
 import { searchTarget } from '../find-ticket';
 import { isCurrent, splitForTabBar, visibleNav } from '../nav';
 

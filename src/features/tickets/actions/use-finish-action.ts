@@ -1,8 +1,8 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useToast } from '@/components/toast-context';
+import { useToast } from '@/shared/ui/toast-context';
 import { canSee } from '@/domain/permissions';
 import type { Ticket } from '@/domain/types';
-import { useSession } from '@/state/use-session';
+import { useSession } from '@/shared/auth/use-session';
 
 /* После успешного действия: тост и, если заявка ушла из видимости (исполнитель вернул её
    администратору), возврат со страницы заявки к списку. В самом списке остаёмся на месте. */

@@ -1,4 +1,4 @@
-import { BrandLogo } from './BrandLogo';
+import { BrandLogo } from '@/shared/ui/BrandLogo';
 
 /* Пока проверяем сохранённый вход, показываем заставку, а не форму входа */
 export function BootScreen() {

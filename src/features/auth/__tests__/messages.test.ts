@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '@/api/errors';
-import type { Me } from '@/domain/types';
+import { ApiError } from '@/shared/api/errors';
+import type { Me } from '@/shared/auth/user';
 import { loginErrorText, registerFailure, welcomeText } from '../messages';
 
 describe('текст ошибки входа', () => {

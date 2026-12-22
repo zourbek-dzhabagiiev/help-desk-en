@@ -1,39 +1,11 @@
-import type { AttachmentKind, LinkKind } from './constants/tickets';
-import type { HistoryAction, NotificationType } from './constants/notifications';
-import type { Priority } from './constants/priority';
-import type { Role, UserStatus } from './constants/roles';
-import type { Status } from './constants/statuses';
-import type { Building, Zone } from './constants/campus';
+import type { TicketId, UserId, CategoryId } from '@/shared/config/ids';
+import type { AttachmentKind, LinkKind } from '@/shared/config/tickets';
+import type { HistoryAction } from '@/shared/config/notifications';
+import type { Priority } from '@/shared/config/priority';
+import type { Status } from '@/shared/config/statuses';
+import type { Building, Zone } from '@/shared/config/campus';
 
 /* Модели приложения — то, что получается из ответов API после мапперов (domain/mappers.ts). */
-
-/* Заявителю служба приходит без id, поэтому её id строится по роли: 'role:Служба' */
-export type UserId = number | string;
-export type TicketId = number;
-/* -1 — виртуальная категория «Другое» */
-export type CategoryId = number;
-
-export interface User {
-  id: UserId;
-  name: string;
-  email: string;
-  phone: string;
-  roles: Role[];
-  status: UserStatus;
-  hidden?: boolean;
-}
-
-export interface NotificationPrefs {
-  email: boolean;
-  off: NotificationType[];
-  quiet: boolean;
-  qs: string;
-  qe: string;
-}
-
-export interface Me extends User {
-  prefs?: NotificationPrefs;
-}
 
 export interface Location {
   id: number;
@@ -132,81 +104,4 @@ export interface Ticket {
   attachments: Attachment[];
   links: TicketLink[];
   history: HistoryEvent[];
-}
-
-export interface AppNotification {
-  id: number;
-  user: UserId;
-  type: NotificationType;
-  ticket: TicketId | null;
-  number: string;
-  title: string;
-  body: string;
-  actor: string;
-  at: string;
-  read: boolean;
-}
-
-/* ---------- отчёты ---------- */
-export interface ReportPeriodQuery {
-  date_from?: string;
-}
-
-export interface ReportSummary {
-  total: number;
-  open: number;
-  by_status: Partial<Record<Status, number>>;
-  by_priority: Partial<Record<Priority, number>>;
-  avg_rating: number | null;
-  avg_resolution_hours: number | null;
-}
-
-export interface SlaBucket {
-  total: number;
-  on_time: number;
-  on_time_percent: number | null;
-}
-
-export interface ReportSla {
-  reaction: SlaBucket;
-  completion: SlaBucket;
-}
-
-export interface ReportCategoryRow {
-  category: string;
-  tickets: number;
-  overdue: number;
-}
-
-export interface ReportLocationRow {
-  location: string;
-  tickets: number;
-}
-
-export interface ReportExecutorRow {
-  full_name: string | null;
-  email: string;
-  assigned: number;
-  in_progress: number;
-  closed: number;
-  overdue: number;
-  avg_rating: number | null;
-}
-
-export interface Reports {
-  summary: ReportSummary;
-  sla: ReportSla;
-  cats: ReportCategoryRow[];
-  locs: ReportLocationRow[];
-  execs: ReportExecutorRow[];
-}
-
-/* ---------- настройки вида (localStorage 'desk.ui') ---------- */
-export interface UiPrefs {
-  bg: string;
-  motion: 'on' | 'off';
-  theme?: 'light' | 'dark';
-  rail?: 'on' | 'off';
-  transparency?: number;
-  drafts: Record<string, unknown>;
 }

@@ -1,5 +1,5 @@
 import { can } from '@/domain/permissions';
-import type { Me } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
 import { findUser, type UserDirectory } from '@/state/directory';
 import type { Refs } from '@/state/queries/refs-data';
 import { columnsFor } from './columns';

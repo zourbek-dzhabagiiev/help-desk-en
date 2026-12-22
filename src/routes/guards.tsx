@@ -5,7 +5,7 @@ import { BootScreen } from '@/layout/BootScreen';
 import { RestoreError } from '@/layout/RestoreError';
 import { Shell } from '@/layout/Shell';
 import { Forbidden } from '@/layout/states';
-import { useSession } from '@/state/use-session';
+import { useSession } from '@/shared/auth/use-session';
 import { isAllowed, type AccessRule } from './table';
 
 /* Экраны входа и регистрации: вошедшего пользователя отправляем на главную */

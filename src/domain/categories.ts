@@ -1,5 +1,6 @@
-import { BUILDINGS } from './constants/campus';
-import type { Category, CategoryId, Location } from './types';
+import { BUILDINGS } from '@/shared/config/campus';
+import type { Category, Location } from './types';
+import type { CategoryId } from '@/shared/config/ids';
 
 export const OTHER_CATEGORY_ID: CategoryId = -1;
 

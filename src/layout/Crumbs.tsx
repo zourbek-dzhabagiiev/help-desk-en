@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { Icon } from '@/components/Icon';
-import type { Crumb } from './page-meta';
+import { Icon } from '@/shared/ui/Icon';
+import type { Crumb } from '@/shared/ui/page/page-meta';
 
 export function Crumbs({ items }: { items: readonly Crumb[] }) {
   return (

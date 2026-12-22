@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { BusyButton } from '@/components/BusyButton';
-import { Icon } from '@/components/Icon';
+import { BusyButton } from '@/shared/ui/BusyButton';
+import { Icon } from '@/shared/ui/Icon';
 import { can } from '@/domain/permissions';
-import type { Me } from '@/domain/types';
+import type { Me } from '@/shared/auth/user';
 import type { Refs } from '@/state/queries/refs-data';
 import type { NewDraft } from './draft';
 import { stepsFor } from './steps';

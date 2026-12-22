@@ -1,5 +1,5 @@
 import { findCategory, rootCategory } from '@/domain/categories';
-import { isActive } from '@/domain/constants/statuses';
+import { isActive } from '@/shared/config/statuses';
 import type { Category, Location, Ticket } from '@/domain/types';
 import type { Refs } from '@/state/queries/refs-data';
 import { PAGE_SIZE, type ListQuery, type SortKey } from './query';

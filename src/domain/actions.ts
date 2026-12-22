@@ -4,10 +4,11 @@ import {
   isReadyToStart,
   isWithExecutor,
   type Status,
-} from './constants/statuses';
-import type { ActionKey } from './constants/tickets';
+} from '@/shared/config/statuses';
+import type { ActionKey } from '@/shared/config/tickets';
 import { actorRole, type ActorRole } from './permissions';
-import type { Me, Ticket } from './types';
+import type { Me } from '@/shared/auth/user';
+import type { Ticket } from './types';
 
 export interface TicketAction {
   key: ActionKey;

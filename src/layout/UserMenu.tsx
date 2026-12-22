@@ -1,12 +1,12 @@
 import { useNavigate } from 'react-router-dom';
-import { Avatar } from '@/components/Avatar';
-import { Menu, type MenuEntry } from '@/components/Menu';
-import { ROLES } from '@/domain/constants/roles';
+import { Avatar } from '@/shared/ui/Avatar';
+import { Menu, type MenuEntry } from '@/shared/ui/Menu';
+import { ROLES } from '@/shared/config/roles';
 import { primaryRole } from '@/domain/permissions';
-import type { Me } from '@/domain/types';
-import { useMediaQuery } from '@/hooks/use-media-query';
-import { useSession } from '@/state/use-session';
-import { useUiPrefs } from '@/state/ui-prefs-context';
+import type { Me } from '@/shared/auth/user';
+import { useMediaQuery } from '@/shared/lib/hooks/use-media-query';
+import { useSession } from '@/shared/auth/use-session';
+import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
 
 interface UserMenuProps {
   me: Me;

@@ -1,5 +1,5 @@
-import { PRIORITY } from '@/domain/constants/priority';
-import { isAwaitingAssignee, isFinished } from '@/domain/constants/statuses';
+import { PRIORITY } from '@/shared/config/priority';
+import { isAwaitingAssignee, isFinished } from '@/shared/config/statuses';
 import { nextId, nextTicketId, type Db, type DbTicket, type DbUser } from '../db';
 import { deadlines, logEvent, moveTo, notify } from '../events';
 import { TICKETS, type TicketSpec } from './tickets';
