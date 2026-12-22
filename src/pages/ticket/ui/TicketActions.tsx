@@ -4,7 +4,7 @@ import type { IconName } from '@/shared/ui/icon-names';
 import { useToast } from '@/shared/ui/toast-context';
 import type { TicketAction } from '@/entities/ticket/model/actions';
 import { useMenuAnchor } from '@/shared/lib/hooks/use-menu-anchor';
-import { MobileBar } from '@/layout/MobileBar';
+import { MobileBar } from './MobileBar';
 import type { TicketActionsControl } from '../model/use-ticket-actions';
 import { ActionButton } from './ActionButton';
 import { splitActions } from '../model/ticket-view';

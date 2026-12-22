@@ -1,7 +1,7 @@
 import type { ToggleEvent } from 'react';
 import { Icon } from '@/shared/ui/Icon';
 import { useToast } from '@/shared/ui/toast-context';
-import { saveCustomPhoto } from '@/state/custom-photo';
+import { saveCustomPhoto } from './custom-photo';
 import { resetCustomBackground } from '@/shared/lib/ui-prefs/ui-prefs-dom';
 import { useUiPrefs } from '@/shared/lib/ui-prefs/ui-prefs-context';
 import { BACKGROUNDS, type BuiltInBackground } from '@/shared/lib/ui-prefs/ui-prefs-storage';

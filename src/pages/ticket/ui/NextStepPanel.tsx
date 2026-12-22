@@ -4,7 +4,13 @@ import type { Ticket } from '@/entities/ticket/model/ticket';
 import type { UserId } from '@/shared/config/ids';
 import { SlaBox } from './SlaBox';
 import { StepsList } from './StepsList';
-import { isSlaBreached, nextStepHeading, nextStepNote, slaBoxes, stepsView } from '../model/ticket-view';
+import {
+  isSlaBreached,
+  nextStepHeading,
+  nextStepNote,
+  slaBoxes,
+  stepsView,
+} from '../model/ticket-view';
 
 interface NextStepPanelProps {
   ticket: Ticket;
