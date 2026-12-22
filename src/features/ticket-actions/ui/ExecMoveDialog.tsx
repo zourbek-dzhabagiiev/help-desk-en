@@ -1,7 +1,7 @@
 import type { Ticket } from '@/entities/ticket/model/ticket';
-import { CompleteDialog } from '../actions/CompleteDialog';
-import { ReasonDialog } from '../actions/ReasonDialog';
-import type { DialogMove } from './exec-copy';
+import { CompleteDialog } from './CompleteDialog';
+import { ReasonDialog } from './ReasonDialog';
+import type { DialogMove } from '../model/exec-copy';
 
 export interface PendingMove {
   ticket: Ticket;

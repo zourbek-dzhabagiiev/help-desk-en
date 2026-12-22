@@ -6,7 +6,7 @@ import { Page } from '@/shared/ui/page/Page';
 import { findUser as lookupUser } from '@/entities/user/model/directory';
 import { useDirectory } from '@/entities/user/api/use-directory';
 import type { Refs } from '@/entities/ticket/model/refs';
-import { AssignDialog } from '../tickets/actions/AssignDialog';
+import { AssignDialog } from '@/features/ticket-actions/ui/AssignDialog';
 import { Kpis } from './Kpis';
 import { LoadPanel } from './LoadPanel';
 import { buildOverview, greeting } from './overview';

@@ -6,7 +6,7 @@ import { Icon } from '@/shared/ui/Icon';
 import type { Ticket } from '@/entities/ticket/model/ticket';
 import { useConfirmTicket } from '@/entities/ticket/api/ticket-actions';
 import { TicketLine } from '@/entities/ticket/ui/TicketLine';
-import { useFinishAction } from './use-finish-action';
+import { useFinishAction } from '@/features/ticket-actions/model/use-finish-action';
 
 export function ConfirmDialog({ ticket, onClose }: { ticket: Ticket; onClose: () => void }) {
   const finish = useFinishAction();

@@ -1,6 +1,6 @@
 import { Icon } from '@/shared/ui/Icon';
 import { ACCEPT } from '@/entities/ticket/lib/files';
-import type { PickedPhoto } from './use-after-photos';
+import type { PickedPhoto } from '../model/use-after-photos';
 
 interface AfterPhotosProps {
   picked: readonly PickedPhoto[];

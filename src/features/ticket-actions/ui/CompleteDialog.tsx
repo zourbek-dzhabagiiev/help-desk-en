@@ -6,8 +6,8 @@ import type { Ticket } from '@/entities/ticket/model/ticket';
 import { useCompleteTicket } from '@/entities/ticket/api/ticket-actions';
 import { AfterPhotos } from './AfterPhotos';
 import { TicketLine } from '@/entities/ticket/ui/TicketLine';
-import { useAfterPhotos } from './use-after-photos';
-import { useFinishAction } from './use-finish-action';
+import { useAfterPhotos } from '../model/use-after-photos';
+import { useFinishAction } from '../model/use-finish-action';
 
 interface CompleteDialogProps {
   ticket: Ticket;

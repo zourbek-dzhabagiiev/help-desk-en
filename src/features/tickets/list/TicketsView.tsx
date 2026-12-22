@@ -7,10 +7,10 @@ import { Page } from '@/shared/ui/page/Page';
 import { useDirectory } from '@/entities/user/api/use-directory';
 import type { Refs } from '@/entities/ticket/model/refs';
 import { useUsers } from '@/entities/user/api/use-users';
-import { ExecMoveDialog } from '../exec/ExecMoveDialog';
+import { ExecMoveDialog } from '@/features/ticket-actions/ui/ExecMoveDialog';
 import { FiltersPanel } from './FiltersPanel';
 import { ListBody } from './ListBody';
-import { useExecMoves } from '../exec/use-exec-moves';
+import { useExecMoves } from '@/features/ticket-actions/model/use-exec-moves';
 import { useTicketList } from './use-ticket-list';
 
 interface TicketsViewProps {

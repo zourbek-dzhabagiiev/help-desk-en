@@ -2,12 +2,12 @@ import type { ActionKey } from '@/shared/config/tickets';
 import type { Me } from '@/shared/auth/user';
 import type { Ticket } from '@/entities/ticket/model/ticket';
 import type { Refs } from '@/entities/ticket/model/refs';
-import { AssignDialog } from './AssignDialog';
-import { CompleteDialog } from './CompleteDialog';
+import { AssignDialog } from '@/features/ticket-actions/ui/AssignDialog';
+import { CompleteDialog } from '@/features/ticket-actions/ui/CompleteDialog';
 import { ConfirmDialog } from './ConfirmDialog';
 import { EditDialog } from './EditDialog';
 import { LinkDialog } from './LinkDialog';
-import { ReasonDialog } from './ReasonDialog';
+import { ReasonDialog } from '@/features/ticket-actions/ui/ReasonDialog';
 
 interface ActionDialogProps {
   action: ActionKey;

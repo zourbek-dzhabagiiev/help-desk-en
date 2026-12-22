@@ -6,10 +6,10 @@ import { useUsers } from '@/entities/user/api/use-users';
 import { useAssignTicket } from '@/entities/ticket/api/ticket-actions';
 import type { Refs } from '@/entities/ticket/model/refs';
 import { placeOf } from '@/entities/ticket/lib/labels';
-import { executorLoad } from './executor-load';
+import { executorLoad } from '../model/executor-load';
 import { ExecutorPick } from './ExecutorPick';
 import { TicketLine } from '@/entities/ticket/ui/TicketLine';
-import { useFinishAction } from './use-finish-action';
+import { useFinishAction } from '../model/use-finish-action';
 
 interface AssignDialogProps {
   ticket: Ticket;

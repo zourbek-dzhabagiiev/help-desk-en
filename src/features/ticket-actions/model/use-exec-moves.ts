@@ -4,7 +4,7 @@ import { useToast } from '@/shared/ui/toast-context';
 import type { ExecMove } from '@/shared/config/tickets';
 import type { Ticket } from '@/entities/ticket/model/ticket';
 import { useStartTicket } from '@/entities/ticket/api/ticket-actions';
-import type { PendingMove } from './ExecMoveDialog';
+import type { PendingMove } from '../ui/ExecMoveDialog';
 
 /* «В работе» выполняется сразу, «Готово» и «Отмена» сначала открывают диалог */
 export function useExecMoves() {

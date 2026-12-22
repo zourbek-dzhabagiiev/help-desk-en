@@ -9,7 +9,7 @@ import type { Ticket } from '@/entities/ticket/model/ticket';
 import type { Refs } from '@/entities/ticket/model/refs';
 import type { ListColumns } from './columns';
 import { DueCell } from '@/entities/ticket/ui/DueCell';
-import { ExecSteps } from '../exec/ExecSteps';
+import { ExecSteps } from '@/features/ticket-actions/ui/ExecSteps';
 import { categoryName, placeOf } from '@/entities/ticket/lib/labels';
 import type { ExecMove } from '@/shared/config/tickets';
 

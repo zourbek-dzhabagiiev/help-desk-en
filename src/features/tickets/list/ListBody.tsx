@@ -6,7 +6,7 @@ import { columnsFor } from './columns';
 import { ListEmpty } from './ListEmpty';
 import { Pager } from './Pager';
 import { TicketsTable } from './TicketsTable';
-import type { useExecMoves } from '../exec/use-exec-moves';
+import type { useExecMoves } from '@/features/ticket-actions/model/use-exec-moves';
 import type { useTicketList } from './use-ticket-list';
 
 interface ListBodyProps {

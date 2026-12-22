@@ -1,6 +1,6 @@
 import { Avatar } from '@/shared/ui/Avatar';
 import type { UserId } from '@/shared/config/ids';
-import { loadText, type ExecutorLoad } from './executor-load';
+import { loadText, type ExecutorLoad } from '../model/executor-load';
 
 interface ExecutorPickProps {
   rows: readonly ExecutorLoad[];

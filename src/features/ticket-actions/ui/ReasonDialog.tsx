@@ -7,9 +7,9 @@ import {
   useRejectTicket,
   useReopenTicket,
 } from '@/entities/ticket/api/ticket-actions';
-import { REASON_COPY, type ReasonKey } from './action-copy';
+import { REASON_COPY, type ReasonKey } from '../model/action-copy';
 import { TicketLine } from '@/entities/ticket/ui/TicketLine';
-import { useFinishAction } from './use-finish-action';
+import { useFinishAction } from '../model/use-finish-action';
 
 interface ReasonDialogProps {
   ticket: Ticket;

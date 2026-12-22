@@ -8,7 +8,7 @@ import { useEditTicket } from '@/entities/ticket/api/ticket-actions';
 import type { Refs } from '@/entities/ticket/model/refs';
 import { editFormOf, editPatch, editProblem, type EditForm } from './edit-form';
 import { EditFields } from './EditFields';
-import { useFinishAction } from './use-finish-action';
+import { useFinishAction } from '@/features/ticket-actions/model/use-finish-action';
 
 interface EditDialogProps {
   ticket: Ticket;
