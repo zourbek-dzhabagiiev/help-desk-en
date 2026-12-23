@@ -47,7 +47,7 @@ export function CompleteDialog({ ticket, byExecutor, onClose }: CompleteDialogPr
       onClose={onClose}
     >
       <TicketLine ticket={ticket} />
-      <Field label={byExecutor ? 'Comment: work done' : 'Work done'}>
+      <Field label={byExecutor ? 'Comment: what was done' : 'Work done'}>
         {control => (
           <textarea
             {...control}
