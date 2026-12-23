@@ -8,13 +8,13 @@ interface BuildingTabsProps {
   counts: Readonly<Record<Building, number>>;
 }
 
-/* Переключатель корпуса из ссылок: выбор живёт в адресе, поэтому это навигация, а не радиокнопки */
+/* Building switcher made of links: the choice lives in the URL, so this is navigation, not radio buttons */
 export function BuildingTabs({ current, counts }: BuildingTabsProps) {
   const lens = useFlip<HTMLSpanElement>('seg-map');
   const keys = Object.keys(BUILDINGS) as Building[];
   const vars = { '--n': keys.length, '--i': keys.indexOf(current) } as CSSProperties;
   return (
-    <div className="seg" role="group" aria-label="Корпус" style={vars}>
+    <div className="seg" role="group" aria-label="Building" style={vars}>
       <span ref={lens} className="lens" />
       {keys.map(key => (
         <Link key={key} to={`?b=${key}`} aria-current={key === current ? 'page' : undefined}>
@@ -30,15 +30,15 @@ export function Legend({ allTickets }: { allTickets: boolean }) {
     <p className="mlegend">
       <span>
         <i className="bad" />
-        Есть просрочка
+        Has overdue tickets
       </span>
       <span>
         <i className="has" />
-        Есть открытые {allTickets ? '' : 'ваши '}заявки
+        Has {allTickets ? '' : 'your '}open tickets
       </span>
       <span>
         <i />
-        Заявок нет
+        No tickets
       </span>
     </p>
   );

@@ -12,38 +12,38 @@ const loc = (id: number, building: 'A' | 'B', floor: number): Location => ({
   building,
   floor,
   zone: 'cluster',
-  name: `Каб. ${id}`,
+  name: `Room ${id}`,
   active: true,
 });
 const [L1, L2, L3, L4] = [loc(1, 'A', 1), loc(2, 'A', 2), loc(3, 'A', 2), loc(4, 'B', 1)] as const;
 const LOCS = [L1, L2, L3, L4];
 
 const me = (roles: Me['roles'], id = 5): Me =>
-  ({ id, name: 'Я', email: 'me@example.com', phone: '', roles, status: 'active' }) as Me;
+  ({ id, name: 'Me', email: 'me@example.com', phone: '', roles, status: 'active' }) as Me;
 
 const query = (s: string) => parseMapQuery(new URLSearchParams(s), LOCS);
 
-describe('адрес карты', () => {
-  it('по умолчанию — корпус А без помещения', () => {
+describe('map URL', () => {
+  it('building A with no room by default', () => {
     expect(query('')).toEqual({ building: 'A', room: null });
   });
 
-  it('читает корпус и существующее помещение', () => {
+  it('reads the building and an existing room', () => {
     expect(query('b=B&room=4')).toEqual({ building: 'B', room: 4 });
   });
 
-  it('без корпуса берёт корпус помещения', () => {
+  it('takes the room’s building when none is given', () => {
     expect(query('room=4')).toEqual({ building: 'B', room: 4 });
   });
 
-  it('мусор в адресе игнорируется', () => {
+  it('junk in the URL is ignored', () => {
     expect(query('b=Z&room=abc')).toEqual({ building: 'A', room: null });
     expect(query('room=99')).toEqual({ building: 'A', room: null });
   });
 });
 
-describe('заявки на плане', () => {
-  it('администратор видит активные и ожидающие подтверждения, но не закрытые', () => {
+describe('tickets on the floor plan', () => {
+  it('the administrator sees active and awaiting-acceptance tickets, but not closed ones', () => {
     const list = [
       makeTicket({ id: 1, status: 'new' }),
       makeTicket({ id: 2, status: 'done' }),
@@ -53,14 +53,14 @@ describe('заявки на плане', () => {
     expect(planTickets(list, me(['admin'])).map(t => t.id)).toEqual([1, 2]);
   });
 
-  it('исполнитель видит только свои заявки', () => {
+  it('a technician sees only their own tickets', () => {
     const list = [makeTicket({ id: 1, assignee: 5 }), makeTicket({ id: 2, assignee: 6 })];
     expect(planTickets(list, me(['executor'])).map(t => t.id)).toEqual([1]);
   });
 });
 
-describe('помещения и этажи', () => {
-  it('тон помещения: пусто, есть заявки, есть просрочка', () => {
+describe('rooms and floors', () => {
+  it('room tone: empty, has tickets, has overdue ones', () => {
     const ok = makeTicket({ location: 1 });
     const late = makeTicket({ id: 2, location: 2, due_at: hoursFromNow(-1) });
     expect(roomInfo(L1, [ok, late]).tone).toBe('has');
@@ -68,20 +68,20 @@ describe('помещения и этажи', () => {
     expect(roomInfo(L3, [ok, late])).toMatchObject({ tone: '', tickets: [] });
   });
 
-  it('просроченная реакция тоже даёт тревожный тон', () => {
+  it('an overdue response also gives the alert tone', () => {
     const t = makeTicket({ location: 1, reaction_due_at: hoursFromNow(-1) });
     expect(roomInfo(L1, [t]).tone).toBe('bad');
   });
 
-  it('этажи идут сверху вниз, помещения этажа сохраняют порядок', () => {
+  it('floors go top to bottom, rooms within a floor keep their order', () => {
     const floors = floorsOf(LOCS, [], 'A');
     expect(floors.map(f => f.floor)).toEqual([2, 1]);
     expect(floors[0]?.rooms.map(r => r.location.id)).toEqual([2, 3]);
   });
 
-  it('счётчик корпуса и подпись помещения', () => {
+  it('building counter and room label', () => {
     const list = [makeTicket({ location: 1 }), makeTicket({ id: 2, location: 4 })];
     expect(countInBuilding(LOCS, list, 'A')).toBe(1);
-    expect(locLabel(L2)).toBe('Building A, 2 этаж');
+    expect(locLabel(L2)).toBe('Building A, Floor 2');
   });
 });

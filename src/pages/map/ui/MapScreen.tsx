@@ -24,11 +24,11 @@ export function MapScreen() {
 
   const failed = tickets.isError || refs.isError;
   return (
-    <Page title="Карта кампуса">
+    <Page title="Campus map">
       <StatePanel
         icon={failed ? 'circle-alert' : 'clock'}
-        title={failed ? 'Не получилось загрузить карту' : 'Загружаем карту…'}
-        text={failed ? 'Проверьте связь и попробуйте ещё раз.' : 'Это займёт пару секунд.'}
+        title={failed ? 'Couldn’t load the map' : 'Loading the map…'}
+        text={failed ? 'Check your connection and try again.' : 'This will take a few seconds.'}
         alert={failed}
       >
         {failed && (
@@ -38,7 +38,7 @@ export function MapScreen() {
             onClick={() => void Promise.all([tickets.refetch(), refs.refetch()])}
           >
             <Icon name="refresh-cw" />
-            Повторить
+            Retry
           </button>
         )}
       </StatePanel>

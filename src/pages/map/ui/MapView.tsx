@@ -31,8 +31,8 @@ export function MapView({ me, tickets, refs, findUser }: MapViewProps) {
 
   return (
     <Page
-      title="Карта кампуса"
-      sub={`${onPlan.length} ${plural(onPlan.length, 'открытая заявка', 'открытые заявки', 'открытых заявок')} на плане`}
+      title="Campus map"
+      sub={`${onPlan.length} ${plural(onPlan.length, 'open ticket', 'open tickets', 'open tickets')} on the plan`}
     >
       <div className="row-flex">
         <BuildingTabs current={building} counts={counts} />

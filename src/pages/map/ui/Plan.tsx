@@ -26,11 +26,11 @@ function RoomCell({ info, building, selected }: RoomCellProps) {
       </small>
       {tickets.length ? (
         <span className={`cnt ${tone}`}>
-          {tickets.length} {plural(tickets.length, 'заявка', 'заявки', 'заявок')}
-          {tone === 'bad' ? ', есть просрочка' : ''}
+          {tickets.length} {plural(tickets.length, 'ticket', 'tickets', 'tickets')}
+          {tone === 'bad' ? ', overdue' : ''}
         </span>
       ) : (
-        <small>Заявок нет</small>
+        <small>No tickets</small>
       )}
     </Link>
   );
@@ -44,13 +44,13 @@ interface PlanProps {
 
 export function Plan({ building, floors, roomId }: PlanProps) {
   return (
-    <Panel pad label={`План: ${BUILDINGS[building]}`}>
+    <Panel pad label={`Plan: ${BUILDINGS[building]}`}>
       <div className="plan">
         {floors.map(({ floor, rooms }) => (
           <div key={floor} className="floor">
             <span className="fl">
+              <span className="sr-only">Floor </span>
               {floor}
-              <span className="sr-only"> этаж</span>
             </span>
             <div className="rooms">
               {rooms.map(info => (

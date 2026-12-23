@@ -27,7 +27,7 @@ function RoomTicket({
           <span className="t">{t.title}</span>
           <span className="m">
             <span className="num">{t.number}</span>
-            {assignee ? assignee.name : 'Исполнитель не назначен'}
+            {assignee ? assignee.name : 'No technician assigned'}
           </span>
         </span>
       </span>
@@ -42,10 +42,10 @@ function RoomTicket({
 export function RoomPanel({ me, refs, info, findUser }: RoomPanelProps) {
   if (!info) {
     return (
-      <Panel title="Выберите помещение">
+      <Panel title="Select a room">
         <p className="pb small muted">
-          Нажмите на помещение на плане, чтобы увидеть его заявки
-          {can.create(me) ? ' или создать новую' : ''}.
+          Select a room on the plan to see its tickets
+          {can.create(me) ? ' or create a new one' : ''}.
         </p>
       </Panel>
     );
@@ -63,12 +63,12 @@ export function RoomPanel({ me, refs, info, findUser }: RoomPanelProps) {
           <RoomTicket key={t.id} ticket={t} refs={refs} findUser={findUser} />
         ))}
       </div>
-      {!tickets.length && <p className="pb small muted">Открытых заявок здесь нет.</p>}
+      {!tickets.length && <p className="pb small muted">No open tickets here.</p>}
       {can.create(me) && (
         <div className="pb row-flex pt-12">
           <Link className="btn pri" to={`/new?loc=${location.id}`}>
             <Icon name="plus" />
-            Заявка в этом помещении
+            New ticket for this room
           </Link>
         </div>
       )}

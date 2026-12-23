@@ -23,7 +23,7 @@ export interface MapQuery {
 const isBuilding = (value: string | null): value is Building =>
   value !== null && Object.hasOwn(BUILDINGS, value);
 
-/* Корпус и помещение живут в адресе: `#/map?b=B&room=7`. Без корпуса берём корпус помещения */
+/* The building and room live in the URL: `#/map?b=B&room=7`. Without a building, use the room’s */
 export function parseMapQuery(params: URLSearchParams, locations: readonly Location[]): MapQuery {
   const id = Number.parseInt(params.get('room') ?? '', 10);
   const room = Number.isFinite(id) ? (locations.find(l => l.id === id) ?? null) : null;
@@ -31,7 +31,7 @@ export function parseMapQuery(params: URLSearchParams, locations: readonly Locat
   return { building: isBuilding(b) ? b : (room?.building ?? 'A'), room: room?.id ?? null };
 }
 
-/* На плане — заявки, которые ещё в работе или ждут подтверждения, и только те, что видны роли */
+/* The plan shows tickets still in progress or awaiting acceptance, and only those the role can see */
 export const planTickets = (tickets: readonly Ticket[], me: Me): Ticket[] =>
   tickets.filter(t => canSee(t, me) && (isActive(t) || t.status === 'done'));
 
@@ -43,7 +43,7 @@ export function roomInfo(location: Location, tickets: readonly Ticket[]): RoomIn
   return { location, tickets: own, tone: hasOverdue(own) ? 'bad' : own.length ? 'has' : '' };
 }
 
-/* Этажи сверху вниз, как на настоящем здании */
+/* Floors top to bottom, as in a real building */
 export function floorsOf(
   locations: readonly Location[],
   tickets: readonly Ticket[],
@@ -64,4 +64,4 @@ export const countInBuilding = (
 ): number =>
   tickets.filter(t => locations.find(l => l.id === t.location)?.building === building).length;
 
-export const locLabel = (l: Location): string => `${BUILDINGS[l.building]}, ${l.floor} этаж`;
+export const locLabel = (l: Location): string => `${BUILDINGS[l.building]}, Floor ${l.floor}`;
