@@ -6,7 +6,7 @@ import { filterTickets, paginate, sortTickets } from './filter';
 import { hasFilters, parseListQuery, patchParams } from './query';
 import { currentView, viewsFor } from './views';
 
-/* Всё, что экран показывает, выводится из заявок и адреса; сам адрес — единственное состояние */
+/* Everything on the screen is derived from tickets and the URL; the URL is the only state */
 export function useTicketList(me: Me, tickets: readonly Ticket[], refs: Refs) {
   const [params, setParams] = useSearchParams();
   const query = useMemo(() => parseListQuery(params), [params]);
@@ -34,7 +34,7 @@ export function useTicketList(me: Me, tickets: readonly Ticket[], refs: Refs) {
     page,
     rootCategories: roots,
     filtered: hasFilters(query),
-    /* Фильтры меняют адрес на месте (без записи в историю) и возвращают на первую страницу */
+    /* Filters replace the URL in place (no history entry) and go back to the first page */
     setFilter: (name: string, value: string) =>
       setParams(patchParams(params, { [name]: value, page: '' }), { replace: true }),
     reset: () => setParams(query.view ? { view: query.view } : {}, { replace: true }),

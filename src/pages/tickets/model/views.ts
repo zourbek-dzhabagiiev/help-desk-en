@@ -19,28 +19,28 @@ const cancelled = (t: Ticket) => t.status === 'cancelled';
 const inProgress = (t: Ticket) => t.status === 'in_progress';
 
 const EMPLOYEE_VIEWS: readonly ListView[] = [
-  { id: 'all', label: 'Все мои', test: all },
-  { id: 'active', label: 'В работе', test: isActive },
-  { id: 'closed', label: 'Выполненные', test: isFinished },
-  { id: 'cancelled', label: 'Отменённые', test: cancelled },
+  { id: 'all', label: 'All mine', test: all },
+  { id: 'active', label: 'In progress', test: isActive },
+  { id: 'closed', label: 'Completed', test: isFinished },
+  { id: 'cancelled', label: 'Canceled', test: cancelled },
 ];
 
 const EXECUTOR_VIEWS: readonly ListView[] = [
-  { id: 'all', label: 'Все', test: all },
-  { id: 'waiting', label: 'Новые', test: isReadyToStart },
-  { id: 'progress', label: 'В работе', test: inProgress },
-  { id: 'closed', label: 'Готово', test: isFinished },
-  { id: 'cancelled', label: 'Отмена', test: cancelled },
+  { id: 'all', label: 'All', test: all },
+  { id: 'waiting', label: 'New', test: isReadyToStart },
+  { id: 'progress', label: 'In progress', test: inProgress },
+  { id: 'closed', label: 'Done', test: isFinished },
+  { id: 'cancelled', label: 'Canceled', test: cancelled },
 ];
 
 const STAFF_VIEWS: readonly ListView[] = [
-  { id: 'active', label: 'Открытые', test: isActive },
-  { id: 'unassigned', label: 'Без исполнителя', test: isAwaitingAssignee },
-  { id: 'overdue', label: 'Просроченные', test: t => isOverdue(t) || isReactOverdue(t) },
-  { id: 'progress', label: 'В работе', test: inProgress },
-  { id: 'done', label: 'Ждут закрытия', test: t => t.status === 'done' },
-  { id: 'closed', label: 'Закрытые', test: isTerminal },
-  { id: 'all', label: 'Все', test: all },
+  { id: 'active', label: 'Open', test: isActive },
+  { id: 'unassigned', label: 'Unassigned', test: isAwaitingAssignee },
+  { id: 'overdue', label: 'Overdue', test: t => isOverdue(t) || isReactOverdue(t) },
+  { id: 'progress', label: 'In progress', test: inProgress },
+  { id: 'done', label: 'Awaiting closure', test: t => t.status === 'done' },
+  { id: 'closed', label: 'Closed', test: isTerminal },
+  { id: 'all', label: 'All', test: all },
 ];
 
 export function viewsFor(me: ViewerOrNull): readonly ListView[] {
@@ -48,9 +48,9 @@ export function viewsFor(me: ViewerOrNull): readonly ListView[] {
   return isExecutor(me) ? EXECUTOR_VIEWS : EMPLOYEE_VIEWS;
 }
 
-/* Неизвестная подборка в адресе открывает первую */
+/* An unknown view in the URL opens the first one */
 export function currentView(views: readonly ListView[], id: string): ListView {
   const found = views.find(v => v.id === id) ?? views[0];
-  if (!found) throw new Error('У роли нет подборок заявок');
+  if (!found) throw new Error('The role has no ticket views');
   return found;
 }

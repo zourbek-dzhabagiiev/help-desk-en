@@ -5,7 +5,7 @@ export type SortKey = (typeof SORT_KEYS)[number];
 
 export const PAGE_SIZE = 20;
 
-/* Состояние списка целиком живёт в адресе: `#/tickets?view=…&prio=…&page=2` */
+/* The list state lives entirely in the URL: `#/tickets?view=…&prio=…&page=2` */
 export interface ListQuery {
   view: string;
   q: string;
@@ -42,7 +42,7 @@ export const activeFilterCount = (q: ListQuery): number => FILTER_KEYS.filter(k 
 
 export const hasFilters = (q: ListQuery): boolean => Boolean(q.q) || activeFilterCount(q) > 0;
 
-/* Пустое значение убирает параметр из адреса, чтобы ссылки оставались короткими */
+/* An empty value removes the parameter from the URL, to keep links short */
 export function patchParams(
   params: URLSearchParams,
   patch: Readonly<Record<string, string>>,

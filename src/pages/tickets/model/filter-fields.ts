@@ -15,51 +15,51 @@ export interface FieldSpec {
 export interface FilterFieldsInput {
   query: ListQuery;
   rootCategories: readonly Category[];
-  /* Список исполнителей есть только у администратора; без него фильтра по исполнителю нет */
+  /* Only the administrator has the technician list; without it there is no technician filter */
   executors: readonly User[] | null;
   showPriority: boolean;
 }
 
 const SORTS: readonly Option[] = [
-  ['due', 'Сначала горящие'],
-  ['new', 'Сначала новые'],
-  ['old', 'Сначала старые'],
+  ['due', 'Due soonest'],
+  ['new', 'Newest first'],
+  ['old', 'Oldest first'],
 ];
 
 const person = (u: User): Option => [String(u.id), u.name];
 
-/* Какие поля фильтров показать и с какими вариантами: набор зависит от роли */
+/* Which filter fields to show and with which options: the set depends on the role */
 export function filterFieldSpecs(input: FilterFieldsInput): FieldSpec[] {
   const { query, rootCategories, executors, showPriority } = input;
   const specs: (FieldSpec | false)[] = [
     showPriority && {
       name: 'prio',
-      label: 'Приоритет',
+      label: 'Priority',
       value: query.prio,
-      options: [['', 'Любой'], ...Object.entries(PRIORITY).map(([k, p]): Option => [k, p.l])],
+      options: [['', 'Any'], ...Object.entries(PRIORITY).map(([k, p]): Option => [k, p.l])],
     },
     {
       name: 'cat',
-      label: 'Категория',
+      label: 'Category',
       value: query.cat,
       options: [
-        ['', 'Все категории'],
+        ['', 'All categories'],
         ...rootCategories.map((c): Option => [String(c.id), c.name]),
       ],
     },
     {
       name: 'bld',
-      label: 'Корпус',
+      label: 'Building',
       value: query.bld,
-      options: [['', 'Оба корпуса'], ...Object.entries(BUILDINGS)],
+      options: [['', 'Both buildings'], ...Object.entries(BUILDINGS)],
     },
     executors !== null && {
       name: 'asg',
-      label: 'Исполнитель',
+      label: 'Technician',
       value: query.asg,
-      options: [['', 'Любой'], ['none', 'Не назначен'], ...executors.map(person)],
+      options: [['', 'Any'], ['none', 'Unassigned'], ...executors.map(person)],
     },
-    { name: 'sort', label: 'Порядок', value: query.sort, options: SORTS },
+    { name: 'sort', label: 'Sort', value: query.sort, options: SORTS },
   ];
   return specs.filter((s): s is FieldSpec => s !== false);
 }

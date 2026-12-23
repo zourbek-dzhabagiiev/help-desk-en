@@ -13,7 +13,7 @@ interface TicketsViewProps {
   refs: Refs;
 }
 
-/* Кнопка «Сбросить» исчезает вместе с фильтрами, поэтому фокус переводим на текущую подборку */
+/* The “Reset” button disappears along with the filters, so focus moves to the current view */
 const focusCurrentTab = () => document.querySelector<HTMLElement>('.tab[aria-current]')?.focus();
 
 const tabItems = (list: ReturnType<typeof useTicketList>) =>
@@ -35,15 +35,15 @@ export function TicketsView({ me, tickets, refs }: TicketsViewProps) {
   };
   const { query } = list;
 
-  /* Полный список пользователей отдаётся только администратору — ему же нужен фильтр по исполнителю */
+  /* The full user list is given only to the administrator, who also needs the technician filter */
   const executors = isAdmin(me)
     ? (users.data ?? []).filter(u => u.roles.includes('executor'))
     : null;
 
   return (
-    <Page title="Заявки" sub={query.q ? `Поиск: «${query.q}»` : undefined}>
-      <LinkTabs label="Подборки" flip="tabs-list" items={tabItems(list)} />
-      <Panel label="Список заявок">
+    <Page title="Tickets" sub={query.q ? `Search: “${query.q}”` : undefined}>
+      <LinkTabs label="Views" flip="tabs-list" items={tabItems(list)} />
+      <Panel label="Ticket list">
         <FiltersPanel
           query={query}
           rootCategories={list.rootCategories}

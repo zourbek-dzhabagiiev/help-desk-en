@@ -16,7 +16,7 @@ export function filterTickets(tickets: readonly Ticket[], q: ListQuery, refs: Re
   );
 }
 
-/* Для новой заявки горит срок реакции, для остальных — срок выполнения */
+/* A new ticket is measured by its response deadline, the rest by resolution */
 const urgency = (t: Ticket): string => (t.status === 'new' ? t.reaction_due_at : t.due_at) ?? '';
 
 const COMPARE: Record<SortKey, (a: Ticket, b: Ticket) => number> = {
@@ -37,7 +37,7 @@ export interface Page<T> {
   total: number;
 }
 
-/* Номер страницы из адреса подрезается до существующей */
+/* The page number from the URL is clamped to an existing one */
 export function paginate<T>(items: readonly T[], page: number, size = PAGE_SIZE): Page<T> {
   const pages = Math.max(1, Math.ceil(items.length / size));
   const current = Math.min(pages, Math.max(1, page));

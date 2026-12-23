@@ -12,8 +12,8 @@ const count = (
 beforeEach(() => vi.useFakeTimers({ now: NOW }));
 afterEach(() => vi.useRealTimers());
 
-describe('подборки по ролям', () => {
-  it('у каждой роли свой набор', () => {
+describe('views by role', () => {
+  it('each role has its own set', () => {
     expect(ids(['employee'])).toEqual(['all', 'active', 'closed', 'cancelled']);
     expect(ids(['executor'])).toEqual(['all', 'waiting', 'progress', 'closed', 'cancelled']);
     expect(ids(['admin'])).toEqual([
@@ -26,15 +26,15 @@ describe('подборки по ролям', () => {
       'all',
     ]);
   });
-  it('исполнитель с правами администратора видит подборки администратора', () => {
+  it('a technician with administrator rights sees the administrator views', () => {
     expect(ids(['admin', 'executor'])[0]).toBe('active');
   });
-  it('неизвестная подборка открывает первую', () => {
+  it('an unknown view opens the first one', () => {
     expect(currentView(viewsFor(makeMe(['employee'])), 'zzz').id).toBe('all');
   });
 });
 
-describe('что попадает в подборки', () => {
+describe('what gets into views', () => {
   const fresh = makeTicket({ id: 1, status: 'new' });
   const assigned = makeTicket({ id: 2, status: 'assigned', assignee: 5 });
   const working = makeTicket({ id: 3, status: 'in_progress', assignee: 5 });
@@ -44,7 +44,7 @@ describe('что попадает в подборки', () => {
   const late = makeTicket({ id: 7, status: 'in_progress', due_at: hoursFromNow(-3) });
   const all = [fresh, assigned, working, done, closed, cancelled, late];
 
-  it('администратор', () => {
+  it('administrator', () => {
     expect(count(['admin'], 'active', ...all)).toBe(4);
     expect(count(['admin'], 'unassigned', ...all)).toBe(1);
     expect(count(['admin'], 'overdue', ...all)).toBe(1);
@@ -52,12 +52,12 @@ describe('что попадает в подборки', () => {
     expect(count(['admin'], 'closed', ...all)).toBe(2);
     expect(count(['admin'], 'all', ...all)).toBe(7);
   });
-  it('исполнитель: «Новые» — назначенные, но не начатые; «Готово» включает закрытые', () => {
+  it('technician: “New” is assigned but not started; “Done” includes closed ones', () => {
     expect(count(['executor'], 'waiting', ...all)).toBe(1);
     expect(count(['executor'], 'progress', ...all)).toBe(2);
     expect(count(['executor'], 'closed', ...all)).toBe(2);
   });
-  it('заявитель', () => {
+  it('requester', () => {
     expect(count(['employee'], 'active', ...all)).toBe(4);
     expect(count(['employee'], 'cancelled', ...all)).toBe(1);
   });

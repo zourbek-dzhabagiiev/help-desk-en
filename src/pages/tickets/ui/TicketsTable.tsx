@@ -17,35 +17,35 @@ interface TicketsTableProps {
   onMove: (ticket: Ticket, move: ExecMove) => void;
 }
 
-/* На телефоне тот же <table> показывается карточками (класс cards в desk.css) */
+/* On a phone the same <table> is shown as cards (the cards class in desk.css) */
 export function TicketsTable(props: TicketsTableProps) {
   const { tickets, total, viewLabel, columns, findUser, ...rowProps } = props;
   return (
     <div className="tblw">
       <table className="tbl cards">
         <caption className="sr-only">
-          {viewLabel}: {total} {plural(total, 'заявка', 'заявки', 'заявок')}
+          {viewLabel}: {total} {plural(total, 'ticket', 'tickets', 'tickets')}
         </caption>
         <thead>
           <tr>
             <th scope="col" className="hide-m">
-              Номер
+              Number
             </th>
-            <th scope="col">Заявка</th>
-            <th scope="col">Статус</th>
+            <th scope="col">Ticket</th>
+            <th scope="col">Status</th>
             {columns.priority && (
               <th scope="col" className="hide-m">
-                Приоритет
+                Priority
               </th>
             )}
-            {columns.due && <th scope="col">Срок</th>}
+            {columns.due && <th scope="col">Due</th>}
             {columns.assignee && (
               <th scope="col" className="hide-m">
-                Исполнитель
+                Technician
               </th>
             )}
             <th scope="col" className="hide-m">
-              Создана
+              Created
             </th>
           </tr>
         </thead>

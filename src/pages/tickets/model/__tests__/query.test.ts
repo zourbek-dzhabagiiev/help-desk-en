@@ -3,8 +3,8 @@ import { activeFilterCount, hasFilters, parseListQuery, patchParams } from '../q
 
 const parse = (s: string) => parseListQuery(new URLSearchParams(s));
 
-describe('разбор адреса списка', () => {
-  it('пустой адрес даёт значения по умолчанию', () => {
+describe('parsing the list URL', () => {
+  it('an empty URL gives the defaults', () => {
     expect(parse('')).toEqual({
       view: '',
       q: '',
@@ -16,11 +16,11 @@ describe('разбор адреса списка', () => {
       page: 1,
     });
   });
-  it('читает все параметры', () => {
-    const q = parse('view=overdue&q=%20кран%20&prio=high&cat=3&bld=B&asg=none&sort=old&page=4');
+  it('reads every parameter', () => {
+    const q = parse('view=overdue&q=%20tap%20&prio=high&cat=3&bld=B&asg=none&sort=old&page=4');
     expect(q).toMatchObject({
       view: 'overdue',
-      q: 'кран',
+      q: 'tap',
       prio: 'high',
       cat: '3',
       bld: 'B',
@@ -29,31 +29,31 @@ describe('разбор адреса списка', () => {
       page: 4,
     });
   });
-  it('неизвестные приоритет, корпус и порядок отбрасываются', () => {
+  it('unknown priority, building and sort are dropped', () => {
     expect(parse('prio=urgent&bld=Z&sort=random')).toMatchObject({
       prio: '',
       bld: '',
       sort: 'due',
     });
   });
-  it('страница: мусор и неположительные числа дают первую', () => {
+  it('page: junk and non-positive numbers give the first one', () => {
     expect(parse('page=abc').page).toBe(1);
     expect(parse('page=0').page).toBe(1);
     expect(parse('page=-2').page).toBe(1);
   });
 });
 
-describe('счётчик и признак фильтров', () => {
-  it('поиск не входит в счётчик, но считается фильтром', () => {
-    const q = parse('q=кран&prio=high');
+describe('filter counter and flag', () => {
+  it('search is not counted, but is considered a filter', () => {
+    const q = parse('q=tap&prio=high');
     expect(activeFilterCount(q)).toBe(1);
     expect(hasFilters(q)).toBe(true);
     expect(hasFilters(parse('view=all&sort=new'))).toBe(false);
   });
 });
 
-describe('изменение параметров', () => {
-  it('пустое значение убирает параметр, остальные сохраняются', () => {
+describe('changing parameters', () => {
+  it('an empty value removes the parameter, the rest are kept', () => {
     const next = patchParams(new URLSearchParams('view=all&prio=high&page=3'), {
       prio: '',
       bld: 'A',

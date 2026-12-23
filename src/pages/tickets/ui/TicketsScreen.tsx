@@ -14,11 +14,11 @@ export function TicketsScreen() {
 
   const failed = tickets.isError || refs.isError;
   return (
-    <Page title="Заявки">
+    <Page title="Tickets">
       <StatePanel
         icon={failed ? 'circle-alert' : 'clock'}
-        title={failed ? 'Не получилось загрузить заявки' : 'Загружаем заявки…'}
-        text={failed ? 'Проверьте связь и попробуйте ещё раз.' : 'Это займёт пару секунд.'}
+        title={failed ? 'Couldn’t load tickets' : 'Loading tickets…'}
+        text={failed ? 'Check your connection and try again.' : 'This will take a few seconds.'}
         alert={failed}
       >
         {failed && (
@@ -28,7 +28,7 @@ export function TicketsScreen() {
             onClick={() => void Promise.all([tickets.refetch(), refs.refetch()])}
           >
             <Icon name="refresh-cw" />
-            Повторить
+            Retry
           </button>
         )}
       </StatePanel>

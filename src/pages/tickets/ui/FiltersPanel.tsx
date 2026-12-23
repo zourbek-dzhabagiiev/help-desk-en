@@ -11,7 +11,7 @@ interface FiltersPanelProps extends FilterFieldsInput {
   onReset: () => void;
 }
 
-/* На телефоне фильтры свёрнуты в одну строку, чтобы заявки были видны сразу */
+/* On a phone the filters collapse into one row, so tickets are visible right away */
 export function FiltersPanel({ filtered, onReset, onChange, ...fields }: FiltersPanelProps) {
   const narrow = useMediaQuery('(max-width: 760px)');
   const [userOpen, setUserOpen] = useState(false);
@@ -25,7 +25,7 @@ export function FiltersPanel({ filtered, onReset, onChange, ...fields }: Filters
     >
       <summary className="filt-sum">
         <Icon name="filter" size="s" />
-        Фильтры и порядок
+        Filters and sort
         {count > 0 && (
           <>
             {' '}
@@ -41,7 +41,7 @@ export function FiltersPanel({ filtered, onReset, onChange, ...fields }: Filters
         {filtered && (
           <button type="button" className="btn ghost" onClick={onReset}>
             <Icon name="x" />
-            Сбросить
+            Reset
           </button>
         )}
       </form>

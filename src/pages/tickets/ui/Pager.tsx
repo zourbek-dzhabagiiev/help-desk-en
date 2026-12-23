@@ -13,7 +13,7 @@ interface PagerLinkProps {
   children: React.ReactNode;
 }
 
-/* Недоступная ссылка остаётся на месте, чтобы кнопки не прыгали */
+/* An unavailable link stays in place, so the buttons don’t jump */
 function PagerLink({ to, children }: PagerLinkProps) {
   if (to === null) {
     return (
@@ -30,21 +30,21 @@ function PagerLink({ to, children }: PagerLinkProps) {
 }
 
 export function Pager({ page, params }: PagerProps) {
-  /* Первая страница — без параметра page, чтобы адрес оставался чистым */
+  /* The first page has no page parameter, to keep the URL clean */
   const href = (n: number) => patchParams(params, { page: n > 1 ? String(n) : '' }).toString();
   return (
     <div className="pager">
       <span className="num">
-        {page.from}–{page.to} из {page.total}
+        {page.from}–{page.to} of {page.total}
       </span>
       {page.pages > 1 && (
         <>
           <PagerLink to={page.page > 1 ? href(page.page - 1) : null}>
             <Icon name="chevron-left" size="s" />
-            Назад
+            Previous
           </PagerLink>
           <PagerLink to={page.page < page.pages ? href(page.page + 1) : null}>
-            Вперёд
+            Next
             <Icon name="chevron-right" size="s" />
           </PagerLink>
         </>

@@ -1,7 +1,7 @@
 import { isAdmin, isApplicant, type ViewerOrNull } from '@/entities/user';
 
 export interface ListColumns {
-  /* Приоритет и срок заявителю не показываем: у него только статус */
+  /* The requester gets no priority or deadline: only the status */
   priority: boolean;
   due: boolean;
   assignee: boolean;

@@ -12,21 +12,21 @@ export function ListEmpty({ filtered, viewLabel, canCreate, onReset }: ListEmpty
   return (
     <div className="state">
       <Icon name="search" size="l" />
-      <h2>Ничего не нашлось</h2>
+      <h2>Nothing found</h2>
       <p>
         {filtered
-          ? 'По этим условиям заявок нет. Сбросьте фильтры или поищите иначе.'
-          : `В подборке «${viewLabel}» сейчас пусто.`}
+          ? 'No tickets match. Reset the filters or try another search.'
+          : `The “${viewLabel}” view is empty right now.`}
       </p>
       {filtered ? (
         <button type="button" className="btn" onClick={onReset}>
-          Сбросить фильтры
+          Reset filters
         </button>
       ) : (
         canCreate && (
           <Link className="btn pri" to="/new">
             <Icon name="plus" />
-            Новая заявка
+            New ticket
           </Link>
         )
       )}

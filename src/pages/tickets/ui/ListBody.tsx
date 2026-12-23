@@ -17,7 +17,7 @@ interface ListBodyProps {
   onReset: () => void;
 }
 
-/* Таблица с постраничной навигацией или пустое состояние */
+/* A paginated table or an empty state */
 export function ListBody({ list, me, refs, directory, moves, onReset }: ListBodyProps) {
   const { page, view } = list;
   if (!page.items.length) {
