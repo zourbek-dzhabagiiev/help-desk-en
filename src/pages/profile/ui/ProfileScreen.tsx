@@ -9,7 +9,7 @@ export function ProfileScreen() {
   if (!me) return null;
 
   return (
-    <Page title="Профиль и настройки">
+    <Page title="Profile and settings">
       <div className="grid g2e">
         <div className="stack">
           <IdentityPanel key={me.id} me={me} />

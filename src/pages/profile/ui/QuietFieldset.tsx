@@ -11,20 +11,20 @@ interface QuietFieldsetProps {
 export function QuietFieldset({ prefs, problem, onChange }: QuietFieldsetProps) {
   return (
     <fieldset className="grid-10">
-      <legend className="flabel">Тихий режим</legend>
+      <legend className="flabel">Quiet hours</legend>
       <label className="switch">
         <input
           type="checkbox"
           checked={prefs.quiet}
           onChange={e => onChange({ ...prefs, quiet: e.target.checked })}
         />
-        Не присылать письма ночью
+        Don’t email me at night
       </label>
       <div className="row-flex">
         {(['qs', 'qe'] as const).map(key => (
           <Field
             key={key}
-            label={key === 'qs' ? 'С' : 'До'}
+            label={key === 'qs' ? 'From' : 'To'}
             error={problem?.field === key ? problem.text : undefined}
           >
             {control => (
@@ -41,9 +41,7 @@ export function QuietFieldset({ prefs, problem, onChange }: QuietFieldsetProps) 
           </Field>
         ))}
       </div>
-      <p className="hint">
-        Уведомления в приложении приходят всегда, тихий режим касается только писем.
-      </p>
+      <p className="hint">In-app notifications always arrive; quiet hours apply to email only.</p>
     </fieldset>
   );
 }

@@ -8,7 +8,7 @@ function ProfileForm({ me }: { me: Me }) {
   const form = useProfileForm(me);
   return (
     <form className="fgrid align-start" noValidate onSubmit={form.submit}>
-      <Field label="Имя и фамилия" className="full" error={form.errors.name}>
+      <Field label="Full name" className="full" error={form.errors.name}>
         {control => (
           <input
             {...control}
@@ -19,25 +19,25 @@ function ProfileForm({ me }: { me: Me }) {
           />
         )}
       </Field>
-      <Field label="Телефон" error={form.errors.phone}>
+      <Field label="Phone" error={form.errors.phone}>
         {control => (
           <input
             {...control}
             className="inp"
             type="tel"
             autoComplete="tel"
-            placeholder="+7 900 000-00-00"
+            placeholder="+1 555 010-0000"
             value={form.phone}
             onChange={e => form.setPhone(e.target.value)}
           />
         )}
       </Field>
-      <Field label="Почта" hint="Почту меняет администратор">
+      <Field label="Email" hint="The administrator changes email addresses">
         {control => <input {...control} className="inp" value={me.email} readOnly />}
       </Field>
       <div className="full">
         <BusyButton type="submit" className="btn" busy={form.busy}>
-          Сохранить
+          Save
         </BusyButton>
       </div>
     </form>

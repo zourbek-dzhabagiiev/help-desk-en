@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { type ProfilePatchBody, patchMe, queryKeys } from '@/shared/api';
 import { mapMe, type Me, useSession } from '@/shared/auth';
 
-/* Сохраняет имя и телефон; новый профиль сразу попадает в сессию (шапка, меню) */
+/* Saves the name and phone; the new profile goes into the session right away (header, menu) */
 export function useSaveProfile() {
   const qc = useQueryClient();
   const { updateMe } = useSession();

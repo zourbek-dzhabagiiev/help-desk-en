@@ -12,19 +12,19 @@ function PrefsBody() {
   if (prefs.isError)
     return (
       <div role="alert" className="grid-10">
-        <p className="small muted">Не получилось загрузить настройки.</p>
+        <p className="small muted">Couldn’t load settings.</p>
         <div>
           <button type="button" className="btn" onClick={() => void prefs.refetch()}>
             <Icon name="refresh-cw" />
-            Повторить
+            Retry
           </button>
         </div>
       </div>
     );
-  return <p className="small muted">Загружаем настройки…</p>;
+  return <p className="small muted">Loading settings…</p>;
 }
 
-/* Якорь `#/profile#notify` ведёт сюда из раздела уведомлений («Настроить») */
+/* The `#/profile#notify` anchor leads here from the notifications section (“Configure”) */
 function useScrollToHash(ref: RefObject<HTMLElement | null>) {
   const { hash } = useLocation();
   useEffect(() => {
@@ -46,18 +46,20 @@ export function NotifyPanel({ me }: { me: Me }) {
       aria-labelledby="nH"
     >
       <h2 id="nH" className="fs-15">
-        {staff ? 'Уведомления на почту' : 'Выход'}
+        {staff ? 'Email notifications' : 'Sign out'}
       </h2>
       {staff ? (
         <PrefsBody />
       ) : (
-        <p className="small muted">О ходе заявки сообщит администратор. Здесь можно выйти.</p>
+        <p className="small muted">
+          The administrator will keep you posted on your ticket. You can sign out here.
+        </p>
       )}
       <hr className="rule" />
       <div className="row-flex">
         <button type="button" className="btn ghost" onClick={() => void logout()}>
           <Icon name="log-out" />
-          Выйти
+          Sign out
         </button>
       </div>
     </section>

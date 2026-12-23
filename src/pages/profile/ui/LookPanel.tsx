@@ -13,7 +13,7 @@ function BackgroundPicker() {
   const { prefs, setBackground } = useUiPrefs();
   return (
     <fieldset>
-      <legend className="flabel">Фон</legend>
+      <legend className="flabel">Background</legend>
       <div className="bgpick">
         {(Object.keys(BACKGROUNDS) as BuiltInBackground[]).map(key => (
           <label key={key}>
@@ -45,34 +45,34 @@ export function LookPanel() {
   return (
     <section className="panel pad grid-18" aria-labelledby="lookH">
       <h2 id="lookH" className="fs-15-5">
-        Внешний вид
+        Appearance
       </h2>
       <div className="row-flex look-row">
         <fieldset>
-          <legend className="flabel">Тема</legend>
+          <legend className="flabel">Theme</legend>
           <Segmented<Theme>
             name="theme"
-            label="Тема"
+            label="Theme"
             flip="seg-theme"
             value={prefs.theme}
             onChange={setTheme}
             options={[
-              { value: 'dark', label: 'Тёмная тема', icon: 'moon', iconOnly: true },
-              { value: 'light', label: 'Светлая тема', icon: 'sun', iconOnly: true },
+              { value: 'dark', label: 'Dark theme', icon: 'moon', iconOnly: true },
+              { value: 'light', label: 'Light theme', icon: 'sun', iconOnly: true },
             ]}
           />
         </fieldset>
         <fieldset>
-          <legend className="flabel">Анимации и движение фона</legend>
+          <legend className="flabel">Animations and background motion</legend>
           <Segmented<Motion>
             name="motion"
-            label="Анимации и движение фона"
+            label="Animations and background motion"
             flip="seg-motion"
             value={prefs.motion}
             onChange={m => setMotion(m === 'on')}
             options={[
-              { value: 'on', label: 'Включены' },
-              { value: 'off', label: 'Выключены' },
+              { value: 'on', label: 'On' },
+              { value: 'off', label: 'Off' },
             ]}
           />
         </fieldset>

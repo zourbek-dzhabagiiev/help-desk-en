@@ -13,46 +13,46 @@ const prefs = (over: Partial<NotificationPrefs> = {}): NotificationPrefs => ({
 });
 
 describe('setTypeEnabled', () => {
-  it('выключенный тип попадает в список отключённых', () => {
+  it('a disabled type is added to the disabled list', () => {
     expect(setTypeEnabled(prefs(), 'sla_breached', false).off).toEqual(['sla_breached']);
   });
 
-  it('включённый тип убирается из списка, остальные остаются', () => {
+  it('an enabled type is removed from the list, the rest stay', () => {
     const before = prefs({ off: ['sla_breached', 'file_added'] });
     expect(setTypeEnabled(before, 'sla_breached', true).off).toEqual(['file_added']);
   });
 
-  it('повторное выключение не дублирует тип', () => {
+  it('disabling again doesn’t duplicate the type', () => {
     const before = prefs({ off: ['file_added'] });
     expect(setTypeEnabled(before, 'file_added', false).off).toEqual(['file_added']);
   });
 });
 
 describe('quietError', () => {
-  it('без тихого режима время не проверяется', () => {
+  it('time isn’t checked without quiet hours', () => {
     expect(quietError(prefs({ qs: '', qe: '' }))).toBeNull();
   });
 
-  it('просит недостающее время, начиная с начала', () => {
+  it('asks for the missing time, starting with the start', () => {
     expect(quietError(prefs({ quiet: true, qs: '', qe: '' }))?.field).toBe('qs');
     expect(quietError(prefs({ quiet: true, qe: '' }))?.field).toBe('qe');
   });
 
-  it('полный промежуток подходит', () => {
+  it('a complete range is fine', () => {
     expect(quietError(prefs({ quiet: true }))).toBeNull();
   });
 });
 
-describe('группы настроек', () => {
-  it('содержат каждый тип уведомления ровно один раз', () => {
+describe('setting groups', () => {
+  it('contain every notification type exactly once', () => {
     const all = NOTIFY_GROUPS.flatMap(g => g.types).sort();
     expect(all).toEqual(Object.keys(NOTIFICATION_TYPE).sort());
   });
 });
 
 describe('nameError', () => {
-  it('пустое имя и пробелы — ошибка', () => {
+  it('an empty name and spaces are errors', () => {
     expect(nameError('  ')).not.toBe('');
-    expect(nameError('Анна')).toBe('');
+    expect(nameError('Anna')).toBe('');
   });
 });

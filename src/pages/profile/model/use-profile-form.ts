@@ -31,7 +31,7 @@ export function useProfileForm(me: Me) {
     if (missing) return;
     save.mutate(
       { full_name: name.trim(), phone: phone.trim() },
-      { onSuccess: () => toast('Профиль сохранён'), onError },
+      { onSuccess: () => toast('Profile saved'), onError },
     );
   };
 

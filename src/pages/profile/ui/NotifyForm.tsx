@@ -39,7 +39,7 @@ export function NotifyForm({ initial }: { initial: NotificationPrefs }) {
     setAttempted(true);
     if (quietError(prefs)) return;
     save.mutate(prefs, {
-      onSuccess: () => toast('Настройки уведомлений сохранены'),
+      onSuccess: () => toast('Notification settings saved'),
       onError: failToast,
     });
   };
@@ -52,7 +52,7 @@ export function NotifyForm({ initial }: { initial: NotificationPrefs }) {
           checked={prefs.email}
           onChange={e => setPrefs({ ...prefs, email: e.target.checked })}
         />
-        Присылать письма о заявках
+        Email me about tickets
       </label>
       <TypeGroups prefs={prefs} onChange={setPrefs} />
       <QuietFieldset
@@ -62,7 +62,7 @@ export function NotifyForm({ initial }: { initial: NotificationPrefs }) {
       />
       <div>
         <BusyButton type="submit" className="btn" busy={save.isPending}>
-          Сохранить настройки
+          Save settings
         </BusyButton>
       </div>
     </form>

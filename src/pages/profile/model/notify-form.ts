@@ -8,7 +8,7 @@ interface NotifyGroup {
 
 export const NOTIFY_GROUPS: readonly NotifyGroup[] = [
   {
-    title: 'Ход заявки',
+    title: 'Ticket progress',
     types: [
       'ticket_created',
       'ticket_assigned',
@@ -21,13 +21,13 @@ export const NOTIFY_GROUPS: readonly NotifyGroup[] = [
       'ticket_changed',
     ],
   },
-  { title: 'Сроки', types: ['sla_breached', 'sla_due_soon'] },
-  { title: 'Комментарии и файлы', types: ['ticket_commented', 'file_added'] },
+  { title: 'Deadlines', types: ['sla_breached', 'sla_due_soon'] },
+  { title: 'Comments and files', types: ['ticket_commented', 'file_added'] },
 ];
 
 export const typeLabel = (type: NotificationType): string => NOTIFICATION_TYPE[type];
 
-/* В настройках хранится список отключённых типов, а в форме — галочки у включённых */
+/* Settings store the list of disabled types, while the form has checkboxes for enabled ones */
 export function setTypeEnabled(
   prefs: NotificationPrefs,
   type: NotificationType,
@@ -46,8 +46,8 @@ export function quietError(prefs: NotificationPrefs): QuietError | null {
   if (!prefs.quiet || (prefs.qs && prefs.qe)) return null;
   return {
     field: prefs.qs ? 'qe' : 'qs',
-    text: 'Укажите время начала и конца тихого режима',
+    text: 'Set the start and end time of quiet hours',
   };
 }
 
-export const nameError = (name: string): string => (name.trim() ? '' : 'Имя не может быть пустым');
+export const nameError = (name: string): string => (name.trim() ? '' : 'Name can’t be empty');
