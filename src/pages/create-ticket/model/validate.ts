@@ -56,7 +56,7 @@ export const firstInvalid = (errors: FormErrors): FieldName | null =>
 
 export function invalidSummary(errors: FormErrors): string {
   const n = Object.keys(errors).length;
-  return `Check the form: ${n} ${plural(n, 'field has an error', 'fields have errors', 'fields have errors')}`;
+  return `Check the form: ${n} ${plural(n, 'field has an error', 'fields have errors')}`;
 }
 
 const FIELD_OF_KEY: Partial<Record<keyof NewDraft, FieldName>> = {

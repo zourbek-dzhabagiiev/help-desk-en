@@ -62,8 +62,6 @@ export function selectFiles<T extends Candidate>(
   return { accepted, problems };
 }
 
-export const uploadingText = (n: number): string =>
-  `Uploading ${n} ${plural(n, 'file', 'files', 'files')}…`;
+export const uploadingText = (n: number): string => `Uploading ${n} ${plural(n, 'file', 'files')}…`;
 
-export const uploadedText = (n: number): string =>
-  `${n} ${plural(n, 'file added', 'files added', 'files added')}`;
+export const uploadedText = (n: number): string => `${n} ${plural(n, 'file added', 'files added')}`;

@@ -13,25 +13,13 @@ import {
 import { NOW } from '@/shared/lib/testing';
 
 describe('plural', () => {
-  const word = (n: number) => plural(n, 'заявка', 'заявки', 'заявок');
-
   it.each([
-    [0, 'заявок'],
-    [1, 'заявка'],
-    [2, 'заявки'],
-    [4, 'заявки'],
-    [5, 'заявок'],
-    [11, 'заявок'],
-    [12, 'заявок'],
-    [14, 'заявок'],
-    [21, 'заявка'],
-    [22, 'заявки'],
-    [25, 'заявок'],
-    [101, 'заявка'],
-    [111, 'заявок'],
-    [112, 'заявок'],
+    [0, 'tickets'],
+    [1, 'ticket'],
+    [2, 'tickets'],
+    [21, 'tickets'],
   ])('%i → %s', (n, expected) => {
-    expect(word(n)).toBe(expected);
+    expect(plural(n, 'ticket', 'tickets')).toBe(expected);
   });
 });
 

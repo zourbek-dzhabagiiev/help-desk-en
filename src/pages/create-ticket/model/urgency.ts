@@ -12,14 +12,13 @@ export const URGENCY: readonly { value: Priority; label: string; hint: string }[
   },
 ];
 
-const hours = (n: number, one: string, few: string, many: string) =>
-  `${n} ${plural(n, one, few, many)}`;
+const hours = (n: number) => `${n} ${plural(n, 'hour', 'hours')}`;
 
 /* Deadlines by urgency: response and resolution in hours */
 export function slaSummary(priority: Priority): { react: string; done: string } {
   const [react, done] = PRIORITY[priority].sla;
   return {
-    react: hours(react, 'hour', 'hours', 'hours'),
-    done: hours(done, 'hour', 'hours', 'hours'),
+    react: hours(react),
+    done: hours(done),
   };
 }

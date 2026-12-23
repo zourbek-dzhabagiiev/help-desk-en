@@ -38,10 +38,7 @@ export function UsersView({ users, tickets, me }: UsersViewProps) {
   const counts = useMemo(() => ticketCounts(tickets), [tickets]);
 
   return (
-    <Page
-      title="Users"
-      sub={`${users.length} ${plural(users.length, 'account', 'accounts', 'accounts')}`}
-    >
+    <Page title="Users" sub={`${users.length} ${plural(users.length, 'account', 'accounts')}`}>
       <div className="row-flex">
         <LinkTabs
           label="Views"

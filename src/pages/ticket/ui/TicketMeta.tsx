@@ -36,7 +36,7 @@ export function TicketMeta({ ticket: t, me, refs }: TicketMetaProps) {
       {t.reopen_count > 0 && (
         <span className="tag warn">
           <Icon name="rotate-ccw" size="s" />
-          Reopened {t.reopen_count} {plural(t.reopen_count, 'time', 'times', 'times')}
+          Reopened {t.reopen_count} {plural(t.reopen_count, 'time', 'times')}
         </span>
       )}
       <span className="tag">

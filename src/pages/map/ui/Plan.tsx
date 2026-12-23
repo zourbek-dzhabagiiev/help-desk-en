@@ -26,7 +26,7 @@ function RoomCell({ info, building, selected }: RoomCellProps) {
       </small>
       {tickets.length ? (
         <span className={`cnt ${tone}`}>
-          {tickets.length} {plural(tickets.length, 'ticket', 'tickets', 'tickets')}
+          {tickets.length} {plural(tickets.length, 'ticket', 'tickets')}
           {tone === 'bad' ? ', overdue' : ''}
         </span>
       ) : (

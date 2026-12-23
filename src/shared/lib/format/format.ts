@@ -45,13 +45,7 @@ export function formatDuration(ms: number): string {
   return `${mm}m`;
 }
 
-/* Russian plural forms: one for 1, few for 2–4, many for 5–20 and the rest; 11–14 are always many */
-export const plural = (n: number, one: string, few: string, many: string): string => {
-  const t = n % 10;
-  const h = n % 100;
-  if (t === 1 && h !== 11) return one;
-  return t >= 2 && t <= 4 && (h < 12 || h > 14) ? few : many;
-};
+export const plural = (n: number, one: string, other: string): string => (n === 1 ? one : other);
 
 export const initials = (name: string | null | undefined): string =>
   String(name || '?')

@@ -24,7 +24,7 @@ export function TicketsTable(props: TicketsTableProps) {
     <div className="tblw">
       <table className="tbl cards">
         <caption className="sr-only">
-          {viewLabel}: {total} {plural(total, 'ticket', 'tickets', 'tickets')}
+          {viewLabel}: {total} {plural(total, 'ticket', 'tickets')}
         </caption>
         <thead>
           <tr>
