@@ -9,7 +9,7 @@ export interface StatCardData {
   bad?: boolean;
 }
 
-/* Ниже этого процента SLA-карточка подсвечивается красным */
+/* Below this percentage the SLA card is highlighted in red */
 const SLA_WARN_BELOW = 80;
 
 function slaCard(key: string, label: string, b: SlaBucket): StatCardData {
@@ -17,27 +17,27 @@ function slaCard(key: string, label: string, b: SlaBucket): StatCardData {
     key,
     value: percentText(b.on_time_percent),
     label,
-    detail: b.total ? `${b.on_time} из ${b.total} вовремя` : 'Нет данных',
+    detail: b.total ? `${b.on_time} of ${b.total} on time` : 'No data',
     bad: b.total > 0 && (b.on_time_percent ?? 100) < SLA_WARN_BELOW,
   };
 }
 
 export function summaryCards(s: ReportSummary, sla: ReportSla): StatCardData[] {
-  const hours = s.avg_resolution_hours === null ? '—' : `${decimalText(s.avg_resolution_hours)} ч`;
+  const hours = s.avg_resolution_hours === null ? '—' : `${decimalText(s.avg_resolution_hours)} h`;
   return [
     {
       key: 'total',
       value: String(s.total),
-      label: 'Создано',
-      detail: `${s.open} открыто, ${s.by_status.closed ?? 0} закрыто`,
+      label: 'Created',
+      detail: `${s.open} open, ${s.by_status.closed ?? 0} closed`,
     },
-    slaCard('reaction', 'Реакция вовремя', sla.reaction),
-    slaCard('completion', 'Выполнение вовремя', sla.completion),
+    slaCard('reaction', 'On-time response', sla.reaction),
+    slaCard('completion', 'On-time resolution', sla.completion),
     {
       key: 'rating',
       value: decimalText(s.avg_rating),
-      label: 'Средняя оценка',
-      detail: `Среднее решение: ${hours}`,
+      label: 'Average rating',
+      detail: `Avg. resolution time: ${hours}`,
     },
   ];
 }

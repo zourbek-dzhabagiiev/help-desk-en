@@ -1,7 +1,7 @@
 import { CountUp } from '@/shared/ui';
 import type { StatCardData } from '../model/summary';
 
-/* Счётчик без перехода: в отличие от KpiCard, показатель отчёта никуда не ведёт */
+/* A counter that doesn’t link anywhere: unlike KpiCard, a report figure leads nowhere */
 export function StatCard({ value, label, detail, bad }: Omit<StatCardData, 'key'>) {
   return (
     <div className={bad ? 'panel kpi bad' : 'panel kpi'}>

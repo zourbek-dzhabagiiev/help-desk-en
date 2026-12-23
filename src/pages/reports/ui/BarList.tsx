@@ -4,7 +4,7 @@ import { barWidth, type BarRow } from '../model/rows';
 
 interface BarListProps {
   rows: readonly BarRow[];
-  /* Справочник нужен только полосам с категорией — для цвета */
+  /* Reference data is needed only by category bars, for the color */
   categories?: readonly Category[];
 }
 
@@ -18,7 +18,7 @@ export function BarList({ rows, categories = [] }: BarListProps) {
   const max = Math.max(1, ...rows.map(r => r.value));
   return (
     <div className="pb bars">
-      {rows.length === 0 && <p className="small muted">Заявок за период нет.</p>}
+      {rows.length === 0 && <p className="small muted">No tickets in this period.</p>}
       {rows.map(row => (
         <div
           key={row.key}

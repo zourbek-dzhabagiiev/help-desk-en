@@ -15,29 +15,29 @@ const sla: ReportSla = {
   completion: { total: 5, on_time: 3, on_time_percent: 60 },
 };
 
-describe('счётчики отчёта', () => {
+describe('report counters', () => {
   const [created, reaction, completion, rating] = summaryCards(summary, sla);
 
-  it('создано: открытые и закрытые', () => {
-    expect(created).toMatchObject({ value: '12', detail: '5 открыто, 4 закрыто' });
+  it('created: open and closed', () => {
+    expect(created).toMatchObject({ value: '12', detail: '5 open, 4 closed' });
   });
 
-  it('SLA ниже 80 % подсвечивается', () => {
-    expect(reaction).toMatchObject({ value: '90 %', detail: '9 из 10 вовремя', bad: false });
+  it('SLA below 80% is highlighted', () => {
+    expect(reaction).toMatchObject({ value: '90 %', detail: '9 of 10 on time', bad: false });
     expect(completion).toMatchObject({ value: '60 %', bad: true });
   });
 
-  it('оценка и среднее время решения', () => {
-    expect(rating).toMatchObject({ value: '4,5', detail: 'Среднее решение: 7,3 ч' });
+  it('rating and average resolution time', () => {
+    expect(rating).toMatchObject({ value: '4,5', detail: 'Avg. resolution time: 7,3 h' });
   });
 
-  it('без данных SLA не тревожит, а оценка — тире', () => {
+  it('without data SLA raises no alarm and the rating is a dash', () => {
     const empty = { total: 0, on_time: 0, on_time_percent: null };
     const cards = summaryCards(
       { ...summary, avg_rating: null, avg_resolution_hours: null },
       { reaction: empty, completion: empty },
     );
-    expect(cards[1]).toMatchObject({ value: '—', detail: 'Нет данных', bad: false });
-    expect(cards[3]).toMatchObject({ value: '—', detail: 'Среднее решение: —' });
+    expect(cards[1]).toMatchObject({ value: '—', detail: 'No data', bad: false });
+    expect(cards[3]).toMatchObject({ value: '—', detail: 'Avg. resolution time: —' });
   });
 });

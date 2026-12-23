@@ -23,17 +23,17 @@ export function ReportsScreen() {
 
   const failed = reports.isError;
   return (
-    <Page title="Отчёты" sub={periodSub(period)}>
+    <Page title="Reports" sub={periodSub(period)}>
       <StatePanel
         icon={failed ? 'circle-alert' : 'clock'}
-        title={failed ? 'Не получилось загрузить отчёты' : 'Считаем отчёты…'}
-        text={failed ? 'Проверьте связь и попробуйте ещё раз.' : 'Это займёт пару секунд.'}
+        title={failed ? 'Couldn’t load reports' : 'Calculating reports…'}
+        text={failed ? 'Check your connection and try again.' : 'This will take a few seconds.'}
         alert={failed}
       >
         {failed && (
           <button type="button" className="btn pri" onClick={() => void reports.refetch()}>
             <Icon name="refresh-cw" />
-            Повторить
+            Retry
           </button>
         )}
       </StatePanel>

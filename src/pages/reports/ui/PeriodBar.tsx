@@ -20,7 +20,7 @@ export function PeriodBar({ period, exporting, onExport }: PeriodBarProps) {
     <div className="row-flex">
       <Segmented
         name="report-period"
-        label="Период"
+        label="Period"
         flip="seg-period"
         options={OPTIONS}
         value={period}
@@ -29,11 +29,11 @@ export function PeriodBar({ period, exporting, onExport }: PeriodBarProps) {
       <BusyButton
         className="btn ml-auto"
         busy={exporting}
-        busyLabel="Готовим файл…"
+        busyLabel="Preparing file…"
         onClick={onExport}
       >
         <Icon name="download" />
-        Скачать CSV
+        Download CSV
       </BusyButton>
     </div>
   );

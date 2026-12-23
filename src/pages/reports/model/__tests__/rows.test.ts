@@ -11,8 +11,8 @@ const summary: ReportSummary = {
   avg_resolution_hours: null,
 };
 
-describe('столбцы отчёта', () => {
-  it('статусы идут в порядке справочника, без нулевых', () => {
+describe('report bars', () => {
+  it('statuses follow the reference order, without zero ones', () => {
     expect(statusRows(summary).map(r => [r.key, r.value])).toEqual([
       ['new', 3],
       ['closed', 4],
@@ -20,30 +20,30 @@ describe('столбцы отчёта', () => {
     ]);
   });
 
-  it('срочность — от критической, тревожные уровни помечены', () => {
+  it('priority starts from critical, alarming levels are marked', () => {
     const rows = priorityRows(summary);
     expect(rows.map(r => r.key)).toEqual(['critical', 'high', 'low']);
     expect(rows.map(r => r.tone)).toEqual(['bad', 'warn', undefined]);
   });
 
-  it('категории по убыванию, с припиской о просрочке, пустые скрыты', () => {
+  it('categories in descending order with an overdue note, empty ones hidden', () => {
     const rows = categoryRows([
-      { category: 'Сантехника', tickets: 2, overdue: 0 },
-      { category: 'Электрика', tickets: 5, overdue: 2 },
-      { category: 'Мебель', tickets: 0, overdue: 0 },
+      { category: 'Plumbing', tickets: 2, overdue: 0 },
+      { category: 'Electrical', tickets: 5, overdue: 2 },
+      { category: 'Furniture', tickets: 0, overdue: 0 },
     ]);
-    expect(rows.map(r => r.label)).toEqual(['Электрика', 'Сантехника']);
-    expect(rows[0]?.note).toBe('просрочено 2');
+    expect(rows.map(r => r.label)).toEqual(['Electrical', 'Plumbing']);
+    expect(rows[0]?.note).toBe('2 overdue');
     expect(rows[1]?.note).toBeUndefined();
   });
 
-  it('помещения сохраняют порядок сервера', () => {
-    expect(locationRows([{ location: 'А-101', tickets: 4 }])).toEqual([
-      { key: 'А-101', label: 'А-101', value: 4 },
+  it('rooms keep the server order', () => {
+    expect(locationRows([{ location: 'A-101', tickets: 4 }])).toEqual([
+      { key: 'A-101', label: 'A-101', value: 4 },
     ]);
   });
 
-  it('ширина полосы — доля от максимума, без деления на ноль', () => {
+  it('bar width is the share of the maximum, without dividing by zero', () => {
     expect(barWidth(5, 10)).toBe(50);
     expect(barWidth(0, 0)).toBe(0);
   });

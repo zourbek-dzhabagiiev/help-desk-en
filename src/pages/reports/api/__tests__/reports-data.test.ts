@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mapReports } from '../reports-data';
 
 describe('mapReports', () => {
-  it('переименовывает списки в сокращённые поля моделей', () => {
+  it('renames the lists to the short model fields', () => {
     const summary = {
       total: 1,
       open: 1,

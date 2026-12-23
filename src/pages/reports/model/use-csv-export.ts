@@ -12,7 +12,7 @@ export function useCsvExport(query: ReportPeriodQuery) {
     setBusy(true);
     try {
       saveBlob(await fetchReportsCsv(query), csvFileName(new Date()));
-      toast('Файл CSV скачан');
+      toast('CSV file downloaded');
     } catch (error) {
       failToast(error);
     } finally {

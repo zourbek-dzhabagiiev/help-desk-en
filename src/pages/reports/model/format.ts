@@ -1,4 +1,4 @@
-/* Числа отчёта: десятичная запятая, «—» вместо отсутствующих данных */
+/* Report numbers: a decimal comma, “—” in place of missing data */
 export const percentText = (v: number | null): string =>
   v === null ? '—' : `${String(v).replace('.', ',')} %`;
 

@@ -22,7 +22,7 @@ export function ReportsView({ period, reports, categories }: ReportsViewProps) {
   const { summary, sla, cats, locs, execs } = reports;
   const csv = useCsvExport(reportQuery(period));
   return (
-    <Page title="Отчёты" sub={periodSub(period)}>
+    <Page title="Reports" sub={periodSub(period)}>
       <PeriodBar period={period} exporting={csv.busy} onExport={() => void csv.run()} />
       <div className="kpis">
         {summaryCards(summary, sla).map(card => (
@@ -36,18 +36,18 @@ export function ReportsView({ period, reports, categories }: ReportsViewProps) {
         ))}
       </div>
       <div className="grid g2">
-        <Panel title="По статусам">
+        <Panel title="By status">
           <BarList rows={statusRows(summary)} />
         </Panel>
-        <Panel title="По срочности">
+        <Panel title="By priority">
           <BarList rows={priorityRows(summary)} />
         </Panel>
       </div>
       <div className="grid g2e">
-        <Panel title="По категориям">
+        <Panel title="By category">
           <BarList rows={categoryRows(cats)} categories={categories} />
         </Panel>
-        <Panel title="Где чаще ломается">
+        <Panel title="Most affected rooms">
           <BarList rows={locationRows(locs)} />
         </Panel>
       </div>

@@ -2,7 +2,7 @@ import { Avatar, Panel } from '@/shared/ui';
 import type { ReportExecutorRow } from '@/shared/api';
 import { decimalText } from '../model/format';
 
-const COLUMNS = ['Назначено', 'В работе', 'Закрыто', 'Просрочено', 'Оценка'] as const;
+const COLUMNS = ['Assigned', 'In progress', 'Closed', 'Overdue', 'Rating'] as const;
 
 function ExecutorRow({ row }: { row: ReportExecutorRow }) {
   const cells = [row.assigned, row.in_progress, row.closed] as const;
@@ -19,10 +19,10 @@ function ExecutorRow({ row }: { row: ReportExecutorRow }) {
           {n}
         </td>
       ))}
-      <td className="r num" data-l="Просрочено">
+      <td className="r num" data-l="Overdue">
         {row.overdue ? <span className="text-danger">{row.overdue}</span> : 0}
       </td>
-      <td className="r num" data-l="Оценка">
+      <td className="r num" data-l="Rating">
         {decimalText(row.avg_rating)}
       </td>
     </tr>
@@ -31,12 +31,12 @@ function ExecutorRow({ row }: { row: ReportExecutorRow }) {
 
 export function ExecutorsTable({ rows }: { rows: readonly ReportExecutorRow[] }) {
   return (
-    <Panel title="Исполнители">
+    <Panel title="Technicians">
       <div className="tblw">
         <table className="tbl cards">
           <thead>
             <tr>
-              <th scope="col">Исполнитель</th>
+              <th scope="col">Technician</th>
               {COLUMNS.map(c => (
                 <th key={c} scope="col" className="r">
                   {c}
