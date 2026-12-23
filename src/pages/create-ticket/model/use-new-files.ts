@@ -4,15 +4,15 @@ import { type UploadItem, previewKind, selectFiles } from '@/entities/ticket';
 export interface NewFile {
   key: string;
   file: File;
-  /* Адрес миниатюры; у не-изображений его нет */
+  /* Thumbnail URL; non-images don’t have one */
   url: string | null;
 }
 
 const keyOf = (f: File) => `${f.name}-${f.size}-${f.lastModified}`;
 const revoke = (f: NewFile) => f.url && URL.revokeObjectURL(f.url);
 
-/* Файлы, приложенные к новой заявке: лимиты общие для заявки, повторный выбор дополняет список,
-   адреса миниатюр освобождаются при удалении и при уходе с экрана */
+/* Files attached to a new ticket: the limits apply to the whole ticket, picking again adds to the list,
+   thumbnail URLs are released on removal and when leaving the screen */
 export function useNewFiles() {
   const [files, setFiles] = useState<NewFile[]>([]);
   const [problems, setProblems] = useState<string[]>([]);

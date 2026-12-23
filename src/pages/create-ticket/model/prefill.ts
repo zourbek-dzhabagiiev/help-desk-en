@@ -4,13 +4,13 @@ import { withRoom } from './place';
 
 export interface PrefillResult {
   draft: NewDraft;
-  /* Помещение из адреса, которое форма уже учла */
+  /* The room from the URL that the form has already applied */
   applied: number | null;
 }
 
-/* Форма живёт между переходами `/new?loc=1` → `/new?loc=2` без перезагрузки, поэтому новое
-   помещение подставляется при каждой смене адреса. Повторный вызов с тем же помещением
-   ничего не меняет — иначе правки пользователя перетирались бы при каждой отрисовке. */
+/* The form survives `/new?loc=1` → `/new?loc=2` navigation without a reload, so a new
+   room is filled in on every URL change. A repeated call with the same room
+   changes nothing, otherwise the user’s edits would be overwritten on every render. */
 export function applyPrefill(
   draft: NewDraft,
   locations: readonly Location[],

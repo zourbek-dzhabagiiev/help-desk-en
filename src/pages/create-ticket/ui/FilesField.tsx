@@ -16,15 +16,15 @@ export function FilesField({ files, problems, disabled, onAdd, onRemove }: Files
   const drop = useFileDrop(!disabled, onAdd);
   return (
     <div className="field">
-      <span className="flabel">Фото или видео — по желанию</span>
+      <span className="flabel">Photos or video (optional)</span>
       <label className={drop.over ? 'drop over' : 'drop'} {...drop.handlers}>
         <Icon name="camera" />
         <span>
-          Перетащите файлы сюда или <u>выберите</u>
+          Drag files here or <u>browse</u>
         </span>
         <span className="hint">
-          Фото и PDF до {LIMITS.imageBytes / 1e6} МБ, видео до {LIMITS.videoBytes / 1e6} МБ, не
-          больше {LIMITS.maxFilesPerTicket} файлов
+          Photos and PDFs up to {LIMITS.imageBytes / 1e6} MB, videos up to {LIMITS.videoBytes / 1e6}{' '}
+          MB, no more than {LIMITS.maxFilesPerTicket} files
         </span>
         <input
           type="file"
@@ -45,7 +45,7 @@ export function FilesField({ files, problems, disabled, onAdd, onRemove }: Files
             <span>{file.name}</span>
             <button
               type="button"
-              aria-label={`Убрать ${file.name}`}
+              aria-label={`Remove ${file.name}`}
               disabled={disabled}
               onClick={() => onRemove(key)}
             >

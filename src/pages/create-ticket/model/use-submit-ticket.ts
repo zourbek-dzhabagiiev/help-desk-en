@@ -45,7 +45,7 @@ export function useSubmitTicket({ draft, categories, files, formRef, onSent }: S
         files,
       });
       onSent();
-      if (failed.length) toast(`Заявка создана, но не все файлы загрузились: ${failed.join(' ')}`);
+      if (failed.length) toast(`Ticket created, but some files didn’t upload: ${failed.join(' ')}`);
       navigate(`/new?done=${ticket.id}`);
     } catch (error) {
       sending.current = false;

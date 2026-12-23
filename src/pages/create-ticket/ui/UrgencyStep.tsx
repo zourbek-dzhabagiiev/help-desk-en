@@ -11,7 +11,7 @@ export function UrgencyStep({ value, onChange }: UrgencyStepProps) {
   const sla = slaSummary(value);
   return (
     <>
-      <div className="pick urgency" role="radiogroup" aria-label="Насколько срочно">
+      <div className="pick urgency" role="radiogroup" aria-label="How urgent">
         {URGENCY.map(u => (
           <label key={u.value} className="pickc">
             <input
@@ -30,8 +30,8 @@ export function UrgencyStep({ value, onChange }: UrgencyStepProps) {
       <p className="note info">
         <Icon name="clock" />
         <span>
-          Исполнителя назначат в течение <b className="num">{sla.react}</b>, выполнят за{' '}
-          <b className="num">{sla.done}</b>.
+          A technician will be assigned within <b className="num">{sla.react}</b>. Work will be done
+          within <b className="num">{sla.done}</b>.
         </span>
       </p>
     </>

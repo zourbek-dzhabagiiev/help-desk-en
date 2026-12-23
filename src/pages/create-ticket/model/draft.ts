@@ -1,14 +1,14 @@
 import { BUILDINGS, type Building, PRIORITY, type Priority } from '@/shared/config';
 import type { DraftValue } from '@/shared/lib/ui-prefs';
 
-/* Ключ черновика в ui-prefs */
+/* Draft key in ui-prefs */
 export const DRAFT_KEY = 'new';
 
-/* Поля формы создания заявки. Короткие имена — формат хранения в `desk-en.ui`, чтобы незаконченная заявка не пропала при переходе на новую версию. */
+/* Fields of the new ticket form. The short names are the storage format in `desk-en.ui`, so an unfinished ticket isn’t lost after an update. */
 export interface NewDraft {
-  /* Выбранный раздел категорий */
+  /* Selected category section */
   root: number | null;
-  /* Итоговая категория: подкатегория, сам раздел без подкатегорий или -1 («Другое») */
+  /* Final category: a subcategory, a section without subcategories, or -1 (“Other”) */
   cat: number | null;
   b: Building;
   f: number | null;
@@ -41,7 +41,7 @@ const isBuilding = (v: unknown): v is Building =>
 const isPriority = (v: unknown): v is Priority =>
   typeof v === 'string' && Object.hasOwn(PRIORITY, v);
 
-/* Черновик лежит в localStorage и мог быть испорчен: каждое поле проверяем отдельно */
+/* The draft lives in localStorage and may be corrupted: each field is checked separately */
 export function parseDraft(raw: DraftValue | undefined): NewDraft {
   if (!isRecord(raw)) return EMPTY_DRAFT;
   return {

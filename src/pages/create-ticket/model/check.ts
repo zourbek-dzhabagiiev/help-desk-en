@@ -8,7 +8,7 @@ export interface Checked {
   categoryName: string;
 }
 
-/* Проверка черновика целиком: готовит вход для validate из полей формы и справочника */
+/* Checks the whole draft: builds the input for validate from form fields and reference data */
 export function checkDraft(draft: NewDraft, categories: readonly Category[]): Checked {
   const categoryName = findCategory(categories, draft.cat).name;
   const errors = validate({

@@ -18,7 +18,7 @@ interface PlaceStepProps {
 
 function FloorField({ draft, locations, onChange }: Omit<PlaceStepProps, 'errors'>) {
   return (
-    <Field label="Этаж" className="qfloor">
+    <Field label="Floor" className="qfloor">
       {c => (
         <select
           {...c}
@@ -41,7 +41,7 @@ function RoomField({ draft, locations, errors, onChange }: PlaceStepProps) {
   const rooms = roomsOf(locations, draft.b, effectiveFloor(draft, locations));
   const known = rooms.some(r => r.id === draft.loc);
   return (
-    <Field label="Помещение" className="qroom" error={errors.location}>
+    <Field label="Room" className="qroom" error={errors.location}>
       {c => (
         <select
           {...c}
@@ -50,7 +50,7 @@ function RoomField({ draft, locations, errors, onChange }: PlaceStepProps) {
           value={known ? (draft.loc ?? '') : ''}
           onChange={e => onChange({ loc: Number(e.target.value) || null })}
         >
-          <option value="">Выберите помещение</option>
+          <option value="">Select a room</option>
           {rooms.map(l => (
             <option key={l.id} value={l.id}>
               {l.name} · {ZONES[l.zone].l}
@@ -68,10 +68,10 @@ export function PlaceStep(props: PlaceStepProps) {
     <>
       <div className="qplace">
         <div className="field">
-          <span className="flabel">Корпус</span>
+          <span className="flabel">Building</span>
           <Segmented
             name="b"
-            label="Корпус"
+            label="Building"
             options={BUILDING_OPTIONS}
             value={draft.b}
             flip="seg-new-b"
@@ -81,7 +81,7 @@ export function PlaceStep(props: PlaceStepProps) {
         <FloorField {...props} />
         <RoomField {...props} />
       </div>
-      <Field label="Уточнение места — по желанию" error={errors.detail}>
+      <Field label="Location details (optional)" error={errors.detail}>
         {c => (
           <input
             {...c}
@@ -89,7 +89,7 @@ export function PlaceStep(props: PlaceStepProps) {
             className="inp"
             maxLength={200}
             value={draft.detail}
-            placeholder="Например: стол у окна, вторая кабинка"
+            placeholder="For example: the desk by the window, the second booth"
             onChange={e => onChange({ detail: e.target.value })}
           />
         )}

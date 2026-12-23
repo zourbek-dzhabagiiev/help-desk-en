@@ -5,10 +5,10 @@ import { useSession } from '@/shared/auth';
 import { CreatedPanel } from './CreatedPanel';
 import { CreateForm } from './CreateForm';
 
-const TITLE = 'Новая заявка';
+const TITLE = 'New ticket';
 
-/* Маршрут /new: форма, а после отправки — /new?done=<id> с экраном «Заявка принята».
-   Помещение можно передать в адресе: /new?loc=<id> (так открывает форму карта кампуса). */
+/* The /new route: the form, and after submission /new?done=<id> with the confirmation screen.
+   A room can be passed in the URL: /new?loc=<id> (this is how the campus map opens the form). */
 export function CreateTicketScreen() {
   const { me } = useSession();
   const [params] = useSearchParams();
@@ -21,7 +21,7 @@ export function CreateTicketScreen() {
   if (!me) return null;
   if (doneId !== null && done.data) {
     return (
-      <Page title="Заявка отправлена">
+      <Page title="Ticket submitted">
         <CreatedPanel ticket={done.data} />
       </Page>
     );
@@ -31,13 +31,13 @@ export function CreateTicketScreen() {
       <Page title={TITLE}>
         <StatePanel
           icon="circle-alert"
-          title="Не получилось загрузить форму"
-          text="Проверьте связь и попробуйте ещё раз."
+          title="Couldn’t load the form"
+          text="Check your connection and try again."
           alert
         >
           <button type="button" className="btn pri" onClick={() => void refs.refetch()}>
             <Icon name="refresh-cw" />
-            Повторить
+            Retry
           </button>
         </StatePanel>
       </Page>
@@ -46,12 +46,12 @@ export function CreateTicketScreen() {
   if (!refs.data || (doneId !== null && done.isPending)) {
     return (
       <Page title={TITLE}>
-        <StatePanel icon="clock" title="Загружаем…" text="Это займёт пару секунд." />
+        <StatePanel icon="clock" title="Loading…" text="This will take a few seconds." />
       </Page>
     );
   }
   return (
-    <Page title={TITLE} sub="Черновик сохраняется, пока вы заполняете.">
+    <Page title={TITLE} sub="Your draft is saved as you type.">
       <CreateForm me={me} refs={refs.data} prefillRoom={prefillRoom} />
     </Page>
   );

@@ -19,7 +19,7 @@ export interface StepBodyProps {
   onChange: (patch: Partial<NewDraft>) => void;
 }
 
-/* Содержимое шага формы по его идентификатору */
+/* The content of a form step by its id */
 export function StepBody({ step, draft, refs, errors, files, sending, onChange }: StepBodyProps) {
   switch (step) {
     case 'category':

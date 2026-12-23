@@ -15,7 +15,7 @@ import { useSubmitTicket } from '../model/use-submit-ticket';
 interface CreateFormProps {
   me: Me;
   refs: Refs;
-  /* Помещение из адреса `?loc=` (переход с карты кампуса) */
+  /* Room from the `?loc=` URL (coming from the campus map) */
   prefillRoom: number | null;
 }
 
@@ -59,11 +59,11 @@ export function CreateForm({ me, refs, prefillRoom }: CreateFormProps) {
           {form.formError}
         </p>
         <Link className="btn ghost" to="/">
-          Отмена
+          Cancel
         </Link>
-        <BusyButton type="submit" className="btn pri" busy={form.pending} busyLabel="Отправляем…">
+        <BusyButton type="submit" className="btn pri" busy={form.pending} busyLabel="Sending…">
           <Icon name="send" />
-          Отправить заявку
+          Submit ticket
         </BusyButton>
       </div>
     </form>

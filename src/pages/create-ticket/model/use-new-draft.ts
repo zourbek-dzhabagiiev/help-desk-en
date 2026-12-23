@@ -7,16 +7,16 @@ import { applyPrefill } from './prefill';
 
 const SAVE_DELAY_MS = 300;
 
-/* Форма создания заявки и её черновик в ui-prefs. Правки копятся в состоянии и пишутся
-   с задержкой, а при уходе с экрана досохраняются. Помещение из адреса или с карты
-   подставляется при открытии и при каждой смене `?loc=`, и тоже попадает в черновик. */
+/* The new ticket form and its draft in ui-prefs. Edits accumulate in state and are written
+   with a delay, and are saved when leaving the screen. A room from the URL or the map
+   is filled in on open and on every `?loc=` change, and goes into the draft too. */
 export function useNewDraft(locations: readonly Location[], prefillRoom: number | null) {
   const { prefs, setDraft, clearDraft } = useUiPrefs();
   const [draft, setLocal] = useState(() =>
     withRoom(parseDraft(prefs.drafts[DRAFT_KEY]), locations, prefillRoom),
   );
 
-  /* setDraft пересоздаётся при любом изменении настроек, поэтому читаем его через ref */
+  /* setDraft is recreated on any settings change, so we read it through a ref */
   const save = useRef({ setDraft, clearDraft });
   const latest = useRef(draft);
   const dirty = useRef(prefillRoom !== null);
@@ -52,7 +52,7 @@ export function useNewDraft(locations: readonly Location[], prefillRoom: number 
     setLocal(d => ({ ...d, ...change }));
   };
 
-  /* Заявка отправлена: черновик больше не нужен, и досохранять нечего */
+  /* The ticket is submitted: the draft is no longer needed and there is nothing to save */
   const discard = () => {
     dirty.current = false;
     save.current.clearDraft(DRAFT_KEY);

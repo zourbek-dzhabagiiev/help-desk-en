@@ -10,15 +10,15 @@ interface DescriptionStepProps {
   onChange: (patch: Partial<NewDraft>) => void;
 }
 
-/* Тема и описание. Пустая тема подставится из категории, поэтому подсказка — её название. */
+/* Subject and description. An empty subject is filled from the category, so the placeholder is its name. */
 export function DescriptionStep({ draft, categories, errors, onChange }: DescriptionStepProps) {
   const hint =
     draft.cat === null
-      ? 'Например: капает кран на кухне'
+      ? 'For example: the kitchen tap is dripping'
       : findCategory(categories, draft.cat).name;
   return (
     <>
-      <Field label="Коротко, что не так" error={errors.title}>
+      <Field label="In short, what’s wrong" error={errors.title}>
         {c => (
           <input
             {...c}
@@ -31,7 +31,7 @@ export function DescriptionStep({ draft, categories, errors, onChange }: Descrip
           />
         )}
       </Field>
-      <Field label="Подробности" error={errors.description}>
+      <Field label="Details" error={errors.description}>
         {c => (
           <textarea
             {...c}
@@ -40,7 +40,7 @@ export function DescriptionStep({ draft, categories, errors, onChange }: Descrip
             rows={3}
             maxLength={2000}
             value={draft.desc}
-            placeholder="Когда началось, что уже пробовали, как попасть в помещение"
+            placeholder="When it started, what you’ve tried, how to get into the room"
             onChange={e => onChange({ desc: e.target.value })}
           />
         )}

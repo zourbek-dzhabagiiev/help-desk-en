@@ -7,64 +7,64 @@ import { stepsFor } from '../steps';
 import { slaSummary } from '../urgency';
 import { draftOf } from './fixtures';
 
-describe('сборка заявки', () => {
+describe('building the ticket', () => {
   const ready = {
-    ...draftOf({ title: ' Течёт кран ', desc: ' Давно ', detail: ' у окна ' }),
+    ...draftOf({ title: ' Leaking tap ', desc: ' For a while ', detail: ' by the window ' }),
     cat: 11,
     loc: 3,
   };
 
-  it('готовность требует категорию и помещение', () => {
+  it('readiness requires a category and a room', () => {
     expect(isReady(ready)).toBe(true);
     expect(isReady(draftOf({ cat: 11 }))).toBe(false);
     expect(isReady(draftOf({ loc: 3 }))).toBe(false);
   });
 
-  it('тексты обрезаются, пустая тема берётся из категории', () => {
-    expect(buildNewTicket(ready, 'Сантехника')).toEqual({
-      title: 'Течёт кран',
-      description: 'Давно',
+  it('texts are trimmed, an empty subject is taken from the category', () => {
+    expect(buildNewTicket(ready, 'Plumbing')).toEqual({
+      title: 'Leaking tap',
+      description: 'For a while',
       category: 11,
       location: 3,
-      location_detail: 'у окна',
+      location_detail: 'by the window',
     });
-    expect(buildNewTicket({ ...ready, title: '' }, 'Сантехника').title).toBe('Сантехника');
+    expect(buildNewTicket({ ...ready, title: '' }, 'Plumbing').title).toBe('Plumbing');
   });
 
-  it('«Другое» уходит на сервер как null', () => {
-    const body = createTicketBody(buildNewTicket({ ...ready, cat: -1 }, 'Другое'));
+  it('“Other” is sent to the server as null', () => {
+    const body = createTicketBody(buildNewTicket({ ...ready, cat: -1 }, 'Other'));
     expect(body.category).toBeNull();
   });
 });
 
-describe('шаги', () => {
-  it('срочность — только четвёртый шаг администратора', () => {
+describe('steps', () => {
+  it('urgency is a fourth step for the administrator only', () => {
     expect(stepsFor(false).map(s => s.id)).toEqual(['category', 'place', 'description']);
     expect(stepsFor(true).map(s => s.id)).toEqual(['category', 'place', 'description', 'urgency']);
   });
 });
 
-describe('сроки', () => {
-  it('склоняет часы: «в течение 4 часов», «за 24 часа»', () => {
-    expect(slaSummary('normal')).toEqual({ react: '4 часов', done: '24 часа' });
-    expect(slaSummary('critical')).toEqual({ react: '1 часа', done: '4 часа' });
-    expect(slaSummary('low')).toEqual({ react: '8 часов', done: '72 часа' });
+describe('deadlines', () => {
+  it('pluralizes hours: “within 4 hours”', () => {
+    expect(slaSummary('normal')).toEqual({ react: '4 hours', done: '24 hours' });
+    expect(slaSummary('critical')).toEqual({ react: '1 hour', done: '4 hours' });
+    expect(slaSummary('low')).toEqual({ react: '8 hours', done: '72 hours' });
   });
 });
 
-describe('ошибки отправки', () => {
-  it('ошибки полей сервера раскладываются по полям формы', () => {
+describe('submission errors', () => {
+  it('server field errors are spread across the form fields', () => {
     const e = new ApiError(400, {
-      errors: { location_detail: ['Слишком длинно'], title: ['Пусто'] },
+      errors: { location_detail: ['Too long'], title: ['Empty'] },
     });
     expect(submitFailure(e)).toEqual({
-      fields: { detail: 'Слишком длинно', title: 'Пусто' },
+      fields: { detail: 'Too long', title: 'Empty' },
       message: '',
     });
   });
 
-  it('прочие ошибки уходят в общее сообщение', () => {
+  it('other errors go to the general message', () => {
     expect(submitFailure(new ApiError(500)).message).toMatch(/server/i);
-    expect(submitFailure(new Error('x')).message).toMatch(/Не удалось отправить/);
+    expect(submitFailure(new Error('x')).message).toMatch(/Couldn’t submit/);
   });
 });

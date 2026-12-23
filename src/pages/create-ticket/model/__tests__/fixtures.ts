@@ -9,7 +9,7 @@ export const room = (id: number, building: Building, floor: number, active = tru
   building,
   floor,
   zone: 'cluster',
-  name: `Кабинет ${id}`,
+  name: `Room ${id}`,
   active,
 });
 
@@ -23,7 +23,7 @@ export const LOCATIONS: Location[] = [
 
 const cat = (id: number, parent: number | null, active = true): Category => ({
   id,
-  name: `Категория ${id}`,
+  name: `Category ${id}`,
   parent,
   active,
 });

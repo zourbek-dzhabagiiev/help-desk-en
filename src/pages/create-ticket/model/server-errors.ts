@@ -1,7 +1,7 @@
 import { isApiError } from '@/shared/api';
 import type { FieldName, FormErrors } from './validate';
 
-/* Поля сервера → поля формы */
+/* Server fields → form fields */
 const SERVER_FIELDS: Record<string, FieldName> = {
   title: 'title',
   description: 'description',
@@ -12,7 +12,7 @@ const SERVER_FIELDS: Record<string, FieldName> = {
 
 export interface SubmitFailure {
   fields: FormErrors;
-  /* Ошибка не про поле: показываем её над кнопкой отправки */
+  /* An error not tied to a field: shown above the submit button */
   message: string;
 }
 
@@ -26,5 +26,5 @@ export function submitFailure(error: unknown): SubmitFailure {
     if (Object.keys(fields).length) return { fields, message: '' };
     return { fields, message: error.text };
   }
-  return { fields, message: 'Не удалось отправить заявку. Попробуйте ещё раз.' };
+  return { fields, message: 'Couldn’t submit the ticket. Try again.' };
 }

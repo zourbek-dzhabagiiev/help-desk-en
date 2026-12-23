@@ -5,10 +5,10 @@ export const MIN_TITLE = 5;
 
 export interface FormInput {
   category: number | null;
-  /* Выбран раздел, но не подкатегория */
+  /* A section is chosen, but not a subcategory */
   rootChosen: boolean;
   title: string;
-  /* Название категории: тема по умолчанию, если заявитель её не ввёл */
+  /* Category name: the default subject if the requester didn’t enter one */
   categoryName: string;
   description: string;
   location: number | null;
@@ -17,7 +17,7 @@ export interface FormInput {
 export type FieldName = 'category' | 'location' | 'detail' | 'title' | 'description';
 export type FormErrors = Partial<Record<FieldName, string>>;
 
-/* Порядок полей на экране: фокус уходит на первое с ошибкой */
+/* Field order on screen: focus goes to the first one with an error */
 export const FIELD_ORDER: readonly FieldName[] = [
   'category',
   'location',
@@ -29,26 +29,24 @@ export const FIELD_ORDER: readonly FieldName[] = [
 export const resolveTitle = (typed: string, categoryName: string): string =>
   typed.trim() || categoryName;
 
-/* Все ошибки сразу, чтобы заявитель исправил форму за один раз */
+/* All errors at once, so the requester can fix the form in one go */
 export function validate(input: FormInput): FormErrors {
   const errors: FormErrors = {};
   const typed = input.title.trim();
   const title = resolveTitle(typed, input.categoryName);
 
   if (input.category === null) {
-    errors.category = input.rootChosen
-      ? 'Уточните, что именно случилось'
-      : 'Выберите, что случилось';
+    errors.category = input.rootChosen ? 'Tell us what exactly happened' : 'Select what happened';
   }
   if (input.location === null) {
-    errors.location = 'Выберите помещение — иначе исполнитель не найдёт место';
+    errors.location = 'Select a room so the technician can find the place';
   }
-  /* Пустая тема берётся из категории, поэтому без категории пустую тему не проверяем */
+  /* An empty subject is taken from the category, so without a category it is not checked */
   if ((input.category !== null || typed) && title.length < MIN_TITLE) {
-    errors.title = `Тема — не короче ${MIN_TITLE} символов`;
+    errors.title = `Subject must be at least ${MIN_TITLE} characters`;
   }
   if (!input.description.trim()) {
-    errors.description = 'Опишите проблему — исполнителю нужно понять, что случилось';
+    errors.description = 'Describe the problem so the technician understands what happened';
   }
   return errors;
 }
@@ -58,7 +56,7 @@ export const firstInvalid = (errors: FormErrors): FieldName | null =>
 
 export function invalidSummary(errors: FormErrors): string {
   const n = Object.keys(errors).length;
-  return `Проверьте форму: ${n} ${plural(n, 'поле', 'поля', 'полей')} с ошибкой`;
+  return `Check the form: ${n} ${plural(n, 'field has an error', 'fields have errors', 'fields have errors')}`;
 }
 
 const FIELD_OF_KEY: Partial<Record<keyof NewDraft, FieldName>> = {
@@ -72,7 +70,7 @@ const FIELD_OF_KEY: Partial<Record<keyof NewDraft, FieldName>> = {
   desc: 'description',
 };
 
-/* Поля формы, которых коснулась правка: их ошибки после правки больше не актуальны */
+/* Form fields touched by an edit: their errors are stale after it */
 export const touchedFields = (patch: Partial<NewDraft>): FieldName[] => [
   ...new Set((Object.keys(patch) as (keyof NewDraft)[]).flatMap(k => FIELD_OF_KEY[k] ?? [])),
 ];

@@ -11,7 +11,7 @@ interface CategoryStepProps {
   onChange: (patch: Partial<NewDraft>) => void;
 }
 
-/* Радиокнопки одной группы: ошибка отмечается на первой, чтобы фокус и читалка попали на неё */
+/* Radio buttons of one group: the error is marked on the first, so focus and screen readers reach it */
 const colorOf = (categories: readonly Category[], id: number) =>
   ({ '--cc': `var(--cat-${categoryColorKey(categories, id)})` }) as CSSProperties;
 
@@ -31,7 +31,7 @@ function SubCategories({ categories, root, subs, current, error, onPick }: SubCa
   return (
     <div className="field">
       <span className="flabel" id="sub-label">
-        Точнее
+        More specifically
       </span>
       <div
         className="chips"
@@ -66,7 +66,7 @@ export function CategoryStep({ draft, categories, error, onChange }: CategorySte
 
   return (
     <>
-      <div className="tiles" role="radiogroup" aria-label="Что случилось" data-field="category">
+      <div className="tiles" role="radiogroup" aria-label="What happened" data-field="category">
         {roots.map((r, i) => (
           <label key={r.id} className="tile" style={colorOf(categories, r.id)}>
             <input

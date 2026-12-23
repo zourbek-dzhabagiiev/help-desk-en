@@ -6,7 +6,7 @@ interface StepPanelProps {
   children: ReactNode;
 }
 
-/* Один шаг формы: номер, вопрос и поля под ним */
+/* One form step: the number, the question and the fields below it */
 export function StepPanel({ number, title, children }: StepPanelProps) {
   const id = useId();
   return (

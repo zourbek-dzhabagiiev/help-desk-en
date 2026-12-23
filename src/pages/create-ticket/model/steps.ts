@@ -6,12 +6,12 @@ export interface Step {
 }
 
 const STEPS: readonly Step[] = [
-  { id: 'category', title: 'Что случилось?' },
-  { id: 'place', title: 'Где?' },
-  { id: 'description', title: 'Опишите проблему' },
-  { id: 'urgency', title: 'Насколько срочно?' },
+  { id: 'category', title: 'What happened?' },
+  { id: 'place', title: 'Where?' },
+  { id: 'description', title: 'Describe the problem' },
+  { id: 'urgency', title: 'How urgent is it?' },
 ];
 
-/* Срочность задаёт только администратор; остальным последний шаг не показывается */
+/* Only the administrator sets urgency; others don’t see the last step */
 export const stepsFor = (withUrgency: boolean): readonly Step[] =>
   withUrgency ? STEPS : STEPS.filter(s => s.id !== 'urgency');
