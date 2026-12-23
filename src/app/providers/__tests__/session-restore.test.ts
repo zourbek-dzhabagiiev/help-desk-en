@@ -5,23 +5,23 @@ import { restoreSession } from '../session-restore';
 const user = { id: 1, email: 'u@example.com', status: 'active' as const };
 
 describe('restoreSession', () => {
-  it('восстанавливает вход', async () => {
+  it('restores the sign-in', async () => {
     const forget = vi.fn();
     const state = await restoreSession(async () => user, forget);
     expect(state).toMatchObject({ status: 'authenticated', me: { id: 1 } });
     expect(forget).not.toHaveBeenCalled();
   });
 
-  it('забывает токены только при истёкшей сессии', async () => {
+  it('drops the tokens only when the session has expired', async () => {
     const forget = vi.fn();
     const state = await restoreSession(() => Promise.reject(sessionExpiredError()), forget);
     expect(state.status).toBe('anonymous');
-    expect(state.notice).toContain('Сессия завершилась');
+    expect(state.notice).toContain('Your session ended');
     expect(forget).toHaveBeenCalledOnce();
   });
 
   it.each([new ApiError(0), new ApiError(502)])(
-    'при сбое связи предлагает повторить и сохраняет токены (%#)',
+    'offers a retry and keeps the tokens on a network failure (%#)',
     async error => {
       const forget = vi.fn();
       const state = await restoreSession(() => Promise.reject(error), forget);

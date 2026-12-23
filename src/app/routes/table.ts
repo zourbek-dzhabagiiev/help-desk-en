@@ -2,16 +2,16 @@ import { ADMIN_ROLES, STAFF_ROLES, type Role } from '@/shared/config';
 import { hasRole, type ViewerOrNull } from '@/entities/user';
 
 export interface AccessRule {
-  /* Достаточно любой из ролей */
+  /* Any one of these roles is enough */
   roles?: readonly Role[];
-  /* Любая из этих ролей закрывает раздел, даже если подходит роль из `roles` */
+  /* Any of these roles blocks the section, even if a role from `roles` matches */
   deny?: readonly Role[];
 }
 
 export interface RouteSpec extends AccessRule {
   path: string;
   public?: boolean;
-  /* Раздел меню, который подсвечивается на этом экране */
+  /* The menu section highlighted on this screen */
   nav?: string;
 }
 
@@ -33,7 +33,7 @@ export type RoutePath = (typeof ROUTE_SPECS)[number]['path'];
 
 export function specFor(path: RoutePath): RouteSpec {
   const spec = ROUTE_SPECS.find(s => s.path === path);
-  if (!spec) throw new Error(`Нет маршрута ${path}`);
+  if (!spec) throw new Error(`No route ${path}`);
   return spec;
 }
 

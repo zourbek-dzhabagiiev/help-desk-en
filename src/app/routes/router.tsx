@@ -7,7 +7,7 @@ import { animateRouter } from '@/shared/lib/motion';
 import { HomeGate, ProtectedShell, PublicGate, RoleGuard } from './guards';
 import { specFor, type RoutePath } from './table';
 
-/* Каждый экран — отдельный чанк, он загружается при первом переходе */
+/* Each screen is a separate chunk, loaded on first visit */
 type ScreenLoader = () => Promise<ComponentType>;
 
 const screen =
@@ -17,7 +17,7 @@ const screen =
     return { element: <Wrap Screen={Screen} /> };
   };
 
-/* Права и раздел меню берутся из таблицы маршрутов, чтобы они не расходились с экранами */
+/* Permissions and the menu section come from the route table so they can’t drift from the screens */
 function guarded(path: RoutePath, load: ScreenLoader): RouteObject {
   const spec = specFor(path);
   return {

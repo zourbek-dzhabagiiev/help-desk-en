@@ -36,7 +36,7 @@ export function UiPrefsProvider({ children }: { children: ReactNode }) {
 
   const patch = useCallback((change: Partial<UiPrefs>) => setPrefs(p => ({ ...p, ...change })), []);
 
-  /* Тема красится внутри перехода и сразу, а не эффектом: снимок «после» должен быть уже в новой теме */
+  /* Paint the theme inside the transition, not in an effect: the “after” snapshot must already use the new theme */
   const switchTheme = useCallback(
     (theme: Theme, origin?: Point) => {
       if (theme === prefs.theme) return;

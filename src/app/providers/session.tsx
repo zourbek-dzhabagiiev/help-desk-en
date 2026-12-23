@@ -18,15 +18,14 @@ import {
 import { mapMe, type Me, SessionContext, type SessionValue } from '@/shared/auth';
 import { anonymous, restoreSession, type SessionState } from './session-restore';
 
-const EXPIRED_WITH_DRAFT_NOTICE =
-  'Сессия завершилась. Войдите снова — введённые данные черновика сохранены.';
+const EXPIRED_WITH_DRAFT_NOTICE = 'Your session ended. Sign in again. Your draft is saved.';
 
 const initialState = (): SessionState =>
   tokens.get() ? { status: 'restoring', me: null, notice: null } : anonymous();
 
 type SetState = Dispatch<SetStateAction<SessionState>>;
 
-/* Восстановление входа после перезагрузки страницы и по кнопке «Повторить» */
+/* Restores the sign-in after a page reload and on “Retry” */
 function useRestoreSession(setState: SetState): () => void {
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -46,7 +45,7 @@ function useRestoreSession(setState: SetState): () => void {
   }, [setState]);
 }
 
-/* Клиент зовёт это, когда refresh не помог: данные прошлой сессии забываем целиком */
+/* The client calls this when a refresh didn’t help: forget all data from the previous session */
 function useExpiryHandler(setState: SetState): void {
   const queryClient = useQueryClient();
   useEffect(() => {

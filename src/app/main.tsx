@@ -4,11 +4,11 @@ import App from './App';
 import { setDemoServer } from '@/shared/api';
 import '@/app/styles/desk.css';
 
-/* Демо-сервер грузится отдельным чанком и только в демо-режиме */
+/* The demo server loads as a separate chunk, and only in demo mode */
 setDemoServer(async () => (await import('@/app/demo')).demoFetch);
 
 const root = document.getElementById('root');
-if (!root) throw new Error('Не найден элемент #root');
+if (!root) throw new Error('Element #root not found');
 
 createRoot(root).render(
   <StrictMode>

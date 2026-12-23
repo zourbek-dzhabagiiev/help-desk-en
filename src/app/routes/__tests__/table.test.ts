@@ -7,20 +7,20 @@ const as = (...roles: Role[]) => ({ id: 1, roles });
 const open = (path: Parameters<typeof specFor>[0], ...roles: Role[]) =>
   isAllowed(specFor(path), as(...roles));
 
-describe('права на маршруты', () => {
-  it('«Создать» только у заявителя', () => {
+describe('route permissions', () => {
+  it('“Create” is for requesters only', () => {
     expect(open('/new', 'employee')).toBe(true);
     expect(open('/new', 'executor')).toBe(false);
     expect(open('/new', 'admin')).toBe(false);
     expect(open('/new', 'dispatcher')).toBe(false);
   });
 
-  it('deny сильнее roles: заявитель с ролью администратора не создаёт заявки', () => {
+  it('deny beats roles: a requester with an administrator role can’t create tickets', () => {
     expect(open('/new', 'employee', 'admin')).toBe(false);
     expect(open('/new', 'employee', 'executor')).toBe(false);
   });
 
-  it('карта, отчёты, пользователи — только администраторские роли', () => {
+  it('map, reports, and users are for administrative roles only', () => {
     for (const path of ['/map', '/reports', '/users'] as const) {
       expect(open(path, 'admin')).toBe(true);
       expect(open(path, 'dispatcher')).toBe(true);
@@ -30,24 +30,24 @@ describe('права на маршруты', () => {
     }
   });
 
-  it('уведомления: исполнитель и администраторы, но не заявитель', () => {
+  it('notifications: technicians and administrators, but not requesters', () => {
     expect(open('/notifications', 'executor')).toBe(true);
     expect(open('/notifications', 'manager')).toBe(true);
     expect(open('/notifications', 'employee')).toBe(false);
   });
 
-  it('заявки, карточка и профиль открыты всем вошедшим', () => {
+  it('the ticket list, ticket page, and profile are open to anyone signed in', () => {
     for (const path of ['/', '/tickets', '/t/:id', '/profile'] as const) {
       for (const role of ['employee', 'executor', 'admin'] as const)
         expect(open(path, role)).toBe(true);
     }
   });
 
-  it('без роли закрыто всё, где роли заданы', () => {
+  it('without a role, everything with required roles is closed', () => {
     expect(isAllowed(specFor('/map'), null)).toBe(false);
   });
 
-  it('адреса не повторяются', () => {
+  it('paths are unique', () => {
     const paths = ROUTE_SPECS.map(s => s.path);
     expect(new Set(paths).size).toBe(paths.length);
   });

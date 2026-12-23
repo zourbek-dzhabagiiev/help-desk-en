@@ -1,8 +1,8 @@
 import { type UserDto, isApiError, isSessionExpired } from '@/shared/api';
 import { mapMe, type Me, type SessionStatus } from '@/shared/auth';
 
-export const EXPIRED_NOTICE = 'Сессия завершилась. Войдите снова.';
-const UNKNOWN_FAILURE = 'Не удалось проверить вход.';
+export const EXPIRED_NOTICE = 'Your session ended. Sign in again.';
+const UNKNOWN_FAILURE = 'Couldn’t check your sign-in.';
 
 export interface SessionState {
   status: SessionStatus;
@@ -16,7 +16,7 @@ export const anonymous = (notice: string | null = null): SessionState => ({
   notice,
 });
 
-/* Токены забываем только тогда, когда сервер подтвердил, что сессии больше нет */
+/* Drop the tokens only once the server has confirmed the session is gone */
 export async function restoreSession(
   load: () => Promise<UserDto>,
   forget: () => void,

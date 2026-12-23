@@ -7,7 +7,7 @@ import { Shell } from '@/app/layout/Shell';
 import { useSession } from '@/shared/auth';
 import { isAllowed, type AccessRule } from './table';
 
-/* Экраны входа и регистрации: вошедшего пользователя отправляем на главную */
+/* Sign-in and sign-up screens: a signed-in user is sent to the home page */
 export function PublicGate() {
   const { status } = useSession();
   if (status === 'restoring') return <BootScreen />;
@@ -16,7 +16,7 @@ export function PublicGate() {
   return <Outlet />;
 }
 
-/* Всё остальное доступно только после входа; оболочка рисуется вокруг экрана */
+/* Everything else requires signing in; the shell is drawn around the screen */
 export function ProtectedShell() {
   const { status, me } = useSession();
   if (status === 'restoring') return <BootScreen />;
@@ -25,14 +25,14 @@ export function ProtectedShell() {
   return <Shell me={me} />;
 }
 
-/* Закрытый раздел показывает «Нет доступа» внутри оболочки, а не перекидывает на другую страницу */
+/* A restricted section shows “Access denied” inside the shell instead of redirecting */
 export function RoleGuard({ rule, children }: { rule: AccessRule; children: ReactNode }) {
   const { me } = useSession();
   if (!isAllowed(rule, me)) return <Forbidden roles={rule.roles} />;
   return children;
 }
 
-/* Обзор — для администраторов; остальные начинают со списка заявок */
+/* Overview is for administrators; everyone else starts at the ticket list */
 export function HomeGate({ children }: { children: ReactNode }) {
   const { me } = useSession();
   if (!isAdmin(me)) return <Navigate to="/tickets" replace />;

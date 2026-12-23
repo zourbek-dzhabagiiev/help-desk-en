@@ -3,7 +3,7 @@ import { isApiError } from '@/shared/api';
 
 const MAX_RETRIES = 1;
 
-/* Повторяем только сбои связи и сервера: ответ 4xx (включая 401) от повтора не изменится */
+/* Retry only network and server failures: retrying won’t change a 4xx response (including 401) */
 export function shouldRetry(failureCount: number, error: unknown): boolean {
   if (isApiError(error) && error.status >= 400 && error.status < 500) return false;
   return failureCount < MAX_RETRIES;
