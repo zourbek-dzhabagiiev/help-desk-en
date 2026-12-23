@@ -57,6 +57,4 @@ export const firstName = (u: { name?: string } | null | undefined): string =>
   String(u?.name || '').split(' ')[0] ?? '';
 
 export const formatFileSize = (bytes: number): string =>
-  bytes > 1e6
-    ? `${(bytes / 1e6).toFixed(1).replace('.', ',')} MB`
-    : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
+  bytes > 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;

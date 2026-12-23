@@ -23,12 +23,12 @@ describe('report counters', () => {
   });
 
   it('SLA below 80% is highlighted', () => {
-    expect(reaction).toMatchObject({ value: '90 %', detail: '9 of 10 on time', bad: false });
-    expect(completion).toMatchObject({ value: '60 %', bad: true });
+    expect(reaction).toMatchObject({ value: '90%', detail: '9 of 10 on time', bad: false });
+    expect(completion).toMatchObject({ value: '60%', bad: true });
   });
 
   it('rating and average resolution time', () => {
-    expect(rating).toMatchObject({ value: '4,5', detail: 'Avg. resolution time: 7,3 h' });
+    expect(rating).toMatchObject({ value: '4.5', detail: 'Avg. resolution time: 7.3 h' });
   });
 
   it('without data SLA raises no alarm and the rating is a dash', () => {

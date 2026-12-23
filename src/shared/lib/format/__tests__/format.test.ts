@@ -47,8 +47,8 @@ describe('formatFileSize', () => {
     [0, '1 KB'],
     [1500, '2 KB'],
     [1e6, '1000 KB'],
-    [1.5e6, '1,5 MB'],
-    [10e6, '10,0 MB'],
+    [1.5e6, '1.5 MB'],
+    [10e6, '10.0 MB'],
   ])('%i bytes → %s', (bytes, expected) => {
     expect(formatFileSize(bytes)).toBe(expected);
   });

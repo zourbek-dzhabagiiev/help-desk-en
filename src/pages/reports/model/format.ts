@@ -1,6 +1,5 @@
-/* Report numbers: a decimal comma, “—” in place of missing data */
-export const percentText = (v: number | null): string =>
-  v === null ? '—' : `${String(v).replace('.', ',')} %`;
+/* Report numbers: “—” in place of missing data */
+export const percentText = (v: number | null): string => (v === null ? '—' : `${v}%`);
 
 export const decimalText = (v: number | null): string =>
-  v === null ? '—' : String(Math.round(v * 10) / 10).replace('.', ',');
+  v === null ? '—' : String(Math.round(v * 10) / 10);
