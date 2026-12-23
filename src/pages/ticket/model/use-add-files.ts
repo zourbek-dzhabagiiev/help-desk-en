@@ -9,8 +9,8 @@ import {
   uploadingText,
 } from '@/entities/ticket';
 
-/* Проверка, загрузка по одному и сообщения: ошибки файлов остаются под списком,
-   общий сбой уходит в тост */
+/* Validation, one-by-one upload and messages: file errors stay under the list,
+   a general failure goes into a toast */
 export function useAddFiles(ticket: Ticket, kind: AttachmentKind | null) {
   const [problems, setProblems] = useState<string[]>([]);
   const upload = useUploadAttachments();

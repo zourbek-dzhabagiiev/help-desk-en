@@ -5,13 +5,13 @@ import { type Ticket, useStartTicket } from '@/entities/ticket';
 
 export interface TicketActionsControl {
   run: (key: ActionKey) => void;
-  /* Действие без диалога, которое выполняется прямо сейчас */
+  /* An action without a dialog that is running right now */
   busyKey: ActionKey | null;
   dialog: ActionKey | null;
   closeDialog: () => void;
 }
 
-/* «Взять в работу» выполняется сразу, остальные действия открывают диалог */
+/* “Start work” runs right away, other actions open a dialog */
 export function useTicketActions(ticket: Ticket): TicketActionsControl {
   const toast = useToast();
   const failToast = useFailToast();
@@ -25,7 +25,7 @@ export function useTicketActions(ticket: Ticket): TicketActionsControl {
     }
     start.mutate(
       { id: ticket.id },
-      { onSuccess: () => toast('Заявка в работе'), onError: failToast },
+      { onSuccess: () => toast('Ticket is in progress'), onError: failToast },
     );
   };
 

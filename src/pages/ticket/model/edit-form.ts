@@ -6,7 +6,7 @@ export interface EditForm {
   title: string;
   description: string;
   priority: Priority;
-  /* -1 — «Другое» */
+  /* -1 means “Other” */
   category: number;
   location: number;
   location_detail: string;
@@ -23,16 +23,17 @@ export const editFormOf = (t: Ticket): EditForm => ({
   location_detail: t.location_detail,
 });
 
-/* Текст ошибки или пустая строка, если форму можно отправлять */
+/* Error text, or an empty string if the form can be submitted */
 export function editProblem(form: EditForm): string {
-  if (form.title.trim().length < MIN_TITLE) return `Тема — не короче ${MIN_TITLE} символов`;
-  if (!form.description.trim()) return 'Описание не может быть пустым';
+  if (form.title.trim().length < MIN_TITLE)
+    return `Subject must be at least ${MIN_TITLE} characters`;
+  if (!form.description.trim()) return 'Description can’t be empty';
   return '';
 }
 
 const categoryBody = (id: number): number | null => (id === -1 ? null : id);
 
-/* Только изменённые поля; срочность меняет лишь тот, кому это разрешено */
+/* Changed fields only; urgency is changed only by those allowed to */
 export function editPatch(t: Ticket, form: EditForm, withPriority: boolean): EditTicketBody {
   const patch: EditTicketBody = {};
   const title = form.title.trim();

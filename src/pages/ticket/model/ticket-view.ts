@@ -10,7 +10,7 @@ export interface StepView {
   at: string | null;
 }
 
-/* Переоткрытая заявка стоит на «Назначена»; отменённая не стоит ни на одном этапе */
+/* A reopened ticket sits on “Assigned”; a canceled one sits on no stage */
 function currentStepIndex(status: Status): number {
   if (status === 'reopened') return 1;
   return STEPS.findIndex(s => s === status);
@@ -38,11 +38,11 @@ export interface SlaBoxView {
   part: SlaPart;
 }
 
-/* Заявителю сроки не показываем, исполнителю — только выполнение */
+/* The requester sees no deadlines, the technician only resolution */
 export function slaBoxes(sla: Sla, me: ViewerOrNull): SlaBoxView[] {
   if (isApplicant(me)) return [];
-  const boxes: SlaBoxView[] = [{ label: 'Выполнение', part: sla.exec }];
-  if (isAdmin(me)) boxes.unshift({ label: 'Реакция', part: sla.reaction });
+  const boxes: SlaBoxView[] = [{ label: 'Resolution', part: sla.exec }];
+  if (isAdmin(me)) boxes.unshift({ label: 'Response', part: sla.reaction });
   return boxes.filter(({ part }) => part.state !== 'off' || part.due);
 }
 
@@ -50,17 +50,17 @@ export const isSlaBreached = (sla: Sla): boolean =>
   sla.reaction.state === 'over' || sla.exec.state === 'over';
 
 export const nextStepHeading = (t: Pick<Ticket, 'status'>): string =>
-  isActive(t) || t.status === 'done' ? 'Следующий шаг' : 'Итог';
+  isActive(t) || t.status === 'done' ? 'Next step' : 'Outcome';
 
-/* Подпись под шагом: чей ход, а для отменённой заявки — причина */
+/* The note under the step: whose turn, or the reason for a canceled ticket */
 export function nextStepNote(step: NextStep, cancelReason: string): string | null {
-  if (step.who) return step.mine ? 'Ваш ход' : `Отвечает: ${step.who}`;
-  return cancelReason ? `Причина: ${cancelReason}` : null;
+  if (step.who) return step.mine ? 'Your turn' : `Waiting on: ${step.who}`;
+  return cancelReason ? `Reason: ${cancelReason}` : null;
 }
 
 export const MAX_PRIMARY_ACTIONS = 2;
 
-/* Главные действия выносятся в шапку, остальные уходят в меню «Ещё» */
+/* Primary actions go into the header, the rest into the “More” menu */
 export function splitActions(actions: readonly TicketAction[]): {
   primary: TicketAction[];
   rest: TicketAction[];
@@ -69,6 +69,6 @@ export function splitActions(actions: readonly TicketAction[]): {
   return { primary, rest: actions.filter(a => !primary.includes(a)) };
 }
 
-/* Панель статуса показывается только исполнителю своей заявки */
+/* The status panel is shown only to the technician of their own ticket */
 export const showsExecPanel = (t: Pick<Ticket, 'assignee'>, me: Me): boolean =>
   isExecutor(me) && t.assignee === me.id;

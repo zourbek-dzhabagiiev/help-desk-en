@@ -3,14 +3,14 @@ import { useUiPrefs } from '@/shared/lib/ui-prefs';
 
 const SAVE_DELAY_MS = 300;
 
-/* Текст комментария и его черновик в ui-prefs. Пишем с небольшой задержкой, чтобы не сохранять
-   настройки на каждую букву, а при уходе с экрана досохраняем остаток. */
+/* The comment text and its draft in ui-prefs. Written with a short delay, so settings are not saved
+   on every keystroke, and the rest is saved when leaving the screen. */
 export function useCommentDraft(key: string) {
   const { prefs, setDraft, clearDraft } = useUiPrefs();
   const stored = prefs.drafts[key];
   const [text, setText] = useState(typeof stored === 'string' ? stored : '');
 
-  /* setDraft пересоздаётся при любом изменении настроек, поэтому читаем его через ref */
+  /* setDraft is recreated on any settings change, so we read it through a ref */
   const save = useRef({ setDraft, clearDraft });
   const latest = useRef(text);
   const dirty = useRef(false);

@@ -3,7 +3,7 @@ import { when } from '@/shared/lib/format';
 import type { HistoryEvent } from '@/entities/ticket';
 import type { IconName } from '@/shared/ui';
 
-/* Кусок строки об изменении: зачёркнутое старое, выделенное новое, номер заявки или обычный текст */
+/* A piece of a change line: struck-through old, highlighted new, ticket number or plain text */
 export interface ChangePart {
   kind: 'old' | 'new' | 'num' | 'text';
   text: string;
@@ -12,7 +12,7 @@ export interface ChangePart {
 export interface JournalEntry {
   id: number;
   icon: IconName;
-  /* null — событие системы: подпись идёт одной жирной строкой */
+  /* null means a system event: the caption is a single bold line */
   actor: string | null;
   text: string;
   change: ChangePart[];
@@ -49,33 +49,33 @@ const fromTo = (old: string | null, now: string | null): ChangePart[] => [
 function describe(e: HistoryEvent): { text: string; change: ChangePart[] } {
   switch (e.action) {
     case 'created':
-      return { text: 'создал(а) заявку', change: [] };
+      return { text: 'created the ticket', change: [] };
     case 'status_changed':
       return {
-        text: 'сменил(а) статус',
+        text: 'changed the status',
         change: fromTo(e.old ? statusLabel(e.old) : null, statusLabel(e.new)),
       };
     case 'assignee_changed':
       return e.new
-        ? { text: 'назначил(а) исполнителя', change: part('new', e.new) }
-        : { text: 'снят исполнитель', change: part('old', e.old) };
+        ? { text: 'assigned a technician', change: part('new', e.new) }
+        : { text: 'removed the technician', change: part('old', e.old) };
     case 'comment_added':
       return {
-        text: e.internal ? 'оставил(а) служебный комментарий' : 'оставил(а) комментарий',
+        text: e.internal ? 'left an internal comment' : 'left a comment',
         change: [],
       };
     case 'attachment_added':
-      return { text: 'добавил(а) файл', change: part('text', e.new) };
+      return { text: 'added a file', change: part('text', e.new) };
     case 'attachment_deleted':
-      return { text: 'удалил(а) файл', change: part('old', e.old) };
+      return { text: 'deleted a file', change: part('old', e.old) };
     case 'deadline_changed':
       return {
-        text: `пересчитан ${e.fieldCode === 'due_at' ? 'срок выполнения' : 'срок реакции'}`,
+        text: `recalculated the ${e.fieldCode === 'due_at' ? 'resolution' : 'response'} deadline`,
         change: fromTo(e.old ? when(e.old) : null, e.new ? when(e.new) : ''),
       };
     case 'field_changed':
       return {
-        text: `изменил(а) поле «${e.field ?? ''}»`,
+        text: `changed the “${e.field ?? ''}” field`,
         change: [
           ...part('old', e.old || '—'),
           ...part('text', ' → '),
@@ -83,19 +83,19 @@ function describe(e: HistoryEvent): { text: string; change: ChangePart[] } {
         ],
       };
     case 'link_added':
-      return { text: 'связал(а) с заявкой', change: part('num', e.new) };
+      return { text: 'linked to ticket', change: part('num', e.new) };
     case 'sla_breached':
       return {
         text:
           (e.fieldCode || e.field) === 'reaction_due_at'
-            ? 'Срок реакции нарушен'
-            : 'Срок выполнения нарушен',
+            ? 'Response deadline missed'
+            : 'Resolution deadline missed',
         change: [],
       };
   }
 }
 
-/* Журнал показывает новые события сверху; служебные — только сотрудникам */
+/* History shows new events on top; internal ones are for staff only */
 export function journalEntries(
   history: readonly HistoryEvent[],
   staff: boolean,

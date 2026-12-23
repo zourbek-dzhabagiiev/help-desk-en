@@ -2,7 +2,7 @@ import { useToast, useFailToast } from '@/shared/ui';
 import type { TicketId } from '@/shared/config';
 import { useAddComment } from '@/entities/ticket';
 
-/* Отправка комментария: true — отправлен, false — сервер отказал (ошибка уже показана тостом) */
+/* Sends a comment: true means sent, false means the server refused (the error is already in a toast) */
 export function useSendComment(id: TicketId) {
   const mutation = useAddComment();
   const toast = useToast();
@@ -11,7 +11,7 @@ export function useSendComment(id: TicketId) {
   const send = async (text: string, internal: boolean): Promise<boolean> => {
     try {
       await mutation.mutateAsync({ id, text, internal });
-      toast('Комментарий отправлен');
+      toast('Comment sent');
       return true;
     } catch (error) {
       failToast(error);

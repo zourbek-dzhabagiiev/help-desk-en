@@ -1,11 +1,11 @@
 import type { Comment } from '@/entities/ticket';
 import type { TicketId } from '@/shared/config';
 
-/* Служебные комментарии заявитель не видит */
+/* The requester doesn’t see internal comments */
 export const visibleComments = (comments: readonly Comment[], staff: boolean): Comment[] =>
   comments.filter(c => staff || !c.internal);
 
-/* Ключ черновика комментария в ui-prefs — id заявки */
+/* The comment draft key in ui-prefs is the ticket id */
 export const commentDraftKey = (ticketId: TicketId): string => String(ticketId);
 
 export const isSendable = (text: string): boolean => text.trim().length > 0;

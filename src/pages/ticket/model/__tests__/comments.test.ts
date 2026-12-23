@@ -10,17 +10,17 @@ const c = (id: number, internal: boolean): Comment => ({
   at: '',
 });
 
-describe('комментарии', () => {
-  it('служебные видят только сотрудники', () => {
+describe('comments', () => {
+  it('only staff see internal ones', () => {
     const list = [c(1, false), c(2, true)];
     expect(visibleComments(list, false).map(x => x.id)).toEqual([1]);
     expect(visibleComments(list, true).map(x => x.id)).toEqual([1, 2]);
   });
-  it('пустой и пробельный текст не отправляется', () => {
+  it('empty and blank text is not sent', () => {
     expect(isSendable('  \n ')).toBe(false);
-    expect(isSendable(' привет ')).toBe(true);
+    expect(isSendable(' hello ')).toBe(true);
   });
-  it('отправка по Ctrl+Enter и Cmd+Enter, но не по Enter', () => {
+  it('sends on Ctrl+Enter and Cmd+Enter, but not on Enter', () => {
     const key = { key: 'Enter', ctrlKey: false, metaKey: false };
     expect(isSubmitShortcut(key)).toBe(false);
     expect(isSubmitShortcut({ ...key, ctrlKey: true })).toBe(true);

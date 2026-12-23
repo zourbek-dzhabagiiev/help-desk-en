@@ -1,9 +1,9 @@
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
 import { downloadAttachment, queryKeys } from '@/shared/api';
 
-/* Файл скачивается с токеном, поэтому <img src> на адрес API не подходит: получаем blob и
-   кладём в кэш его локальный адрес. Содержимое вложения не меняется, повторно не грузим;
-   адрес живёт до закрытия вкладки. */
+/* A file is downloaded with a token, so <img src> with the API URL won’t do: we get a blob and
+   cache its local URL. Attachment contents never change, so they are not reloaded;
+   the URL lives until the tab is closed. */
 const attachmentUrlOptions = (downloadUrl: string) =>
   queryOptions({
     queryKey: queryKeys.attachment(downloadUrl),
@@ -16,7 +16,7 @@ const attachmentUrlOptions = (downloadUrl: string) =>
 export const useAttachmentUrl = (downloadUrl: string, enabled: boolean) =>
   useQuery({ ...attachmentUrlOptions(downloadUrl), enabled });
 
-/* Локальный адрес файла по клику: из кэша или с загрузкой */
+/* The file’s local URL on click: from the cache or with a download */
 export function useLoadAttachment() {
   const qc = useQueryClient();
   return (downloadUrl: string) => qc.fetchQuery(attachmentUrlOptions(downloadUrl));

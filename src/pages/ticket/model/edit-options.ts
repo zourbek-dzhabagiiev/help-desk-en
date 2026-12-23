@@ -6,7 +6,7 @@ export interface CategoryGroup {
   children: Category[];
 }
 
-/* Неактивные категории и помещения остаются в списке только у заявки, которая их уже использует */
+/* Inactive categories and rooms stay in the list only for a ticket that already uses them */
 export function categoryGroups(categories: readonly Category[], t: Ticket): CategoryGroup[] {
   const currentRoot = rootCategory(categories, t.category).id;
   return categories
