@@ -1,6 +1,6 @@
-/* Campus Desk · дизайн v3 — спокойное стекло поверх фоновой картинки.
-   Тёплая тёмная и кремовая светлая темы, Golos Text.
-   Всё в одном файле: токены → основа → оболочка → компоненты → экраны → адаптив → движение. */
+/* Campus Desk · design v3: calm glass over a background picture.
+   Warm dark and cream light themes, Golos Text.
+   Everything in one file: tokens → base → shell → components → screens → responsive → motion. */
 
 @font-face {
   font-family: 'Golos Text';
@@ -10,7 +10,7 @@
   unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
 }
 
-/* ================================================================ токены */
+/* ================================================================ tokens */
 :root {
   --font: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.2, 0, 0, 1);
@@ -26,12 +26,12 @@
   --top-h: 64px;
   --pad: clamp(16px, 2.6vw, 36px);
   --maxw: 1280px;
-  /* стекло: --glass-transmission (0…1) задаёт ползунок «Прозрачность» */
+  /* glass: --glass-transmission (0…1) is set by the “Transparency” slider */
   --t: var(--glass-transmission, 0.8);
   --ga: calc(1 - var(--t) * 0.5);
   --blur: 22px;
 
-  /* тёмная тема — по умолчанию */
+  /* dark theme is the default */
   color-scheme: dark;
   --bg: #0e100e;
   --surface: 20 22 19;
@@ -69,7 +69,7 @@
     linear-gradient(160deg, #151813, #0b0d0b);
   --text-glow: 0 1px 18px rgba(0, 0, 0, 0.35);
   --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d0cdc2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  /* статусы заявки */
+  /* ticket statuses */
   --s-new: #6cc8ec;
   --s-assigned: #aab5fb;
   --s-in_progress: #efc46f;
@@ -77,7 +77,7 @@
   --s-reopened: #f29cc7;
   --s-closed: #9ca59e;
   --s-cancelled: #80877f;
-  /* категории: у каждого раздела свой цвет */
+  /* categories: each group has its own color */
   --cat-plumbing: #6c9bff;
   --cat-electricity: #f2c94c;
   --cat-furniture: #dca06a;
@@ -142,7 +142,7 @@
   --cat-other: #6a726c;
 }
 
-/* ================================================================ основа */
+/* ================================================================ base */
 *,
 *::before,
 *::after {
@@ -227,7 +227,7 @@ img {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-/* «Перейти к содержимому»: видна только при переходе с клавиатуры */
+/* “Skip to content”: visible only during keyboard navigation */
 .skip {
   position: fixed;
   left: 12px;
@@ -325,7 +325,7 @@ hr {
   align-items: start;
 }
 
-/* ================================================================ фон */
+/* ================================================================ background */
 .scene {
   position: fixed;
   inset: 0;
@@ -347,7 +347,7 @@ body.has-photo .scene {
   animation: fade-in 1.2s var(--ease) backwards;
 }
 
-/* ================================================================ оболочка */
+/* ================================================================ shell */
 .shell {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
@@ -358,7 +358,7 @@ body.has-photo .scene {
   grid-template-columns: var(--rail-c) minmax(0, 1fr);
 }
 
-/* боковая панель — плавающее стекло */
+/* sidebar: floating glass */
 .rail {
   position: sticky;
   top: 12px;
@@ -407,7 +407,7 @@ body.has-photo .scene {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 4px 12px -6px rgba(26, 48, 36, 0.45);
-} /* зеленоватая тень мягче чёрной на светлом фоне */
+} /* a greenish shadow is softer than black on a light background */
 .logo img {
   display: block;
   width: 80%;
@@ -475,7 +475,7 @@ body.has-photo .scene {
 .nav .badge {
   margin-left: auto;
 }
-/* «пилюля» активного пункта: при смене раздела перетекает на новое место (View Transitions) */
+/* the active item “pill”: flows to its new place on section change (View Transitions) */
 .pill {
   position: absolute;
   inset: 0;
@@ -550,7 +550,7 @@ body.has-photo .scene {
   transition: opacity 0.2s;
 }
 
-/* свёрнутая панель: только значки */
+/* collapsed sidebar: icons only */
 .rail-off .brand-t,
 .rail-off .nav-l,
 .rail-off .me-t,
@@ -565,13 +565,13 @@ body.has-photo .scene {
   margin: 0;
 }
 
-/* рабочая область */
+/* work area */
 .main {
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
-/* шапка — плавающее стекло в стиле боковой панели: 12 px от краёв, верх на одной линии с панелью, высота 64 px */
+/* header: floating glass in the sidebar style, 12 px from the edges, top aligned with the sidebar, 64 px tall */
 .top {
   position: sticky;
   top: 12px;
@@ -601,7 +601,7 @@ body.has-photo .scene {
   border-color: var(--line);
   box-shadow: var(--shadow);
 }
-/* строки под шапкой мягко гаснут; левый край затемнения растворяется маской, чтобы у боковой панели не было видимой границы */
+/* rows fade softly under the header; a mask dissolves the left edge of the fade so the sidebar gets no visible border */
 .top::after {
   content: '';
   position: absolute;
@@ -728,7 +728,7 @@ body.has-photo .scene {
   outline: none;
 }
 
-/* заголовок экрана */
+/* screen heading */
 .phead {
   display: flex;
   flex-wrap: wrap;
@@ -763,7 +763,7 @@ body.has-photo .scene {
   flex-wrap: wrap;
 }
 
-/* ================================================================ поверхности */
+/* ================================================================ surfaces */
 .panel {
   position: relative;
   border-radius: var(--r-lg);
@@ -818,7 +818,7 @@ body.has-photo .scene {
   scroll-margin-top: 90px;
 }
 
-/* ================================================================ кнопки и поля */
+/* ================================================================ buttons and fields */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1132,7 +1132,7 @@ select.inp optgroup {
   opacity: 0.5;
 }
 
-/* сегменты с «линзой» */
+/* segmented controls with a “lens” */
 .seg {
   position: relative;
   isolation: isolate;
@@ -1217,7 +1217,7 @@ select.inp optgroup {
   }
 }
 
-/* вкладки-подборки */
+/* view tabs */
 .tabs {
   display: inline-flex;
   gap: 2px;
@@ -1280,7 +1280,7 @@ select.inp optgroup {
   background: var(--fill);
 }
 
-/* ================================================================ метки */
+/* ================================================================ badges */
 .st {
   --c: var(--s-new);
   display: inline-flex;
@@ -1428,7 +1428,7 @@ select.inp optgroup {
   color: var(--brand-ink);
 }
 
-/* ================================================================ списки и таблицы */
+/* ================================================================ lists and tables */
 .rows {
   display: flex;
   flex-direction: column;
@@ -1532,7 +1532,7 @@ table.tbl {
   content: '';
   position: absolute;
   inset: 0;
-} /* вся строка кликабельна */
+} /* the whole row is clickable */
 .tbl .tl b {
   font-size: 14.5px;
   font-weight: 600;
@@ -1545,7 +1545,7 @@ table.tbl {
   color: var(--ink3);
   font-size: 12.5px;
 }
-/* значок категории в цветной плашке */
+/* category icon on a colored tile */
 .ci {
   flex: none;
   display: grid;
@@ -1638,7 +1638,7 @@ table.tbl {
   padding-block: 8px;
 }
 
-/* показатели */
+/* metrics */
 .kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -1763,7 +1763,7 @@ a.kpi:hover {
   vertical-align: 0;
 }
 
-/* ================================================================ заявка */
+/* ================================================================ ticket */
 .meta {
   gap: 8px;
 }
@@ -1841,7 +1841,7 @@ a.kpi:hover {
 .sla.ok .v {
   color: var(--ok);
 }
-/* этапы: точки на линии */
+/* stages: dots on a line */
 .steps {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -2126,7 +2126,7 @@ button.file:hover .th {
   color: var(--ink3);
 }
 
-/* статус исполнителя: Новая / В работе / Готово / Отмена */
+/* technician status: New / In progress / Done / Cancel */
 .xpanel {
   display: grid;
   gap: 12px;
@@ -2205,7 +2205,7 @@ button.file:hover .th {
   display: none;
 }
 
-/* ================================================================ новая заявка */
+/* ================================================================ new ticket */
 .qnum {
   display: inline-grid;
   place-items: center;
@@ -2536,7 +2536,7 @@ button.file:hover .th {
   border-radius: 6px;
 }
 
-/* ================================================================ карта */
+/* ================================================================ map */
 .mlegend {
   display: flex;
   flex-wrap: wrap;
@@ -2649,7 +2649,7 @@ button.file:hover .th {
     0 0 0 4px var(--brand-soft);
 }
 
-/* ================================================================ уведомления */
+/* ================================================================ notifications */
 .daygrp {
   padding: 16px 20px 6px;
   font-size: 12px;
@@ -2705,7 +2705,7 @@ button.file:hover .th {
   box-shadow: 0 0 0 4px var(--brand-soft);
 }
 
-/* ================================================================ состояния */
+/* ================================================================ states */
 .state {
   display: grid;
   justify-items: center;
@@ -2766,7 +2766,7 @@ button.file:hover .th {
 button[aria-busy='true'] {
   cursor: progress;
 }
-/* скелет загрузки */
+/* loading skeleton */
 .skel {
   display: grid;
   gap: 16px;
@@ -2801,7 +2801,7 @@ button[aria-busy='true'] {
   height: 360px;
 }
 
-/* ================================================================ диалог, меню, тост */
+/* ================================================================ dialog, menu, toast */
 dialog.dlg {
   width: min(540px, calc(100vw - 24px));
   max-height: calc(100dvh - 32px);
@@ -2980,7 +2980,7 @@ dialog.dlg.out::backdrop {
   color: inherit;
   font-weight: 650;
 }
-/* оформление: фон и прозрачность */
+/* appearance: background and transparency */
 #wall {
   inset: 0;
   margin: auto;
@@ -3105,7 +3105,7 @@ dialog.dlg.out::backdrop {
   outline-offset: 2px;
 }
 
-/* ================================================================ вход */
+/* ================================================================ sign-in */
 .auth {
   min-height: 100dvh;
   display: grid;
@@ -3260,20 +3260,20 @@ dialog.dlg.out::backdrop {
   text-align: center;
 }
 
-/* ================================================================ телефонная навигация */
+/* ================================================================ phone navigation */
 .tabbar,
 .mbar {
   display: none;
 }
 
-/* ================================================================ адаптив */
+/* ================================================================ responsive */
 @media (max-width: 1180px) {
   .g2 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 1100px) {
-  /* таблицы заявок — карточками */
+  /* ticket tables as cards */
   .tbl.cards thead {
     display: none;
   }
@@ -3325,13 +3325,13 @@ dialog.dlg.out::backdrop {
     flex: 1 1 100%;
   }
 }
-/* средние экраны: левый столбец сам НЕ сворачивается — подписи разделов видны целиком (сворачивает только кнопка) */
+/* medium screens: the sidebar does NOT collapse by itself, so section labels stay fully visible (only the button collapses it) */
 @media (min-width: 761px) and (max-width: 1000px) {
   :root {
     --rail: 236px;
   }
 }
-/* две равные колонки (профиль, отчёты) — до 1000 px в одну: иначе на телефоне профиль шире экрана */
+/* two equal columns (profile, reports) become one below 1000 px: otherwise the profile is wider than a phone screen */
 @media (max-width: 1000px) {
   .g2e {
     grid-template-columns: minmax(0, 1fr);
@@ -3404,7 +3404,7 @@ dialog.dlg.out::backdrop {
   }
   .top .theme-toggle {
     display: none;
-  } /* на телефоне тема — в меню профиля, шапка и так тесная */
+  } /* on phones the theme switch is in the profile menu; the header is tight as it is */
   .search {
     display: none;
   }
@@ -3485,7 +3485,7 @@ dialog.dlg.out::backdrop {
   }
   .steps li:not(.cur) {
     color: transparent;
-  } /* на узком экране подписаны только точки текущего этапа */
+  } /* on narrow screens only the current stage dots are labeled */
   .steps li.cur {
     white-space: nowrap;
   }
@@ -3627,7 +3627,7 @@ dialog.dlg.out::backdrop {
   .toast {
     bottom: 96px;
   }
-  /* меню и диалоги — нижние шторки */
+  /* menus and dialogs become bottom sheets */
   .menu.sheet {
     left: 8px !important;
     right: 8px;
@@ -3699,7 +3699,7 @@ dialog.dlg.out::backdrop {
     padding: 22px 18px;
   }
 }
-/* слабые устройства и телефоны: без размытия у карточек (рамки и стекло баров остаются) */
+/* weak devices and phones: no blur on cards (borders and the glass of the bars stay) */
 .lite .panel,
 .lite .formbar {
   -webkit-backdrop-filter: none;
@@ -3712,7 +3712,7 @@ dialog.dlg.out::backdrop {
   background: rgb(var(--surface) / calc(var(--ga) + 0.35));
 }
 
-/* ================================================================ движение */
+/* ================================================================ motion */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -3832,7 +3832,7 @@ dialog.dlg.out::backdrop {
   }
 }
 
-/* появление экрана: блоки поднимаются по очереди (только при переходе, не при тихом обновлении) */
+/* screen entrance: blocks rise one by one (only on navigation, not on a silent refresh) */
 .enter .page > *,
 .enter .auth > * {
   animation: rise 0.6s var(--ease-out) backwards;
@@ -3920,7 +3920,7 @@ dialog.dlg.out::backdrop {
   animation-delay: 0.24s;
 }
 
-/* View Transitions: старый экран тает поверх нового (пилюли перетекают отдельно — см. motion/flip.ts) */
+/* View Transitions: the old screen fades over the new one (pills flow separately, see motion/flip.ts) */
 ::view-transition-old(root) {
   z-index: 1;
   mix-blend-mode: normal;
@@ -3944,7 +3944,7 @@ dialog.dlg.out::backdrop {
   z-index: 1;
 }
 
-/* «Анимации: выключены» в профиле */
+/* “Animations: off” in the profile */
 .still *,
 .still *::before,
 .still *::after {
@@ -3952,9 +3952,9 @@ dialog.dlg.out::backdrop {
   transition: none !important;
 }
 
-/* ================================================================ контраст (задание аудита, раздел 1–2)
-   Ползунок «Прозрачность стекла» 0–100 %, но всё, что несёт текст, не прозрачнее
-   0,75 в тёмной теме и 0,78 в светлой; фон и вуаль следуют ползунку как раньше. */
+/* ================================================================ contrast (audit brief, sections 1–2)
+   The “Glass transparency” slider goes 0–100%, but anything that carries text is never more transparent
+   than 0.75 in the dark theme and 0.78 in the light one; the background and veil still follow the slider. */
 :root {
   --ga: calc(1 - var(--t) * 0.25);
   --ink2: #d6d6cf;
@@ -3967,7 +3967,7 @@ dialog.dlg.out::backdrop {
   --warn: #6e4500;
 }
 
-/* текст, который лежит прямо на видео, получает свою стеклянную подложку */
+/* text lying directly on video gets its own glass backing */
 .phead-t,
 .row-flex.meta,
 .mlegend,
@@ -3983,7 +3983,7 @@ dialog.dlg.out::backdrop {
   flex: 0 1 auto;
   max-width: 100%;
   padding: 12px 18px;
-} /* подложка по тексту, а не во всю ширину */
+} /* the backing fits the text, not the full width */
 .phead-a {
   margin-left: auto;
 }
@@ -4000,8 +4000,8 @@ dialog.dlg.out::backdrop {
 .mlegend {
   margin-left: auto;
 }
-/* шапка всегда на плотной подложке (rgba .95 / surface .95): путь и название читаются над любым кадром */
-/* прозрачные кнопки поверх видео (вне карточек) тоже на подложке */
+/* the header always has a dense backing (rgba .95 / surface .95): breadcrumbs and title stay readable over any frame */
+/* transparent buttons over video (outside cards) get a backing too */
 .page > .row-flex .btn.ghost,
 .phead-a .ibtn.glass {
   background: rgb(var(--surface-2) / calc(var(--ga) + 0.2));
@@ -4041,21 +4041,21 @@ dialog.dlg.out::backdrop {
   }
 }
 
-/* доводка по замеру контраста (ползунок 100 %, худший фон): то, что не дотягивало до 4,5:1 */
+/* tuning after contrast measurements (slider at 100%, worst background): everything that fell short of 4.5:1 */
 :root[data-theme='light'] {
   --ok: #1b5530;
   --danger: #8e231d;
-} /* «Вовремя», «Активен», сроки, просрочки на карте */
+} /* “On time”, “Active”, deadlines, overdue marks on the map */
 .xstep {
   color: color-mix(in srgb, var(--c) 55%, var(--ink));
-} /* кнопки статуса исполнителя: цвет статуса, но темнее/светлее */
+} /* technician status buttons: the status color, only darker or lighter */
 .xstep.cur {
   color: var(--on-s);
 }
 .composer textarea::placeholder {
   color: var(--ink3);
   opacity: 1;
-} /* было браузерное серое 3,6:1 */
+} /* was the browser default gray at 3.6:1 */
 .tab .n {
   color: var(--ink);
 }
@@ -4068,28 +4068,27 @@ dialog.dlg.out::backdrop {
 }
 :root[data-theme='light'] {
   --cat-hvac: #06728f;
-} /* белый текст на отмеченной подкатегории — не ниже 4,5:1 */
+} /* white text on a selected subcategory: at least 4.5:1 */
 
-/* мелочи из аудита (раздел 7) */
+/* small fixes from the audit (section 7) */
 .xsteps.sm .xstep {
   min-height: 36px;
-} /* цель нажатия на компьютере была 30 px */
+} /* the click target on desktop was 30 px */
 .auth-card .small a {
   display: inline-block;
   padding: 6px 4px;
   margin: -6px -4px;
-} /* «Зарегистрироваться»: цель не меньше 24 px */
+} /* “Sign up”: the target is at least 24 px */
 @media (max-width: 760px) {
   .tabbar .nav {
     font-size: 12px;
   }
-} /* подписи нижней панели были 11 px */
+} /* tab bar labels were 11 px */
 
-/* ================================================================ визуальные доработки (handoff-ui-fixes.md, пункты 2–9; пункт 1 — правила .top выше) */
+/* ================================================================ visual refinements (handoff-ui-fixes.md, items 2–9; item 1 is the .top rules above) */
 
-/* 2. Плитки категорий: вариант B — одна строка (поля 12 px, кегль 13 px). «Кондиционирование» = 135 px при 13 px,
-   самая узкая плитка (телефон 390, 2 колонки) даёт 136 px внутри. Подстраховка: если появится название длиннее,
-   оно перенесётся внутри плитки, а не вылезет за край. */
+/* 2. Category tiles: variant B, a single line (12 px padding, 13 px type). The narrowest tile (390 px phone,
+   2 columns) is 136 px inside. Fallback: a longer name wraps inside the tile instead of spilling over the edge. */
 .tile {
   padding: 16px 12px;
   font-size: 13px;
@@ -4102,7 +4101,7 @@ dialog.dlg.out::backdrop {
   right: 12px;
 }
 
-/* 3. Тени плиток категорий (--cc — цвет категории) */
+/* 3. Category tile shadows (--cc is the category color) */
 .tile {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
@@ -4134,8 +4133,8 @@ dialog.dlg.out::backdrop {
     0 2px 6px -1px rgba(50, 42, 20, 0.1);
 }
 
-/* 4. Статусы исполнителя: недоступные читаются (без opacity), доступные — заметная заливка и рамка.
-   :not(.cur) — текущий статус тоже недоступен для нажатия, но он должен остаться залитым своим цветом. */
+/* 4. Technician statuses: unavailable ones stay readable (no opacity), available ones get a visible fill and border.
+   :not(.cur): the current status can’t be clicked either, but it must stay filled with its own color. */
 .xstep:disabled:not(.cur) {
   opacity: 1;
   background: #1e201c;
@@ -4157,9 +4156,9 @@ dialog.dlg.out::backdrop {
 .tbl .tl-t > span {
   font-size: 13px;
   font-weight: 500;
-} /* подпись под темой заявки: место и категория */
+} /* the line under the ticket subject: location and category */
 
-/* 5. Счётчики «Обзора»: видимые края на светлом видео (подъём a.kpi:hover сохраняется) */
+/* 5. “Overview” counters: visible edges over light video (the a.kpi:hover lift is kept) */
 .kpi {
   border-color: var(--line-strong);
   box-shadow:
@@ -4173,8 +4172,8 @@ dialog.dlg.out::backdrop {
     0 12px 28px -14px rgba(50, 42, 20, 0.4);
 }
 
-/* 6. Кнопки под курсором — сплошная заливка (была полупрозрачная --fill2, над видео до 1,3:1).
-   .btn.pri и .btn.danger.solid не затрагиваются: их правила наведения специфичнее. */
+/* 6. Hovered buttons get a solid fill (it was the translucent --fill2, down to 1.3:1 over video).
+   .btn.pri and .btn.danger.solid are unaffected: their hover rules are more specific. */
 .btn:hover,
 .ibtn:hover,
 .phead-a .ibtn.glass:hover {
@@ -4189,7 +4188,7 @@ dialog.dlg.out::backdrop {
   background: color-mix(in srgb, var(--danger) 10%, rgb(var(--surface-2)));
 }
 
-/* 7. Красные счётчики: вместо градиентной черты снизу — ровная заливка и рамка */
+/* 7. Red counters: an even fill and border instead of the gradient bar underneath */
 .kpi.bad {
   background: color-mix(in srgb, var(--danger) 9%, rgb(var(--surface)));
   border-color: color-mix(in srgb, var(--danger) 50%, transparent);
@@ -4198,7 +4197,7 @@ dialog.dlg.out::backdrop {
   content: none;
 }
 
-/* 8. Строки заявок в узких колонках (панель помещения на «Карте», очередь «Обзора»): текст над статусом, а не в 0–120 px */
+/* 8. Ticket rows in narrow columns (the room panel on “Map”, the “Overview” queue): text above the status, not squeezed into 0–120 px */
 .rows {
   container-type: inline-size;
 }
@@ -4212,7 +4211,7 @@ dialog.dlg.out::backdrop {
     }
     .rows .rowi:has(.rl) .r {
       padding-left: 48px;
-    } /* под текстом, после значка категории 36 + 12 px */
+    } /* below the text, after the category icon (36 + 12 px) */
   }
 }
 .rowi .t {
@@ -4234,7 +4233,7 @@ dialog.dlg.out::backdrop {
   flex: 0 0 100%;
 }
 
-/* 9. Плашки статуса, категории, места и приоритета: плотная заливка и рамка своего цвета */
+/* 9. Status, category, location, and priority chips: a dense fill and a border of their own color */
 .st,
 .tag.cat,
 .meta .pr {
@@ -4268,8 +4267,8 @@ dialog.dlg.out::backdrop {
   border-color: color-mix(in srgb, var(--ink) 50%, rgb(var(--surface)));
 }
 
-/* ================================================================ утилиты
-   Короткие однозначные классы вместо статичных style="" в разметке. */
+/* ================================================================ utilities
+   Short single-purpose classes instead of static style="" in the markup. */
 .d-grid {
   display: grid;
 }
