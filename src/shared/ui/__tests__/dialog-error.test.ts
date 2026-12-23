@@ -7,7 +7,7 @@ describe('текст ошибки диалога', () => {
     expect(dialogErrorText(new ApiError(400, { errors: { title: ['Слишком коротко'] } }))).toBe(
       'Слишком коротко',
     );
-    expect(dialogErrorText(new ApiError(403))).toBe('Недостаточно прав для этого действия.');
+    expect(dialogErrorText(new ApiError(403))).toBe('You don’t have permission to do this.');
   });
   it('истёкшая сессия: показывать нечего', () => {
     expect(dialogErrorText(new ApiError(401, { code: 'SESSION_EXPIRED' }))).toBeNull();

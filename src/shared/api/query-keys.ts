@@ -1,8 +1,8 @@
 import type { ReportPeriodQuery } from './reports-model';
 import type { TicketId } from '@/shared/config';
 
-/* Ключи кэша TanStack Query. Общий префикс позволяет сбросить группу целиком:
-   invalidateQueries({ queryKey: queryKeys.tickets.all }) обновит и список, и все карточки. */
+/* TanStack Query cache keys. A shared prefix lets you reset a whole group:
+   invalidateQueries({ queryKey: queryKeys.tickets.all }) refreshes both the list and every ticket. */
 export const queryKeys = {
   me: ['me'] as const,
   consent: ['consent'] as const,
@@ -20,7 +20,7 @@ export const queryKeys = {
     unread: ['notifications', 'unread'] as const,
     prefs: ['notifications', 'prefs'] as const,
   },
-  /* Содержимое вложения не меняется: ключ — путь скачивания */
+  /* Attachment content never changes: the key is its download path */
   attachment: (downloadUrl: string) => ['attachments', downloadUrl] as const,
   reports: (query: ReportPeriodQuery) => ['reports', query] as const,
 };

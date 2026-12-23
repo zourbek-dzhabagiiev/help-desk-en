@@ -20,7 +20,7 @@ export function useNotifications() {
   });
 }
 
-/* Бейдж в меню; сбой счётчика не критичен — ошибка просто остаётся в результате запроса */
+/* Menu badge; a failed counter isn’t critical, the error just stays in the query result */
 export function useUnreadCount() {
   const { me } = useSession();
   return useQuery({

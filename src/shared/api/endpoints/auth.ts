@@ -8,7 +8,7 @@ export const fetchMe = () => request<UserDto>('/auth/me/');
 export const patchMe = (body: ProfilePatchBody) =>
   request<UserDto>('/auth/me/', { method: 'PATCH', body });
 
-/* Сохраняет токены; пользователя возвращает как есть */
+/* Saves the tokens; returns the user as is */
 export async function login(email: string, password: string): Promise<UserDto> {
   const d = await request<LoginResponseDto>('/auth/login/', {
     method: 'POST',
@@ -19,7 +19,7 @@ export async function login(email: string, password: string): Promise<UserDto> {
   return d.user;
 }
 
-/* Токены стираются в любом случае, даже если сервер не ответил */
+/* Tokens are erased in any case, even if the server didn’t respond */
 export async function logout(): Promise<void> {
   const current = tokens.get();
   try {
@@ -27,7 +27,7 @@ export async function logout(): Promise<void> {
       await request<null>('/auth/logout/', { method: 'POST', body: { refresh: current.refresh } });
     }
   } catch {
-    /* выходим локально */
+    /* sign out locally */
   }
   tokens.set(null);
 }

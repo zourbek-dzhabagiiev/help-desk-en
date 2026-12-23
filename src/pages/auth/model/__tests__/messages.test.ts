@@ -18,8 +18,8 @@ describe('текст ошибки входа', () => {
     expect(
       loginErrorText(new ApiError(0, { code: 'TIMEOUT', detail: 'Сервер долго не отвечает.' })),
     ).toBe('Сервер долго не отвечает.');
-    expect(loginErrorText(new ApiError(0))).toMatch(/Нет связи/);
-    expect(loginErrorText(new ApiError(429))).toMatch(/Слишком много/);
+    expect(loginErrorText(new ApiError(0))).toMatch(/Can’t reach/);
+    expect(loginErrorText(new ApiError(429))).toMatch(/Too many/);
   });
   it('посторонняя ошибка', () => {
     expect(loginErrorText(new Error('x'))).toBe('Не удалось войти.');
@@ -33,7 +33,7 @@ describe('ошибка регистрации', () => {
   });
   it('без поля — общее сообщение', () => {
     expect(registerFailure(new ApiError(500))).toEqual({
-      message: 'Сервер сейчас не отвечает. Попробуйте чуть позже.',
+      message: 'The server isn’t responding right now. Try again later.',
     });
     expect(registerFailure(new Error('x')).field).toBeUndefined();
   });

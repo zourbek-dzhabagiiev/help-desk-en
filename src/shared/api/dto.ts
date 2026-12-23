@@ -18,9 +18,9 @@ import type {
   ReportSummary,
 } from './reports-model';
 
-/* Ответы сервера как есть (snake_case). Переводят в модели мапперы. */
+/* Server responses as is (snake_case). Mappers turn them into models. */
 
-/* Страница списка */
+/* A page of a list */
 export interface Page<T> {
   count: number;
   next: string | null;
@@ -36,7 +36,7 @@ export interface ProblemDetails {
   errors?: Record<string, string | string[]> | null;
 }
 
-/* ---------- пользователи ---------- */
+/* ---------- users ---------- */
 export interface UserDto {
   id: number;
   email: string;
@@ -46,7 +46,7 @@ export interface UserDto {
   status: UserStatus;
 }
 
-/* Вложенный пользователь: у заявителя-службы id нет */
+/* Nested user: a staff requester has no id */
 export interface UserRefDto {
   id?: number | null;
   email?: string;
@@ -71,7 +71,7 @@ export interface ConsentDto {
   [field: string]: unknown;
 }
 
-/* ---------- справочники ---------- */
+/* ---------- reference data ---------- */
 export interface CategoryDto {
   id: number;
   name: string;
@@ -89,7 +89,7 @@ export interface LocationDto {
   is_active?: boolean;
 }
 
-/* ---------- заявки ---------- */
+/* ---------- tickets ---------- */
 export interface CommentDto {
   id: number;
   author: UserRefDto | null;
@@ -144,7 +144,7 @@ export interface TicketListDto {
   is_reaction_overdue: boolean;
 }
 
-/* Подробная заявка: к списковым полям добавляется всё, что ниже */
+/* Ticket details: the list fields plus everything below */
 export interface TicketDetailDto extends TicketListDto {
   description: string;
   resolution?: string;
@@ -174,7 +174,7 @@ export interface HistoryEventDto {
   is_internal: boolean;
 }
 
-/* ---------- уведомления ---------- */
+/* ---------- notifications ---------- */
 export interface NotificationDto {
   id: number;
   type: NotificationType;
@@ -199,7 +199,7 @@ export interface NotificationPrefsDto {
   quiet_end?: string | null;
 }
 
-/* ---------- отчёты ---------- */
+/* ---------- reports ---------- */
 export type ReportQuery = { date_from?: string };
 
 export interface ReportsDto {

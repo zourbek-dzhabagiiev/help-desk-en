@@ -1,6 +1,6 @@
 import type { Priority, Role, LinkKind, TicketId } from '@/shared/config';
 
-/* Тела запросов к серверу */
+/* Request bodies */
 
 export interface RegisterBody {
   email: string;
@@ -42,7 +42,7 @@ export interface LinkBody {
   kind: LinkKind;
 }
 
-/* ---------- профиль и пользователи ---------- */
+/* ---------- profile and users ---------- */
 export interface ProfilePatchBody {
   full_name?: string;
   phone?: string;

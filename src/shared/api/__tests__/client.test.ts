@@ -8,7 +8,7 @@ vi.mock('@/shared/config/api', () => ({
 
 const unauthorized = () => new Response('{}', { status: 401 });
 
-/* /auth/me/ отвечает 401, а обновление токена — тем, что задано в тесте */
+/* /auth/me/ returns 401; the token refresh returns whatever the test sets */
 async function requestWithRefresh(refresh: () => Response) {
   const data = new Map([['desk-en.auth', '{"access":"a","refresh":"r"}']]);
   vi.stubGlobal('localStorage', {
@@ -28,16 +28,16 @@ async function requestWithRefresh(refresh: () => Response) {
   return { error, kept: data.has('desk-en.auth') };
 }
 
-describe('обновление сессии', () => {
+describe('session refresh', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('отказ сервера в refresh завершает сессию', async () => {
+  it('a refused refresh ends the session', async () => {
     const { error, kept } = await requestWithRefresh(unauthorized);
     expect(error).toMatchObject({ code: 'SESSION_EXPIRED' });
     expect(kept).toBe(false);
   });
 
-  it('сбой связи при refresh не стирает токены', async () => {
+  it('a network failure during refresh keeps the tokens', async () => {
     const { error, kept } = await requestWithRefresh(() => {
       throw new TypeError('offline');
     });
@@ -45,7 +45,7 @@ describe('обновление сессии', () => {
     expect(kept).toBe(true);
   });
 
-  it('ошибка сервера при refresh не стирает токены', async () => {
+  it('a server error during refresh keeps the tokens', async () => {
     const { error, kept } = await requestWithRefresh(() => new Response('', { status: 503 }));
     expect(error).toMatchObject({ status: 503 });
     expect(kept).toBe(true);

@@ -1,6 +1,6 @@
 import type { ProblemDetails } from './dto';
 
-/* Коды, которые приложение проверяет по `err.code`. Сервер может прислать и другие. */
+/* Codes the app checks via `err.code`. The server may send others. */
 export const ERROR_CODES = {
   sessionExpired: 'SESSION_EXPIRED',
   timeout: 'TIMEOUT',
@@ -9,12 +9,13 @@ export const ERROR_CODES = {
 } as const;
 
 export function messageFor(status: number): string {
-  if (status === 0) return 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.';
-  if (status === 403) return 'Недостаточно прав для этого действия.';
-  if (status === 404) return 'Не нашли — возможно, запись удалена или ссылка устарела.';
-  if (status === 429) return 'Слишком много попыток. Подождите минуту и попробуйте снова.';
-  if (status >= 500) return 'Сервер сейчас не отвечает. Попробуйте чуть позже.';
-  return 'Не удалось выполнить запрос.';
+  if (status === 0) return 'Can’t reach the server. Check your internet connection and try again.';
+  if (status === 403) return 'You don’t have permission to do this.';
+  if (status === 404)
+    return 'Not found. The record may have been deleted, or the link is out of date.';
+  if (status === 429) return 'Too many attempts. Wait a minute and try again.';
+  if (status >= 500) return 'The server isn’t responding right now. Try again later.';
+  return 'Couldn’t complete the request.';
 }
 
 export class ApiError extends Error {
@@ -30,14 +31,14 @@ export class ApiError extends Error {
     this.errors = body.errors ?? null;
   }
 
-  /* Первая ошибка поля — для подсказки рядом с полем */
+  /* The first error of a field, for the hint next to it */
   field(name: string): string {
     const v = this.errors?.[name];
     if (Array.isArray(v)) return v[0] === undefined ? '' : String(v[0]);
     return v ? String(v) : '';
   }
 
-  /* Текст для пользователя: ошибки полей, если есть, иначе detail */
+  /* User-facing text: field errors if any, otherwise detail */
   get text(): string {
     if (this.errors && typeof this.errors === 'object') {
       const parts = Object.values(this.errors).flat().map(String).filter(Boolean);
@@ -59,7 +60,7 @@ export function isSessionExpired(e: unknown): boolean {
   return isApiError(e) && e.code === ERROR_CODES.sessionExpired;
 }
 
-/* Ответ сервера с ошибкой → ApiError. Тело не JSON — только по статусу */
+/* Error response → ApiError. A non-JSON body leaves only the status */
 export async function errorFromResponse(r: Response): Promise<ApiError> {
   try {
     return new ApiError(r.status, ((await r.json()) as ProblemDetails | null) ?? {});
@@ -68,15 +69,15 @@ export async function errorFromResponse(r: Response): Promise<ApiError> {
   }
 }
 
-/* Сбой fetch: таймаут отличаем от обрыва связи */
+/* A failed fetch: a timeout differs from a lost connection */
 export function networkError(e: unknown, method: string): ApiError {
   if (e instanceof Error && e.name === 'TimeoutError') {
     return new ApiError(0, {
       code: ERROR_CODES.timeout,
       detail:
         method === 'GET'
-          ? 'Сервер долго не отвечает. Попробуйте ещё раз.'
-          : 'Сервер долго не отвечает. Обновите страницу и проверьте, сохранилось ли действие.',
+          ? 'The server is taking too long to respond. Try again.'
+          : 'The server is taking too long to respond. Reload the page and check whether your change was saved.',
     });
   }
   return new ApiError(0);
@@ -85,6 +86,6 @@ export function networkError(e: unknown, method: string): ApiError {
 export function sessionExpiredError(): ApiError {
   return new ApiError(401, {
     code: ERROR_CODES.sessionExpired,
-    detail: 'Сессия завершилась. Войдите снова.',
+    detail: 'Your session ended. Sign in again.',
   });
 }

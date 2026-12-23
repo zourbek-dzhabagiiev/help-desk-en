@@ -64,7 +64,7 @@ describe('ошибки отправки', () => {
   });
 
   it('прочие ошибки уходят в общее сообщение', () => {
-    expect(submitFailure(new ApiError(500)).message).toMatch(/Сервер/);
+    expect(submitFailure(new ApiError(500)).message).toMatch(/server/i);
     expect(submitFailure(new Error('x')).message).toMatch(/Не удалось отправить/);
   });
 });

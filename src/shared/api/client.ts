@@ -4,7 +4,7 @@ import { ApiError, errorFromResponse, networkError, sessionExpiredError } from '
 import { tokens } from './tokens';
 import { transport } from './transport';
 
-/* Сервер может подвиснуть: 30 с на запрос, 2 мин на загрузку файла */
+/* The server can hang: 30 s for a request, 2 min for a file upload */
 const REQUEST_TIMEOUT = 30e3;
 const UPLOAD_TIMEOUT = 120e3;
 
@@ -24,7 +24,7 @@ export function setOnExpired(fn: () => void): void {
   onExpired = fn;
 }
 
-/* '/api/v1/…' (так API отдаёт download_url) — от корня сервера, остальное — от API_BASE */
+/* '/api/v1/…' (how the API returns download_url) resolves from the server root, the rest from API_BASE */
 export function buildUrl(path: string, query: Query = {}): URL {
   let url: URL;
   if (path.startsWith('http')) url = new URL(path);
@@ -38,8 +38,8 @@ export function buildUrl(path: string, query: Query = {}): URL {
 
 let refreshing: Promise<boolean> | null = null;
 
-/* false — сервер отказал, сессии больше нет. Сбой связи или сервера — это ошибка запроса,
-   а не конец сессии: токены остаются */
+/* false means the server refused and the session is gone. A network or server failure is a request
+   error, not the end of the session: the tokens stay */
 async function doRefresh(refresh: string): Promise<boolean> {
   const url = new URL(API_BASE + '/auth/refresh/');
   const r = await trySend(url, { method: 'POST', body: { refresh }, auth: false });
@@ -50,7 +50,7 @@ async function doRefresh(refresh: string): Promise<boolean> {
   return true;
 }
 
-/* Параллельные запросы с истёкшим access ждут одно общее обновление */
+/* Parallel requests with an expired access token wait for one shared refresh */
 function refreshSession(): Promise<boolean> {
   const current = tokens.get();
   if (!current?.refresh) return Promise.resolve(false);
@@ -86,7 +86,7 @@ async function trySend(url: URL, opts: RequestOptions): Promise<Response> {
   }
 }
 
-/* Ответ сервера или ApiError. Обновляет сессию по refresh и повторяет запрос один раз */
+/* Returns the response or throws ApiError. Refreshes the session and retries the request once */
 export async function requestRaw(path: string, opts: RequestOptions = {}): Promise<Response> {
   const url = buildUrl(path, opts.query);
   const withAuth = opts.auth ?? true;
@@ -104,7 +104,7 @@ export async function requestRaw(path: string, opts: RequestOptions = {}): Promi
   return r;
 }
 
-/* Тип ответа задаёт вызывающий: сервер типизации не гарантирует */
+/* The caller sets the response type: the server guarantees no typing */
 export async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
   const r = await requestRaw(path, opts);
   if (r.status === 204 || r.status === 205) return null as T;
@@ -112,7 +112,7 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
   return (type.includes('json') ? await r.json() : await r.text()) as T;
 }
 
-/* Все страницы списка ({count, next, results}); остальные страницы — параллельно */
+/* All pages of a list ({count, next, results}); pages after the first load in parallel */
 export async function fetchAll<T>(path: string, query: Query = {}): Promise<T[]> {
   const first = await request<Page<T> | T[] | null>(path, { query });
   if (Array.isArray(first)) return first;
@@ -127,7 +127,7 @@ export async function fetchAll<T>(path: string, query: Query = {}): Promise<T[]>
   return first.results.concat(...rest.map(p => p.results));
 }
 
-/* Файл с авторизацией (скачивание вложений) */
+/* A file behind authorization (attachment downloads) */
 export async function fetchBlob(path: string, query?: Query): Promise<Blob> {
   const r = await requestRaw(path, { query });
   return r.blob();

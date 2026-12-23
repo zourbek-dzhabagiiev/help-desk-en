@@ -52,5 +52,5 @@ export function uploadAttachment(id: TicketId, file: Blob, name: string, kind: A
   return request<unknown>(`/tickets/${id}/attachments/`, { method: 'POST', form });
 }
 
-/* download_url из вложения: путь вида '/api/v1/…' */
+/* download_url of an attachment: a path like '/api/v1/…' */
 export const downloadAttachment = (downloadUrl: string) => fetchBlob(downloadUrl);
