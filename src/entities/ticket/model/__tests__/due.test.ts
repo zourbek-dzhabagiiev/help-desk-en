@@ -5,14 +5,14 @@ import { dueView } from '../due';
 beforeEach(() => vi.useFakeTimers({ now: NOW }));
 afterEach(() => vi.useRealTimers());
 
-describe('срок в списке', () => {
-  it('просроченное выполнение — тревога', () => {
+describe('deadline in the list', () => {
+  it('overdue resolution is an alert', () => {
     const v = dueView(makeTicket({ status: 'in_progress', due_at: hoursFromNow(-2) }));
     expect(v).toMatchObject({ tone: 'bad', icon: 'circle-alert' });
-    expect(v.text).toMatch(/^Выполнение: просрочено/);
+    expect(v.text).toMatch(/^Resolution: overdue/);
   });
-  it('закрытая заявка без подписи срока', () => {
+  it('a finished ticket has no deadline label', () => {
     const v = dueView(makeTicket({ status: 'done' }));
-    expect(v).toEqual({ tone: 'calm', icon: 'check', text: 'Ждёт оценки' });
+    expect(v).toEqual({ tone: 'calm', icon: 'check', text: 'Awaiting rating' });
   });
 });

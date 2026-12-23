@@ -20,7 +20,7 @@ export const canSee = (t: TicketParties, me: Me | Viewer): boolean =>
 export const canComment = (t: Pick<Ticket, 'status' | 'applicant' | 'assignee'>, me: Viewer) =>
   !isTerminal(t) && (isAdmin(me) || t.assignee === me.id || t.applicant === me.id);
 
-/* какое действие запускает кнопка статуса исполнителя, или null, если сейчас нельзя */
+/* the action a technician status button triggers, or null if not allowed now */
 export function execMove(
   t: Pick<Ticket, 'status' | 'assignee'>,
   key: (typeof EXEC_STEPS)[number]['key'] | Status,
@@ -33,7 +33,7 @@ export function execMove(
   return null;
 }
 
-/* какой вид файла этот пользователь может добавить к заявке сейчас */
+/* the file kind this user can add to the ticket now */
 export function uploadKind(
   t: Pick<Ticket, 'status' | 'applicant' | 'assignee'>,
   me: Viewer,

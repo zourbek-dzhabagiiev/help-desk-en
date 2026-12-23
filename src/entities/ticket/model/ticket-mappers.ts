@@ -14,7 +14,7 @@ const STATUS_BY_LABEL = Object.fromEntries(
   Object.entries(STATUS).map(([key, label]) => [label, key as Status]),
 ) as Record<string, Status | undefined>;
 
-/* ---------- заявки ---------- */
+/* ---------- tickets ---------- */
 export type RefUser = (u: UserRefDto | null | undefined) => UserId | null;
 
 export function mapEvent(e: HistoryEventDto, refUser: RefUser): HistoryEvent {
@@ -102,7 +102,7 @@ export const emptyTicket = (): Pick<
 
 export interface TicketMapContext {
   refUser: RefUser;
-  /* заявка из кэша: списочный ответ не должен затирать загруженные подробности */
+  /* cached ticket: a list response must not overwrite loaded details */
   prev?: Ticket;
   thumbUrl?: (attachmentId: number) => string | undefined;
 }

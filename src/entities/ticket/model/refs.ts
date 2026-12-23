@@ -29,10 +29,10 @@ export const mapLocation = (l: LocationDto): Location => ({
   active: l.is_active !== false,
 });
 
-/* Заявка без категории показывается как «Другое» */
+/* A ticket without a category is shown as “Other” */
 export const OTHER_CATEGORY: Category = {
   id: -1,
-  name: 'Другое',
+  name: 'Other',
   parent: null,
   icon: 'ellipsis',
   active: true,

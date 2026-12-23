@@ -33,62 +33,62 @@ export const ACTIONS: readonly ActionRule[] = [
   {
     role: 'applicant',
     when: (t, me) => isMine(t, me) && isDone(t),
-    action: { key: 'confirm', label: 'Принять работу', icon: 'star', primary: true },
+    action: { key: 'confirm', label: 'Accept work', icon: 'star', primary: true },
   },
   {
     role: 'applicant',
     when: (t, me) => isMine(t, me) && isDone(t) && canReopen(t),
-    action: { key: 'reopen', label: 'Переоткрыть', icon: 'rotate-ccw' },
+    action: { key: 'reopen', label: 'Reopen', icon: 'rotate-ccw' },
   },
   {
     role: 'admin',
     when: isAwaitingAssignee,
-    action: { key: 'assign', label: 'Назначить исполнителя', icon: 'user-plus', primary: true },
+    action: { key: 'assign', label: 'Assign technician', icon: 'user-plus', primary: true },
   },
   {
     role: 'admin',
     when: hasStatus('assigned'),
-    action: { key: 'assign', label: 'Переназначить', icon: 'user-plus' },
+    action: { key: 'assign', label: 'Reassign', icon: 'user-plus' },
   },
   {
     role: 'admin',
     when: t => Boolean(t.assignee) && isReadyToStart(t),
-    action: { key: 'start', label: 'Взять в работу', icon: 'play', primary: true },
+    action: { key: 'start', label: 'Start work', icon: 'play', primary: true },
   },
   {
     role: 'admin',
     when: hasStatus('in_progress'),
-    action: { key: 'complete', label: 'Завершить работы', icon: 'check', primary: true },
+    action: { key: 'complete', label: 'Complete work', icon: 'check', primary: true },
   },
   {
     role: 'admin',
     when: isDone,
-    action: { key: 'confirm', label: 'Принять и оценить', icon: 'star', primary: true },
+    action: { key: 'confirm', label: 'Accept and rate', icon: 'star', primary: true },
   },
   {
     role: 'admin',
     when: t => isDone(t) && canReopen(t),
-    action: { key: 'reopen', label: 'Переоткрыть', icon: 'rotate-ccw' },
+    action: { key: 'reopen', label: 'Reopen', icon: 'rotate-ccw' },
   },
   {
     role: 'admin',
     when: t => Boolean(t.assignee) && isWithExecutor(t),
-    action: { key: 'reject', label: 'Отказаться от заявки', icon: 'arrow-left' },
+    action: { key: 'reject', label: 'Decline ticket', icon: 'arrow-left' },
   },
   {
     role: 'admin',
     when: isActive,
-    action: { key: 'edit', label: 'Изменить заявку', icon: 'pencil' },
+    action: { key: 'edit', label: 'Edit ticket', icon: 'pencil' },
   },
   {
     role: 'admin',
     when: () => true,
-    action: { key: 'link', label: 'Связать с заявкой', icon: 'link' },
+    action: { key: 'link', label: 'Link to ticket', icon: 'link' },
   },
   {
     role: 'admin',
     when: isActive,
-    action: { key: 'cancel', label: 'Отменить заявку', icon: 'ban', danger: true },
+    action: { key: 'cancel', label: 'Cancel ticket', icon: 'ban', danger: true },
   },
 ];
 

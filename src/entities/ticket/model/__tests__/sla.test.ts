@@ -10,40 +10,40 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('slaOf', () => {
-  it('без сроков обе части выключены', () => {
+  it('both parts are off without deadlines', () => {
     const s = slaOf(makeTicket({ reaction_due_at: null, due_at: null }));
     expect(s.reaction).toEqual({ state: 'off', text: '—' });
     expect(s.exec).toEqual({ state: 'off', text: '—' });
   });
 
-  it('идущий срок: «Осталось …» и тон ok', () => {
+  it('running deadline: “… left” and ok tone', () => {
     const s = slaOf(makeTicket({ created_at: hoursFromNow(-2), due_at: hoursFromNow(22) }));
-    expect(s.exec).toMatchObject({ state: 'run', cls: 'ok', text: 'Осталось 22h' });
+    expect(s.exec).toMatchObject({ state: 'run', cls: 'ok', text: '22h left' });
   });
 
-  it('предупреждение, когда остался час или меньше четверти окна', () => {
+  it('warns when an hour or less than a quarter of the window is left', () => {
     const s = slaOf(makeTicket({ created_at: hoursFromNow(-23), due_at: hoursFromNow(0.5) }));
-    expect(s.exec).toMatchObject({ state: 'run', cls: 'warn', text: 'Осталось 30m' });
+    expect(s.exec).toMatchObject({ state: 'run', cls: 'warn', text: '30m left' });
   });
 
-  it('просрочка', () => {
+  it('overdue', () => {
     const s = slaOf(makeTicket({ due_at: hoursFromNow(-3) }));
-    expect(s.exec).toMatchObject({ state: 'over', cls: 'bad', text: 'Просрочено на 3h' });
+    expect(s.exec).toMatchObject({ state: 'over', cls: 'bad', text: 'Overdue by 3h' });
   });
 
-  it('реакция засчитана вовремя и с опозданием', () => {
+  it('response is counted as on time or late', () => {
     const base = { status: 'assigned' as Status, reaction_due_at: hoursFromNow(-1) };
     expect(slaOf(makeTicket({ ...base, reacted_at: hoursFromNow(-2) })).reaction).toMatchObject({
       state: 'met',
-      text: 'Вовремя',
+      text: 'On time',
     });
     expect(slaOf(makeTicket({ ...base, reacted_at: hoursFromNow(-0.5) })).reaction).toMatchObject({
       state: 'missed',
-      text: 'С опозданием на 30m',
+      text: '30m late',
     });
   });
 
-  it('реакция берёт assigned_at, если reacted_at пуст', () => {
+  it('response falls back to assigned_at when reacted_at is empty', () => {
     const t = makeTicket({
       status: 'in_progress',
       reaction_due_at: hoursFromNow(1),
@@ -52,12 +52,12 @@ describe('slaOf', () => {
     expect(slaOf(t).reaction.state).toBe('met');
   });
 
-  it('у новой заявки реакция не считается выполненной даже при reacted_at', () => {
+  it('a new ticket has no response even with reacted_at', () => {
     const t = makeTicket({ status: 'new', reacted_at: hoursFromNow(-1) });
     expect(slaOf(t).reaction.state).toBe('run');
   });
 
-  it('выполнение у завершённой заявки сверяется с completed_at', () => {
+  it('resolution of a completed ticket is checked against completed_at', () => {
     const done = makeTicket({
       status: 'done',
       due_at: hoursFromNow(-1),
@@ -69,16 +69,16 @@ describe('slaOf', () => {
       due_at: hoursFromNow(-2),
       completed_at: hoursFromNow(-1),
     });
-    expect(slaOf(late).exec).toMatchObject({ state: 'missed', text: 'С опозданием на 1h' });
+    expect(slaOf(late).exec).toMatchObject({ state: 'missed', text: '1h late' });
   });
 
-  it('у отменённой заявки срок не идёт', () => {
+  it('a canceled ticket has no running deadline', () => {
     const s = slaOf(makeTicket({ status: 'cancelled' }));
     expect(s.exec.state).toBe('off');
     expect(s.reaction.state).toBe('off');
   });
 
-  it('окно отсчитывается от последнего переоткрытия', () => {
+  it('the window starts at the latest reopening', () => {
     const t = makeTicket({
       status: 'reopened',
       created_at: hoursFromNow(-100),
@@ -99,20 +99,20 @@ describe('slaOf', () => {
         },
       ],
     });
-    // окно 4 ч, остался 1 ч = 25 % → не меньше четверти, тон ok
+    // 4h window, 1h left = 25% → not under a quarter, ok tone
     expect(slaOf(t).exec.cls).toBe('ok');
   });
 });
 
 describe('isOverdue / isReactOverdue', () => {
-  it('срок только у активных заявок', () => {
+  it('only active tickets have a deadline', () => {
     expect(isOverdue(makeTicket({ status: 'in_progress', due_at: hoursFromNow(-1) }))).toBe(true);
     expect(isOverdue(makeTicket({ status: 'closed', due_at: hoursFromNow(-1) }))).toBe(false);
     expect(isOverdue(makeTicket({ status: 'new', due_at: hoursFromNow(1) }))).toBe(false);
     expect(isOverdue(makeTicket({ status: 'new', due_at: null }))).toBe(false);
   });
 
-  it('просрочка реакции только пока ждём назначения', () => {
+  it('response is overdue only while awaiting assignment', () => {
     expect(isReactOverdue(makeTicket({ status: 'new', reaction_due_at: hoursFromNow(-1) }))).toBe(
       true,
     );
@@ -123,56 +123,56 @@ describe('isOverdue / isReactOverdue', () => {
 });
 
 describe('dueLine', () => {
-  it('ожидание назначения показывает реакцию', () => {
-    expect(dueLine(makeTicket({ status: 'new' }))).toMatchObject({ k: 'Реакция', state: 'run' });
+  it('awaiting assignment shows the response', () => {
+    expect(dueLine(makeTicket({ status: 'new' }))).toMatchObject({ k: 'Response', state: 'run' });
   });
 
-  it('без срока реакции показывает выполнение', () => {
+  it('shows the resolution when there is no response deadline', () => {
     const t = makeTicket({ status: 'new', reaction_due_at: null });
-    expect(dueLine(t)).toMatchObject({ k: 'Выполнение', state: 'run' });
+    expect(dueLine(t)).toMatchObject({ k: 'Resolution', state: 'run' });
   });
 
-  it('активные заявки показывают выполнение', () => {
+  it('active tickets show the resolution', () => {
     expect(dueLine(makeTicket({ status: 'in_progress' }))).toMatchObject({
-      k: 'Выполнение',
+      k: 'Resolution',
       cls: 'ok',
     });
     expect(dueLine(makeTicket({ status: 'assigned', due_at: hoursFromNow(-1) }))).toMatchObject({
-      k: 'Выполнение',
+      k: 'Resolution',
       cls: 'bad',
     });
   });
 
-  it('итоговые статусы', () => {
+  it('final statuses', () => {
     expect(dueLine(makeTicket({ status: 'done' }))).toEqual({
       cls: 'calm',
-      text: 'Ждёт оценки',
+      text: 'Awaiting rating',
       k: '',
     });
     expect(dueLine(makeTicket({ status: 'cancelled' }))).toEqual({
       cls: 'calm',
-      text: 'Отменена',
+      text: 'Canceled',
       k: '',
     });
     expect(dueLine(makeTicket({ status: 'closed', completed_at: null }))).toEqual({
       cls: 'calm',
-      text: 'Закрыта',
+      text: 'Closed',
       k: '',
     });
   });
 
-  it('закрытая заявка: вовремя и с опозданием', () => {
+  it('closed ticket: on time and late', () => {
     const onTime = makeTicket({
       status: 'closed',
       due_at: hoursFromNow(-1),
       completed_at: hoursFromNow(-2),
     });
-    expect(dueLine(onTime)).toEqual({ cls: 'calm', text: 'Закрыта вовремя', k: '' });
+    expect(dueLine(onTime)).toEqual({ cls: 'calm', text: 'Closed on time', k: '' });
     const late = makeTicket({
       status: 'closed',
       due_at: hoursFromNow(-2),
       completed_at: hoursFromNow(-1),
     });
-    expect(dueLine(late)).toEqual({ cls: 'bad', text: 'Закрыта с опозданием', k: '' });
+    expect(dueLine(late)).toEqual({ cls: 'bad', text: 'Closed late', k: '' });
   });
 });

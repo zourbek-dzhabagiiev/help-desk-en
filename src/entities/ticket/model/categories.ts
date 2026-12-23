@@ -3,7 +3,7 @@ import type { Category, Location } from './ticket';
 
 export const OTHER_CATEGORY_ID: CategoryId = -1;
 
-/* Справочник может не знать категорию: «Другое» для -1/пусто, иначе заглушка */
+/* The reference list may lack the category: “Other” for -1/empty, otherwise a placeholder */
 export function findCategory(
   categories: readonly Category[],
   id: CategoryId | null | undefined,
@@ -13,14 +13,14 @@ export function findCategory(
   if (id === OTHER_CATEGORY_ID || id === null || id === undefined) {
     return {
       id: OTHER_CATEGORY_ID,
-      name: 'Другое',
+      name: 'Other',
       parent: null,
       active: true,
       icon: 'ellipsis',
       virtual: true,
     };
   }
-  return { id, name: 'Категория', parent: null, active: true };
+  return { id, name: 'Category', parent: null, active: true };
 }
 
 export function rootCategory(categories: readonly Category[], id: CategoryId | null | undefined) {
@@ -31,7 +31,7 @@ export function rootCategory(categories: readonly Category[], id: CategoryId | n
 export const categoryIcon = (categories: readonly Category[], id: CategoryId): string =>
   rootCategory(categories, id).icon || 'wrench';
 
-/* цвет категории: у каждого раздела свой токен --cat-*; подкатегории наследуют цвет родителя */
+/* category color: each section has its own --cat-* token; subcategories inherit the parent’s */
 const CATEGORY_COLORS = [
   'plumbing',
   'electricity',
@@ -53,4 +53,4 @@ export const categoryStyle = (categories: readonly Category[], id: CategoryId): 
   `--cc:var(--cat-${categoryColorKey(categories, id)})`;
 
 export const locationLabel = (l: Location | undefined): string =>
-  l ? `${BUILDINGS[l.building]}, ${l.floor} этаж` : '';
+  l ? `${BUILDINGS[l.building]}, Floor ${l.floor}` : '';

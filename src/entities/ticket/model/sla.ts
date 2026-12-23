@@ -42,18 +42,18 @@ function slaPart(
   if (doneAt) {
     const late = Date.parse(doneAt) - d;
     return late <= 0
-      ? { state: 'met', cls: 'ok', text: 'Вовремя', due }
-      : { state: 'missed', cls: 'bad', text: `С опозданием на ${formatDuration(late)}`, due };
+      ? { state: 'met', cls: 'ok', text: 'On time', due }
+      : { state: 'missed', cls: 'bad', text: `${formatDuration(late)} late`, due };
   }
   if (!live) return { state: 'off', cls: '', text: '—', due };
   const left = d - Date.now();
   const window = d - Date.parse(start);
   if (left < 0)
-    return { state: 'over', cls: 'bad', text: `Просрочено на ${formatDuration(left)}`, due };
+    return { state: 'over', cls: 'bad', text: `Overdue by ${formatDuration(left)}`, due };
   return {
     state: 'run',
     cls: left < Math.min(MS.hour, window * 0.25) ? 'warn' : 'ok',
-    text: `Осталось ${formatDuration(left)}`,
+    text: `${formatDuration(left)} left`,
     due,
   };
 }
@@ -80,22 +80,22 @@ export interface DueLine {
   k: string;
 }
 
-/* ближайший срок для списков: то, что сейчас горит */
+/* the nearest deadline for lists: whatever is most urgent now */
 export function dueLine(t: SlaTicket): DueLine {
   const s = slaOf(t);
-  if (isAwaitingAssignee(t) && s.reaction.state !== 'off') return { ...s.reaction, k: 'Реакция' };
-  if (isActive(t)) return { ...s.exec, k: 'Выполнение' };
-  if (t.status === 'done') return { cls: 'calm', text: 'Ждёт оценки', k: '' };
+  if (isAwaitingAssignee(t) && s.reaction.state !== 'off') return { ...s.reaction, k: 'Response' };
+  if (isActive(t)) return { ...s.exec, k: 'Resolution' };
+  if (t.status === 'done') return { cls: 'calm', text: 'Awaiting rating', k: '' };
   if (t.status === 'closed') {
-    if (!t.completed_at) return { cls: 'calm', text: 'Закрыта', k: '' };
+    if (!t.completed_at) return { cls: 'calm', text: 'Closed', k: '' };
     const missed = s.exec.state === 'missed';
     return {
       cls: missed ? 'bad' : 'calm',
-      text: missed ? 'Закрыта с опозданием' : 'Закрыта вовремя',
+      text: missed ? 'Closed late' : 'Closed on time',
       k: '',
     };
   }
-  return { cls: 'calm', text: 'Отменена', k: '' };
+  return { cls: 'calm', text: 'Canceled', k: '' };
 }
 
 export interface NextStep {
@@ -111,30 +111,30 @@ export function nextStep(
   me: ViewerOrNull,
   findUser: (id: UserId | null) => Pick<User, 'name'> | undefined,
 ): NextStep {
-  /* заявителю исполнитель показывается по роли, без имени, как и в ответах API */
-  const assignee = t.assignee && isApplicant(me) ? { name: 'Исполнитель' } : findUser(t.assignee);
+  /* requesters see the technician by role, without a name, same as in API responses */
+  const assignee = t.assignee && isApplicant(me) ? { name: 'Technician' } : findUser(t.assignee);
   const isMyTurn = !!me && t.assignee === me.id;
   switch (t.status) {
     case 'new':
     case 'reopened':
-      return { what: 'Назначить исполнителя', who: 'Администратор', mine: can.assign(me) };
+      return { what: 'Assign technician', who: 'Administrator', mine: can.assign(me) };
     case 'assigned':
-      return { what: 'Взять в работу', who: assignee?.name, mine: isMyTurn };
+      return { what: 'Start work', who: assignee?.name, mine: isMyTurn };
     case 'in_progress':
-      return { what: 'Выполнить работы', who: assignee?.name, mine: isMyTurn };
+      return { what: 'Do the work', who: assignee?.name, mine: isMyTurn };
     case 'done':
       return {
-        what: 'Работы выполнены, проверить и закрыть',
-        who: 'Администратор',
+        what: 'Work is done, review and close',
+        who: 'Administrator',
         mine: can.assign(me),
       };
     case 'closed':
       return {
-        what: t.rating ? `Закрыта с оценкой ${t.rating} из 5` : 'Заявка закрыта',
+        what: t.rating ? `Closed, rated ${t.rating} out of 5` : 'Ticket closed',
         who: '',
         mine: false,
       };
     default:
-      return { what: 'Заявка отменена', who: '', mine: false };
+      return { what: 'Ticket canceled', who: '', mine: false };
   }
 }

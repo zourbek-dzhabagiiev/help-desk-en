@@ -16,65 +16,65 @@ describe('nextStep', () => {
   const exec = makeMe(['executor'], 20);
   const applicant = makeMe(['employee'], 10);
 
-  it.each(['new', 'reopened'] as const)('%s: назначить исполнителя', status => {
+  it.each(['new', 'reopened'] as const)('%s: assign a technician', status => {
     const t = makeTicket({ status });
     expect(nextStep(t, admin, find)).toEqual({
-      what: 'Назначить исполнителя',
-      who: 'Администратор',
+      what: 'Assign technician',
+      who: 'Administrator',
       mine: true,
     });
     expect(nextStep(t, applicant, find).mine).toBe(false);
     expect(nextStep(t, exec, find).mine).toBe(false);
   });
 
-  it('assigned: берёт в работу исполнитель, его отметка mine', () => {
+  it('assigned: the technician starts work and it is marked mine', () => {
     const t = makeTicket({ status: 'assigned', assignee: 20 });
     expect(nextStep(t, exec, find)).toEqual({
-      what: 'Взять в работу',
-      who: 'Пользователь',
+      what: 'Start work',
+      who: 'User',
       mine: true,
     });
     expect(nextStep(t, admin, find).mine).toBe(false);
   });
 
-  it('заявителю исполнитель показывается по роли', () => {
+  it('requesters see the technician by role', () => {
     const t = makeTicket({ status: 'in_progress', assignee: 20 });
     expect(nextStep(t, applicant, find)).toEqual({
-      what: 'Выполнить работы',
-      who: 'Исполнитель',
+      what: 'Do the work',
+      who: 'Technician',
       mine: false,
     });
   });
 
-  it('исполнитель неизвестен — who пуст', () => {
+  it('unknown technician leaves who empty', () => {
     const t = makeTicket({ status: 'assigned', assignee: 99 });
     expect(nextStep(t, admin, find).who).toBeUndefined();
   });
 
-  it('done: проверить и закрыть', () => {
+  it('done: review and close', () => {
     expect(nextStep(makeTicket({ status: 'done' }), admin, find)).toEqual({
-      what: 'Работы выполнены, проверить и закрыть',
-      who: 'Администратор',
+      what: 'Work is done, review and close',
+      who: 'Administrator',
       mine: true,
     });
   });
 
-  it('closed: с оценкой и без', () => {
+  it('closed: with and without a rating', () => {
     expect(nextStep(makeTicket({ status: 'closed', rating: 4 }), admin, find).what).toBe(
-      'Закрыта с оценкой 4 из 5',
+      'Closed, rated 4 out of 5',
     );
     expect(nextStep(makeTicket({ status: 'closed' }), admin, find)).toEqual({
-      what: 'Заявка закрыта',
+      what: 'Ticket closed',
       who: '',
       mine: false,
     });
   });
 
   it('cancelled', () => {
-    expect(nextStep(makeTicket({ status: 'cancelled' }), admin, find).what).toBe('Заявка отменена');
+    expect(nextStep(makeTicket({ status: 'cancelled' }), admin, find).what).toBe('Ticket canceled');
   });
 
-  it('покрывает все статусы без исключений', () => {
+  it('covers every status without throwing', () => {
     for (const status of Object.keys(STATUS) as Status[])
       expect(() => nextStep(makeTicket({ status }), null, find)).not.toThrow();
   });

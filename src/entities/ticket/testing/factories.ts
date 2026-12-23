@@ -8,7 +8,7 @@ export function makeTicket(over: Partial<Ticket> = {}): Ticket {
   return {
     id: 1,
     number: 'T-1',
-    title: 'Заявка',
+    title: 'Ticket',
     status: 'new',
     priority: 'normal',
     category: 1,
@@ -42,7 +42,7 @@ export function makeTicket(over: Partial<Ticket> = {}): Ticket {
 
 export const makeMe = (roles: Me['roles'], id: Me['id'] = 10): Me => ({
   id,
-  name: 'Пользователь',
+  name: 'User',
   email: 'u@example.com',
   phone: '',
   roles,

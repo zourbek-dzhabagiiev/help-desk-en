@@ -14,7 +14,7 @@ const ICONS: Record<string, IconName> = {
   ok: 'clock',
 };
 
-/* «Выполнение: осталось 3 ч» — подпись срока строчными, чтобы читалась одной фразой */
+/* “Resolution: 3h left”: the deadline text starts lowercase so it reads as one phrase */
 export function dueText({ k, text }: DueLine): string {
   return k ? `${k}: ${text.charAt(0).toLowerCase()}${text.slice(1)}` : text;
 }

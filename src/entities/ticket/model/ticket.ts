@@ -11,7 +11,7 @@ import type {
   Zone,
 } from '@/shared/config';
 
-/* Модели приложения — то, что получается из ответов API после мапперов. */
+/* App models: what mappers produce from API responses. */
 
 export interface Location {
   id: number;
@@ -93,7 +93,7 @@ export interface Ticket {
   reacted_at: string | null;
   is_overdue: boolean;
   is_reaction_overdue: boolean;
-  /* поля ниже полные только у загруженной карточки (detail === true) */
+  /* the fields below are complete only on a loaded card (detail === true) */
   detail: boolean;
   description: string;
   resolution: string;
