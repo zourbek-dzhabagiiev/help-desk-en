@@ -6,8 +6,8 @@ import type { TicketId } from '@/shared/config';
 
 export type TicketsById = ReadonlyMap<TicketId, Ticket>;
 
-/* Список приходит без подробностей. Для заявок, чья карточка уже загружена, берём её
-   как основу — иначе открытая карточка «обеднеет» после фонового обновления списка. */
+/* The list comes without details. For tickets whose card is already loaded, use it
+   as the base; otherwise an open card would lose data after a background list refresh. */
 export function mapTicketList(
   list: readonly TicketListDto[],
   known: TicketsById,
@@ -16,7 +16,7 @@ export function mapTicketList(
   return list.map(d => mapTicket(d, { refUser, prev: known.get(d.id) }));
 }
 
-/* Карточка: подробные поля и журнал событий из отдельного запроса */
+/* Card: detail fields plus the event history from a separate request */
 export function mapTicketDetail(
   d: TicketDetailDto,
   events: readonly HistoryEventDto[],
@@ -27,7 +27,7 @@ export function mapTicketDetail(
   return { ...ticket, history: events.map(e => mapEvent(e, refUser)) };
 }
 
-/* Журнал отдаётся то массивом, то страницей списка */
+/* History comes either as an array or as a list page */
 export function historyEvents(
   raw: HistoryEventDto[] | { results: HistoryEventDto[] } | null,
 ): HistoryEventDto[] {
@@ -35,10 +35,10 @@ export function historyEvents(
   return raw?.results ?? [];
 }
 
-/* Заявителю служба приходит без id, поэтому id пользователя строит userRefId (по роли) */
+/* Requesters get staff without an id, so userRefId builds the user id (from the role) */
 export const refUserId: RefUser = u => (u ? userRefId(u) : null);
 
-/* Все вложенные пользователи заявки — для справочника имён */
+/* All users nested in a ticket, for the name directory */
 export function collectUserRefs(
   d: TicketListDto | TicketDetailDto,
   events: readonly HistoryEventDto[] = [],

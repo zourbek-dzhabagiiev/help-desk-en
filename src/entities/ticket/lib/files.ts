@@ -8,12 +8,12 @@ interface FileLike {
   size: number;
 }
 
-/* проверка файла по тем же правилам, что и на сервере; пустая строка — файл подходит */
+/* checks a file by the same rules as the server; an empty string means it’s fine */
 export function fileProblem(f: FileLike): string {
   const isVideo = f.type.startsWith('video/');
   if (!(ACCEPT_TYPES as readonly string[]).includes(f.type))
-    return `«${f.name}»: такой формат не принимаем. Подойдут фото, PDF или видео MP4, MOV, WebM.`;
+    return `“${f.name}”: this format isn’t supported. Use photos, PDF, or MP4, MOV, or WebM video.`;
   const maxBytes = isVideo ? LIMITS.videoBytes : LIMITS.imageBytes;
-  if (f.size > maxBytes) return `«${f.name}» больше ${maxBytes / 1e6} МБ.`;
+  if (f.size > maxBytes) return `“${f.name}” is larger than ${maxBytes / 1e6} MB.`;
   return '';
 }

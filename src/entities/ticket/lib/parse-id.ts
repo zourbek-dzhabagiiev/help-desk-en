@@ -1,6 +1,6 @@
 import type { TicketId } from '@/shared/config';
 
-/* Адрес #/t/12abc или #/t/0 не ведёт ни на какую заявку */
+/* A URL like #/t/12abc or #/t/0 points to no ticket */
 export function parseTicketId(raw: string | undefined): TicketId | null {
   if (!raw || !/^\d+$/.test(raw)) return null;
   const id = Number(raw);

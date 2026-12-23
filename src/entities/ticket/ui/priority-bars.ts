@@ -8,7 +8,7 @@ export interface PriorityBar {
   x: number;
   y: number;
   height: number;
-  /* Столбики до уровня срочности яркие, остальные приглушены */
+  /* Bars up to the priority level are bright, the rest are dimmed */
   lit: boolean;
 }
 

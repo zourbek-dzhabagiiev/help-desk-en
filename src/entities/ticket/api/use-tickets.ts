@@ -13,7 +13,7 @@ import {
   refUserId,
 } from './ticket-data';
 
-/* Все заявки, доступные роли: ограничивает видимость сам сервер */
+/* All tickets available to the role: the server itself limits visibility */
 export function useTickets() {
   const qc = useQueryClient();
   const signedIn = useIsSignedIn();
@@ -33,7 +33,7 @@ export function useTickets() {
   });
 }
 
-/* Пока карточка грузится, показываем то, что уже есть в списке (isPlaceholderData) */
+/* While the card loads, show what the list already has (isPlaceholderData) */
 export function useTicket(id: TicketId | null) {
   const qc = useQueryClient();
   const signedIn = useIsSignedIn();

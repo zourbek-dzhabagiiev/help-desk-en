@@ -11,7 +11,7 @@ export interface AttachmentGroup {
 
 const KIND_ORDER = Object.keys(ATTACHMENT_KIND) as AttachmentKind[];
 
-/* Группы по виду файла в порядке «до», «после», документы; пустые не показываем */
+/* Groups by file kind: before, after, documents; empty ones are hidden */
 export function groupAttachments(list: readonly Attachment[]): AttachmentGroup[] {
   return KIND_ORDER.map(kind => ({
     kind,
@@ -22,7 +22,7 @@ export function groupAttachments(list: readonly Attachment[]): AttachmentGroup[]
 
 export type PreviewKind = 'image' | 'video' | 'pdf' | 'other';
 
-/* HEIC браузер не показывает: для него остаётся значок, а не миниатюра */
+/* Browsers can’t display HEIC: it gets an icon instead of a thumbnail */
 export function previewKind(type: string): PreviewKind {
   if (type.startsWith('image/') && !/heic/.test(type)) return 'image';
   if (type.startsWith('video/')) return 'video';
@@ -41,7 +41,7 @@ export interface FileSelection<T extends Candidate> {
   problems: string[];
 }
 
-/* Отбор файлов под лимиты: формат и размер — по файлу, число — по заявке в целом */
+/* Picks files within limits: format and size per file, count per ticket */
 export function selectFiles<T extends Candidate>(
   files: readonly T[],
   existing: number,
@@ -53,7 +53,7 @@ export function selectFiles<T extends Candidate>(
     if (problem) {
       problems.push(problem);
     } else if (existing + accepted.length >= LIMITS.maxFilesPerTicket) {
-      problems.push(`Не больше ${LIMITS.maxFilesPerTicket} файлов в заявке.`);
+      problems.push(`No more than ${LIMITS.maxFilesPerTicket} files per ticket.`);
       break;
     } else {
       accepted.push(file);
@@ -63,7 +63,7 @@ export function selectFiles<T extends Candidate>(
 }
 
 export const uploadingText = (n: number): string =>
-  `Загружаем ${n} ${plural(n, 'файл', 'файла', 'файлов')}…`;
+  `Uploading ${n} ${plural(n, 'file', 'files', 'files')}…`;
 
 export const uploadedText = (n: number): string =>
-  `${n} ${plural(n, 'файл добавлен', 'файла добавлено', 'файлов добавлено')}`;
+  `${n} ${plural(n, 'file added', 'files added', 'files added')}`;

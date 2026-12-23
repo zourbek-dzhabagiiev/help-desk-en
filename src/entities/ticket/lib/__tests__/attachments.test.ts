@@ -23,8 +23,8 @@ const att = (id: number, kind: Attachment['kind']): Attachment => ({
 
 const png = (name = 'a.png', size = 1000) => ({ name, type: 'image/png', size });
 
-describe('группы файлов', () => {
-  it('идут в порядке «до», «после», документы; пустые пропускаются', () => {
+describe('file groups', () => {
+  it('go before, after, documents; empty ones are skipped', () => {
     const groups = groupAttachments([att(1, 'extra'), att(2, 'before'), att(3, 'extra')]);
     expect(groups.map(g => [g.kind, g.items.map(a => a.id)])).toEqual([
       ['before', [2]],
@@ -32,10 +32,10 @@ describe('группы файлов', () => {
     ]);
     expect(groups[0]?.label).toBe('Before photos');
   });
-  it('без файлов групп нет', () => expect(groupAttachments([])).toEqual([]));
+  it('no files means no groups', () => expect(groupAttachments([])).toEqual([]));
 });
 
-describe('вид миниатюры', () => {
+describe('thumbnail kind', () => {
   it.each([
     ['image/jpeg', 'image'],
     ['image/heic', 'other'],
@@ -45,34 +45,34 @@ describe('вид миниатюры', () => {
   ])('%s → %s', (type, kind) => expect(previewKind(type)).toBe(kind));
 });
 
-describe('отбор файлов для загрузки', () => {
-  it('подходящие принимаются, неподходящие дают понятное сообщение', () => {
+describe('selecting files to upload', () => {
+  it('valid files are accepted, invalid ones get a clear message', () => {
     const { accepted, problems } = selectFiles([png(), { name: 'x.exe', type: 'a/b', size: 1 }], 0);
     expect(accepted).toHaveLength(1);
-    expect(problems).toEqual([expect.stringContaining('«x.exe»')]);
+    expect(problems).toEqual([expect.stringContaining('“x.exe”')]);
   });
-  it('слишком большое фото отклоняется', () => {
+  it('an oversized photo is rejected', () => {
     const { accepted, problems } = selectFiles([png('big.png', LIMITS.imageBytes + 1)], 0);
     expect(accepted).toEqual([]);
-    expect(problems[0]).toContain('больше 10 МБ');
+    expect(problems[0]).toContain('larger than 10 MB');
   });
-  it('видео может быть крупнее фото', () => {
+  it('a video can be larger than a photo', () => {
     const video = { name: 'v.mp4', type: 'video/mp4', size: LIMITS.imageBytes + 1 };
     expect(selectFiles([video], 0).accepted).toHaveLength(1);
   });
-  it('учитывает уже прикреплённые и останавливается на лимите', () => {
+  it('counts existing attachments and stops at the limit', () => {
     const files = [png('1.png'), png('2.png'), png('3.png')];
     const { accepted, problems } = selectFiles(files, LIMITS.maxFilesPerTicket - 2);
     expect(accepted.map(f => f.name)).toEqual(['1.png', '2.png']);
-    expect(problems).toEqual([`Не больше ${LIMITS.maxFilesPerTicket} файлов в заявке.`]);
+    expect(problems).toEqual([`No more than ${LIMITS.maxFilesPerTicket} files per ticket.`]);
   });
 });
 
-describe('подписи загрузки', () => {
-  it('склоняются по числу', () => {
-    expect(uploadingText(1)).toBe('Загружаем 1 файл…');
-    expect(uploadingText(3)).toBe('Загружаем 3 файла…');
-    expect(uploadedText(1)).toBe('1 файл добавлен');
-    expect(uploadedText(5)).toBe('5 файлов добавлено');
+describe('upload labels', () => {
+  it('pluralize by count', () => {
+    expect(uploadingText(1)).toBe('Uploading 1 file…');
+    expect(uploadingText(3)).toBe('Uploading 3 files…');
+    expect(uploadedText(1)).toBe('1 file added');
+    expect(uploadedText(5)).toBe('5 files added');
   });
 });

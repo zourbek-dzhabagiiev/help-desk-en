@@ -6,7 +6,7 @@ export interface NewTicket {
   description: string;
   location: number;
   location_detail?: string;
-  /* -1 — виртуальная «Другое»: серверу уходит null */
+  /* -1 is the virtual “Other”: the server gets null */
   category?: CategoryId | null;
 }
 

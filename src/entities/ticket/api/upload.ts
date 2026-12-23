@@ -8,8 +8,8 @@ export interface UploadItem {
 
 type Upload = typeof uploadAttachment;
 
-/* Файлы грузятся по одному; сбой одного не отменяет остальные.
-   Возвращает подписи неудавшихся — для показа пользователю. */
+/* Files upload one by one; one failure doesn’t cancel the rest.
+   Returns labels of the failed ones to show the user. */
 export async function uploadAll(
   id: TicketId,
   kind: AttachmentKind,
@@ -21,7 +21,7 @@ export async function uploadAll(
     try {
       await upload(id, file, name, kind);
     } catch (e) {
-      failed.push(`«${name}»: ${isApiError(e) ? e.text : 'не удалось загрузить'}`);
+      failed.push(`“${name}”: ${isApiError(e) ? e.text : 'couldn’t upload'}`);
     }
   }
   return failed;

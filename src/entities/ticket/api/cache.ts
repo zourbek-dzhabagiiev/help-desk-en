@@ -6,7 +6,7 @@ import type { TicketId } from '@/shared/config';
 import { addUserRefs } from '@/entities/user/@x/ticket';
 import { collectUserRefs, refUserId, type TicketsById } from './ticket-data';
 
-/* Загруженные карточки: основа, на которую ложится списочный ответ */
+/* Loaded cards: the base a list response is applied on top of */
 export function knownTickets(qc: QueryClient): TicketsById {
   const byId = new Map<TicketId, Ticket>();
   const cards = qc.getQueriesData<Ticket>({ queryKey: [...queryKeys.tickets.all, 'detail'] });
@@ -14,7 +14,7 @@ export function knownTickets(qc: QueryClient): TicketsById {
   return byId;
 }
 
-/* Свежая заявка попадает и в карточку, и в список, не дожидаясь повторных запросов */
+/* A fresh ticket goes into both the card and the list without waiting for refetches */
 export function putTicket(qc: QueryClient, ticket: Ticket): void {
   qc.setQueryData(queryKeys.tickets.detail(ticket.id), ticket);
   qc.setQueryData<Ticket[]>(queryKeys.tickets.list, list =>
@@ -22,7 +22,7 @@ export function putTicket(qc: QueryClient, ticket: Ticket): void {
   );
 }
 
-/* Ответ действия с заявкой → модель. Журнал прежней карточки сохраняется до перезапроса */
+/* Ticket action response → model. The previous card’s history is kept until refetch */
 export function applyTicketDto(qc: QueryClient, dto: TicketDetailDto): Ticket {
   const prev = qc.getQueryData<Ticket>(queryKeys.tickets.detail(dto.id));
   addUserRefs(qc, collectUserRefs(dto));

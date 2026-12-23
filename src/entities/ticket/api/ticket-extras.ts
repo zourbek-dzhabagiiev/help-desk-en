@@ -14,7 +14,7 @@ export function useCreateTicket() {
       files?: readonly UploadItem[];
     }): Promise<WithUploadResult> => {
       const dto = await createTicket(createTicketBody(v.data));
-      /* Заявка уже создана: сбой файлов не отменяет её, а возвращается списком */
+      /* The ticket already exists: file failures don’t undo it, they are returned as a list */
       const failed = await uploadAll(dto.id, 'before', v.files ?? []);
       return { ticket: applyTicketDto(qc, dto), failed };
     },
@@ -40,15 +40,17 @@ export function useUploadAttachments() {
   });
 }
 
-/* Связь по номеру: сначала ищем заявку, потом связываем. Возвращает номер найденной заявки */
+/* Linking by number: find the ticket first, then link. Returns the found ticket’s number */
 export function useLinkTicketByNumber() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (v: { id: TicketId; number: string; kind: LinkKind }): Promise<string> => {
       const target = await fetchTicketByNumber(v.number).catch((e: unknown) => {
-        throw isApiError(e) && e.status === 404 ? new Error('Заявки с таким номером нет') : e;
+        throw isApiError(e) && e.status === 404
+          ? new Error('There’s no ticket with that number')
+          : e;
       });
-      if (target.id === v.id) throw new Error('Это та же заявка');
+      if (target.id === v.id) throw new Error('That’s the same ticket');
       await addLink(v.id, { target_id: target.id, kind: v.kind });
       return target.number;
     },

@@ -9,7 +9,7 @@ interface CategoryBadgeProps {
   id: CategoryId;
 }
 
-/* Значок раздела в цветной плашке: у каждого раздела свой токен --cat-*, подкатегории берут цвет родителя */
+/* Section icon on a colored badge: each section has its own --cat-* token, subcategories use the parent’s */
 export function CategoryBadge({ categories, id }: CategoryBadgeProps) {
   const style = { '--cc': `var(--cat-${categoryColorKey(categories, id)})` } as CSSProperties;
   return (

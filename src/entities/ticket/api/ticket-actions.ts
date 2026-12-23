@@ -20,15 +20,15 @@ import { uploadAll, type UploadItem } from './upload';
 
 export interface WithUploadResult {
   ticket: Ticket;
-  /* Подписи файлов, которые не загрузились */
+  /* Labels of the files that failed to upload */
   failed: string[];
 }
 
 export const refreshTickets = (qc: QueryClient) =>
   qc.invalidateQueries({ queryKey: queryKeys.tickets.all });
 
-/* Действие, в ответ на которое сервер присылает обновлённую заявку: кладём её в кэш сразу,
-   а затем перезапрашиваем списки и карточки (журнал событий приходит отдельно). */
+/* An action the server answers with the updated ticket: cache it right away,
+   then refetch lists and cards (the event history comes separately). */
 function useTicketAction<V>(run: (vars: V) => Promise<TicketDetailDto>) {
   const qc = useQueryClient();
   return useMutation({
@@ -67,7 +67,7 @@ export const useCancelTicket = () =>
 export const useEditTicket = () =>
   useTicketAction((v: { id: TicketId; patch: EditTicketBody }) => editTicket(v.id, v.patch));
 
-/* Фото «после» грузим до завершения: у завершённой заявки вложения уже не принимаются */
+/* Upload “after” photos before completing: a completed ticket takes no more attachments */
 export function useCompleteTicket() {
   const qc = useQueryClient();
   return useMutation({
