@@ -14,17 +14,17 @@ export function UsersScreen() {
 
   const failed = users.isError;
   return (
-    <Page title="Пользователи">
+    <Page title="Users">
       <StatePanel
         icon={failed ? 'circle-alert' : 'clock'}
-        title={failed ? 'Не получилось загрузить пользователей' : 'Загружаем пользователей…'}
-        text={failed ? 'Проверьте связь и попробуйте ещё раз.' : 'Это займёт пару секунд.'}
+        title={failed ? 'Couldn’t load users' : 'Loading users…'}
+        text={failed ? 'Check your connection and try again.' : 'This will take a few seconds.'}
         alert={failed}
       >
         {failed && (
           <button type="button" className="btn pri" onClick={() => void users.refetch()}>
             <Icon name="refresh-cw" />
-            Повторить
+            Retry
           </button>
         )}
       </StatePanel>

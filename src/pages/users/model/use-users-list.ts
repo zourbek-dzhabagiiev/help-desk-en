@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import type { User } from '@/shared/auth';
 import { filterUsers, parseTab } from './filter';
 
-/* Вкладка и поиск живут в адресе: `#/users?tab=pending&q=анна` */
+/* The tab and search live in the URL: `#/users?tab=pending&q=anna` */
 export function useUsersList(users: readonly User[]) {
   const [params, setParams] = useSearchParams();
   const tab = parseTab(params.get('tab'));

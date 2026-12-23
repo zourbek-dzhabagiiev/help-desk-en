@@ -4,12 +4,12 @@ import { Icon } from '@/shared/ui';
 const DELAY_MS = 250;
 
 interface UsersSearchProps {
-  /* Что сейчас в адресе */
+  /* What is in the URL now */
   value: string;
   onSearch: (text: string) => void;
 }
 
-/* Адрес обновляется после паузы в наборе, чтобы не засорять историю на каждую букву */
+/* The URL updates after a pause in typing, so history isn’t filled with every keystroke */
 export function UsersSearch({ value, onSearch }: UsersSearchProps) {
   const [text, setText] = useState(value);
 
@@ -31,13 +31,13 @@ export function UsersSearch({ value, onSearch }: UsersSearchProps) {
       }}
     >
       <label className="sr-only" htmlFor="uq">
-        Найти по имени или почте
+        Search by name or email
       </label>
       <Icon name="search" size="s" />
       <input
         id="uq"
         type="search"
-        placeholder="Имя или почта"
+        placeholder="Name or email"
         autoComplete="off"
         value={text}
         onChange={e => setText(e.target.value)}

@@ -8,14 +8,14 @@ interface UsersEmptyProps {
 
 export function UsersEmpty({ tab, searching }: UsersEmptyProps) {
   const text = searching
-    ? 'Попробуйте другое имя или почту.'
+    ? 'Try a different name or email.'
     : tab === 'blocked'
-      ? 'Заблокированных пользователей нет.'
-      : 'Когда кто-то зарегистрируется, он появится здесь.';
+      ? 'No blocked users.'
+      : 'When someone signs up, they’ll show up here.';
   return (
     <StatePanel
       icon="users"
-      title={tab === 'pending' ? 'Новых регистраций нет' : 'Никого не нашли'}
+      title={tab === 'pending' ? 'No new sign-ups' : 'No one found'}
       text={text}
     />
   );

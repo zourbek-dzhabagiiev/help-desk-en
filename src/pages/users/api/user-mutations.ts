@@ -11,7 +11,7 @@ import type { Role, UserId } from '@/shared/config';
 import { mergeUserRef, rolePlan, addUserRefs } from '@/entities/user';
 import type { User } from '@/shared/auth';
 
-/* Ответ сервера кладём в список сразу; полный перезапрос подтянет остальное */
+/* The server response goes into the list right away; a full refetch brings the rest */
 function putUser(qc: QueryClient, dto: UserDto): void {
   qc.setQueryData<User[]>(queryKeys.users, list =>
     list?.map(u => (u.id === dto.id ? mergeUserRef(u, dto) : u)),
@@ -19,7 +19,7 @@ function putUser(qc: QueryClient, dto: UserDto): void {
   addUserRefs(qc, [dto]);
 }
 
-/* Роли меняются по одной: сервер не принимает набор целиком */
+/* Roles change one at a time: the server doesn’t accept the whole set */
 async function applyRolePlan(
   id: UserId,
   roles: readonly Role[],

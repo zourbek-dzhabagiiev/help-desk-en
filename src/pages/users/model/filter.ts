@@ -6,9 +6,9 @@ export const USER_TABS = ['all', 'pending', 'blocked'] as const;
 export type UserTab = (typeof USER_TABS)[number];
 
 export const TAB_LABEL: Readonly<Record<UserTab, string>> = {
-  all: 'Все',
-  pending: 'Ждут подтверждения',
-  blocked: 'Заблокированные',
+  all: 'All',
+  pending: 'Pending approval',
+  blocked: 'Blocked',
 };
 
 const TAB_TEST: Readonly<Record<UserTab, (u: User) => boolean>> = {
@@ -22,7 +22,7 @@ export const parseTab = (raw: string | null): UserTab => USER_TABS.find(t => t =
 export const tabCount = (users: readonly User[], tab: UserTab): number =>
   users.filter(TAB_TEST[tab]).length;
 
-/* Поиск по имени и почте без учёта регистра */
+/* Search by name and email ignoring case */
 export function filterUsers(users: readonly User[], tab: UserTab, text: string): User[] {
   const needle = text.trim().toLowerCase();
   return users
@@ -30,7 +30,7 @@ export function filterUsers(users: readonly User[], tab: UserTab, text: string):
     .filter(u => !needle || `${u.name} ${u.email}`.toLowerCase().includes(needle));
 }
 
-/* Заявки, в которых человек заявитель или исполнитель */
+/* Tickets where the person is the requester or the technician */
 export function ticketCounts(
   tickets: readonly Pick<Ticket, 'applicant' | 'assignee'>[],
 ): ReadonlyMap<UserId, number> {

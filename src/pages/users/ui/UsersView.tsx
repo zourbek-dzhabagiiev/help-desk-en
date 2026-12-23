@@ -39,12 +39,12 @@ export function UsersView({ users, tickets, me }: UsersViewProps) {
 
   return (
     <Page
-      title="Пользователи"
-      sub={`${users.length} ${plural(users.length, 'аккаунт', 'аккаунта', 'аккаунтов')}`}
+      title="Users"
+      sub={`${users.length} ${plural(users.length, 'account', 'accounts', 'accounts')}`}
     >
       <div className="row-flex">
         <LinkTabs
-          label="Подборки"
+          label="Views"
           flip="tabs-u"
           items={USER_TABS.map(t => ({
             to: tabLink(t, q),
@@ -58,10 +58,10 @@ export function UsersView({ users, tickets, me }: UsersViewProps) {
       {!admin && (
         <p className="note info">
           <Icon name="info" />
-          <span>Подтверждать аккаунты, менять роли и блокировать может администратор.</span>
+          <span>Only an administrator can approve accounts, change roles and block users.</span>
         </p>
       )}
-      <section className="panel" aria-label="Пользователи">
+      <section className="panel" aria-label="Users">
         {list.length ? (
           <UsersTable
             users={list}

@@ -26,13 +26,13 @@ function ApproveDialog({ user, onClose }: Omit<UserDialogProps, 'kind'>) {
   const [role, setRole] = useState<PickableRole>('employee');
   return (
     <Dialog
-      title="Подтвердить аккаунт"
-      ok="Подтвердить"
-      cancel="Отмена"
+      title="Approve account"
+      ok="Approve"
+      cancel="Cancel"
       onClose={onClose}
       onSubmit={async () => {
         await approve.mutateAsync({ user, role });
-        toast(`${user.name}: аккаунт подтверждён`);
+        toast(`${user.name}: account approved`);
       }}
     >
       <Who user={user} />
@@ -47,13 +47,13 @@ function RolesDialog({ user, onClose }: Omit<UserDialogProps, 'kind'>) {
   const [role, pick] = useState<PickableRole>(workingRole(user.roles));
   return (
     <Dialog
-      title="Роль пользователя"
-      ok="Сохранить"
-      cancel="Отмена"
+      title="User role"
+      ok="Save"
+      cancel="Cancel"
       onClose={onClose}
       onSubmit={async () => {
         await setRole.mutateAsync({ user, role });
-        toast('Роль сохранена');
+        toast('Role saved');
       }}
     >
       <Who user={user} />
@@ -67,17 +67,17 @@ function BlockDialog({ user, onClose }: Omit<UserDialogProps, 'kind'>) {
   const block = useBlockUser();
   return (
     <Dialog
-      title="Заблокировать пользователя?"
-      ok="Заблокировать"
-      cancel="Отмена"
+      title="Block this user?"
+      ok="Block"
+      cancel="Cancel"
       danger
       onClose={onClose}
       onSubmit={async () => {
         await block.mutateAsync({ user });
-        toast(`${user.name} заблокирован`);
+        toast(`${user.name} is blocked`);
       }}
     >
-      <p>{user.name} не сможет войти. Разблокировать из приложения пока нельзя.</p>
+      <p>{user.name} won’t be able to sign in. Unblocking from the app isn’t possible yet.</p>
     </Dialog>
   );
 }

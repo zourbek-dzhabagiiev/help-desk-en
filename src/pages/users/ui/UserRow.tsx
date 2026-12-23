@@ -5,16 +5,16 @@ import { visibleRoles } from '@/entities/user';
 import type { UserAction } from '../model/actions';
 
 const STATUS_TAG = {
-  active: { cls: 'tag ok', text: 'Активен' },
-  pending_approval: { cls: 'tag warn', text: 'Ждёт подтверждения' },
-  blocked: { cls: 'tag bad', text: 'Заблокирован' },
+  active: { cls: 'tag ok', text: 'Active' },
+  pending_approval: { cls: 'tag warn', text: 'Pending approval' },
+  blocked: { cls: 'tag bad', text: 'Blocked' },
 } as const;
 
 interface UserRowProps {
   user: User;
   isMe: boolean;
   tickets: number;
-  /* null — столбца действий нет (не администратор) */
+  /* null means no actions column (not an administrator) */
   actions: UserAction[] | null;
   onAction: (action: UserAction) => void;
 }
@@ -27,20 +27,20 @@ function RowActions({
   if (actions?.includes('approve'))
     return (
       <button type="button" className="btn sm pri" onClick={() => onAction('approve')}>
-        Подтвердить
+        Approve
         <span className="sr-only"> {user.name}</span>
       </button>
     );
   if (user.status === 'blocked' && actions)
-    return <span className="small muted">Разблокировка недоступна</span>;
+    return <span className="small muted">Unblocking isn’t available</span>;
   if (!actions?.length) return null;
   return (
     <>
       <button type="button" className="btn sm" onClick={() => onAction('roles')}>
-        Роли<span className="sr-only"> {user.name}</span>
+        Roles<span className="sr-only"> {user.name}</span>
       </button>{' '}
       <button type="button" className="btn sm danger" onClick={() => onAction('block')}>
-        Заблокировать<span className="sr-only"> {user.name}</span>
+        Block<span className="sr-only"> {user.name}</span>
       </button>
     </>
   );
@@ -56,7 +56,7 @@ export function UserRow({ user, isMe, tickets, actions, onAction }: UserRowProps
           <span className="d-grid">
             <b>
               {user.name}
-              {isMe && <span className="muted"> (вы)</span>}
+              {isMe && <span className="muted"> (you)</span>}
             </b>
             <span className="muted">{user.email}</span>
           </span>

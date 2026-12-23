@@ -17,15 +17,15 @@ export function UsersTable({ users, me, isAdmin, ticketCounts, onAction }: Users
       <table className="tbl cards">
         <thead>
           <tr>
-            <th scope="col">Пользователь</th>
-            <th scope="col">Роли</th>
-            <th scope="col">Статус</th>
+            <th scope="col">User</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Status</th>
             <th scope="col" className="hide-m">
-              Заявок
+              Tickets
             </th>
             {isAdmin && (
               <th scope="col">
-                <span className="sr-only">Действия</span>
+                <span className="sr-only">Actions</span>
               </th>
             )}
           </tr>
