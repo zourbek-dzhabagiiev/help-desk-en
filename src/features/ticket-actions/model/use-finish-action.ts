@@ -3,8 +3,8 @@ import { useToast } from '@/shared/ui';
 import { canSee, type Ticket } from '@/entities/ticket';
 import { useSession } from '@/shared/auth';
 
-/* После успешного действия: тост и, если заявка ушла из видимости (исполнитель вернул её
-   администратору), возврат со страницы заявки к списку. В самом списке остаёмся на месте. */
+/* After a successful action: show a toast and, if the ticket is no longer visible to the user
+   (a technician returned it), leave the ticket page for the list. In the list itself, stay put. */
 export function useFinishAction(): (message: string, fresh: Ticket) => void {
   const toast = useToast();
   const navigate = useNavigate();

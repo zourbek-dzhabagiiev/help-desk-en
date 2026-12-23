@@ -4,7 +4,7 @@ import type { ExecMove } from '@/shared/config';
 import { type Ticket, useStartTicket } from '@/entities/ticket';
 import type { PendingMove } from '../ui/ExecMoveDialog';
 
-/* «В работе» выполняется сразу, «Готово» и «Отмена» сначала открывают диалог */
+/* “In progress” applies right away, “Done” and “Cancel” open a dialog first */
 export function useExecMoves() {
   const toast = useToast();
   const start = useStartTicket();
@@ -18,7 +18,7 @@ export function useExecMoves() {
     start.mutate(
       { id: ticket.id },
       {
-        onSuccess: () => toast('Заявка в работе'),
+        onSuccess: () => toast('Ticket is in progress'),
         onError: error => {
           const text = dialogErrorText(error);
           if (text) toast(text);

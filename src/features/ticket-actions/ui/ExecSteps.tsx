@@ -6,21 +6,21 @@ import type { Me } from '@/shared/auth';
 interface ExecStepsProps {
   ticket: Ticket;
   me: Me;
-  /* Идёт запрос: пока он не закончился, нажимать нечего */
+  /* A request is in flight: nothing is clickable until it finishes */
   busy: boolean;
-  /* В карточке кнопки крупные, в таблице — компактные */
+  /* Large buttons on the ticket page, compact ones in the table */
   compact?: boolean;
   onMove: (ticket: Ticket, move: ExecMove) => void;
 }
 
-/* Кнопки-прямоугольники исполнителя: Новая → В работе → Готово и Отмена.
-   Нажимается только то, что правила разрешают из текущего статуса */
+/* The technician’s step buttons: New → In progress → Done, plus Cancel.
+   Only the moves allowed from the current status are clickable */
 export function ExecSteps({ ticket, me, busy, compact = true, onMove }: ExecStepsProps) {
   return (
     <div
       className={compact ? 'xsteps sm' : 'xsteps'}
       role="group"
-      aria-label={`Статус заявки ${ticket.number}`}
+      aria-label={`Status of ticket ${ticket.number}`}
     >
       {EXEC_STEPS.map(step => {
         const current = (step.of as readonly Status[]).includes(ticket.status);

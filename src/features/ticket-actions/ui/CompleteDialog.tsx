@@ -7,12 +7,13 @@ import { useFinishAction } from '../model/use-finish-action';
 
 interface CompleteDialogProps {
   ticket: Ticket;
-  /* Исполнитель отмечает «Готово», администратор — «Завершить работы» */
+  /* A technician marks the ticket “Done”, an administrator uses “Complete work” */
   byExecutor: boolean;
   onClose: () => void;
 }
 
-const EMPTY = 'Опишите, что сделано — заявитель увидит это при приёмке';
+const EMPTY = 'Describe the work done so the requester can review it';
+const AWAITING = 'Done! Waiting for the requester to accept the work';
 
 export function CompleteDialog({ ticket, byExecutor, onClose }: CompleteDialogProps) {
   const toast = useToast();
@@ -30,30 +31,30 @@ export function CompleteDialog({ ticket, byExecutor, onClose }: CompleteDialogPr
       files: photos.picked.map(({ file }) => ({ file, name: file.name })),
     });
     if (failed.length) {
-      toast(`Работы отмечены, но не все фото загрузились: ${failed.join(' ')}`);
+      toast(`Work is marked as done, but some photos didn’t upload: ${failed.join(' ')}`);
       return;
     }
-    finish(byExecutor ? 'Готово! Ждём подтверждения заявителя' : 'Работы завершены', fresh);
+    finish(byExecutor ? AWAITING : 'Work completed', fresh);
   };
 
   return (
     <Dialog
-      title={byExecutor ? 'Готово' : 'Завершить работы'}
-      ok={byExecutor ? 'Отметить «Готово»' : 'Завершить'}
+      title={byExecutor ? 'Done' : 'Complete work'}
+      ok={byExecutor ? 'Mark as done' : 'Complete'}
       okIcon="check"
-      cancel="Отмена"
+      cancel="Cancel"
       onSubmit={submit}
       onClose={onClose}
     >
       <TicketLine ticket={ticket} />
-      <Field label={byExecutor ? 'Комментарий: что сделано' : 'Что сделано'}>
+      <Field label={byExecutor ? 'Comment: work done' : 'Work done'}>
         {control => (
           <textarea
             {...control}
             className="inp"
             rows={3}
             maxLength={2000}
-            placeholder="Например: заменил картридж смесителя, протечки нет"
+            placeholder="For example: replaced the faucet cartridge, no more leaks"
             value={text}
             onChange={e => setText(e.target.value)}
           />

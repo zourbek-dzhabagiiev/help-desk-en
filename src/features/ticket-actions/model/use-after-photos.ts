@@ -3,14 +3,14 @@ import { previewKind, selectFiles } from '@/entities/ticket';
 
 export interface PickedPhoto {
   file: File;
-  /* Адрес для миниатюры; у не-изображений его нет */
+  /* Thumbnail URL; non-images have none */
   url: string | null;
 }
 
 const revoke = (list: readonly PickedPhoto[]) =>
   list.forEach(p => p.url && URL.revokeObjectURL(p.url));
 
-/* Выбор фото «после»: каждый новый выбор заменяет прежний; адреса миниатюр освобождаются */
+/* Picking after photos: each pick replaces the previous one and revokes its thumbnail URLs */
 export function useAfterPhotos(existing: number) {
   const [picked, setPicked] = useState<PickedPhoto[]>([]);
   const [problems, setProblems] = useState<string[]>([]);

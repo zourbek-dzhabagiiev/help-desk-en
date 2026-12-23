@@ -12,7 +12,7 @@ interface ExecMoveDialogProps extends PendingMove {
   onClose: () => void;
 }
 
-/* «Готово» просит комментарий и фото «после», «Отмена» — причину */
+/* “Done” asks for a comment and after photos, “Cancel” asks for a reason */
 export function ExecMoveDialog({ ticket, move, onClose }: ExecMoveDialogProps) {
   return move === 'complete' ? (
     <CompleteDialog ticket={ticket} byExecutor onClose={onClose} />

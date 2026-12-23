@@ -11,10 +11,10 @@ interface AfterPhotosProps {
 export function AfterPhotos({ picked, problems, onPick }: AfterPhotosProps) {
   return (
     <div className="field">
-      <span className="flabel">Фото «после» — по желанию</span>
+      <span className="flabel">After photos (optional)</span>
       <label className="drop">
         <Icon name="camera" />
-        <span>Добавить фото результата</span>
+        <span>Add photos of the result</span>
         <input
           type="file"
           accept={ACCEPT}
