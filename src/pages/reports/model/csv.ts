@@ -1,5 +1,5 @@
 /* Export file name: the UTC date */
-export const csvFileName = (now: Date): string => `zayavki-${now.toISOString().slice(0, 10)}.csv`;
+export const csvFileName = (now: Date): string => `tickets-${now.toISOString().slice(0, 10)}.csv`;
 
 const REVOKE_DELAY_MS = 30_000;
 
