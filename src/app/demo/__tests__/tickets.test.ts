@@ -51,7 +51,7 @@ describe('демо-API: видимость', () => {
   it('заявитель видит службу без имени и id', async () => {
     const { applicant, assigned } = await setup();
     const t = await applicant.ticket((await assigned()).id);
-    expect(t.assignee).toEqual({ full_name: 'Исполнитель', role_codes: ['executor'] });
+    expect(t.assignee).toEqual({ full_name: 'Technician', role_codes: ['executor'] });
   });
 });
 

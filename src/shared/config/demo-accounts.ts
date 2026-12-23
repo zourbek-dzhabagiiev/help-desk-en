@@ -1,7 +1,7 @@
 export const DEMO_PASSWORD = 'Demo2026!';
 
 export const DEMO_ACCOUNTS = [
-  { email: 'hadi@campus.ru', name: 'Хади Хамхоева', role: 'Заявитель' },
-  { email: 'bers@campus.ru', name: 'Берс Барахоев', role: 'Исполнитель' },
-  { email: 'jabrail@campus.ru', name: 'Джабраил Темурзиев', role: 'Администратор' },
+  { email: 'hannah@campus.example', name: 'Hannah Brooks', role: 'Requester' },
+  { email: 'ben@campus.example', name: 'Ben Carter', role: 'Technician' },
+  { email: 'james@campus.example', name: 'James Walker', role: 'Administrator' },
 ] as const;

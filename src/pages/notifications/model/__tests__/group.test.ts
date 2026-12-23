@@ -67,7 +67,7 @@ describe('тексты уведомлений', () => {
   });
 
   it('у назначения без заголовка берётся название типа', () => {
-    expect(notificationText({ title: '', type: 'ticket_assigned' })).toBe('Назначен исполнитель');
+    expect(notificationText({ title: '', type: 'ticket_assigned' })).toBe('Technician assigned');
   });
 
   it('значок неизвестного типа — колокольчик', () => {

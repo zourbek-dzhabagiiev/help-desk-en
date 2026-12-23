@@ -1,10 +1,10 @@
 export const ROLES = {
-  employee: 'Заявитель',
-  executor: 'Исполнитель',
-  dispatcher: 'Диспетчер',
-  manager: 'Руководитель',
-  admin: 'Администратор',
-  guest: 'Гость',
+  employee: 'Requester',
+  executor: 'Technician',
+  dispatcher: 'Dispatcher',
+  manager: 'Manager',
+  admin: 'Administrator',
+  guest: 'Guest',
 } as const;
 
 export type Role = keyof typeof ROLES;

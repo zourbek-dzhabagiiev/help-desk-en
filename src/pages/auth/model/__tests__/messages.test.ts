@@ -42,6 +42,6 @@ describe('ошибка регистрации', () => {
 describe('приветствие', () => {
   it('имя и роль', () => {
     const me = { name: 'Берс Барахоев', roles: ['executor'] } as unknown as Me;
-    expect(welcomeText(me)).toBe('Здравствуйте, Берс! Вы вошли как исполнитель.');
+    expect(welcomeText(me)).toBe('Здравствуйте, Берс! Вы вошли как technician.');
   });
 });

@@ -1,11 +1,11 @@
 export const STATUS = {
-  new: 'Новая',
-  assigned: 'Назначена',
-  in_progress: 'В работе',
-  done: 'Выполнена',
-  reopened: 'Переоткрыта',
-  closed: 'Закрыта',
-  cancelled: 'Отменена',
+  new: 'New',
+  assigned: 'Assigned',
+  in_progress: 'In progress',
+  done: 'Completed',
+  reopened: 'Reopened',
+  closed: 'Closed',
+  cancelled: 'Canceled',
 } as const;
 
 export type Status = keyof typeof STATUS;

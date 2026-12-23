@@ -82,6 +82,6 @@ describe('помещения и этажи', () => {
   it('счётчик корпуса и подпись помещения', () => {
     const list = [makeTicket({ location: 1 }), makeTicket({ id: 2, location: 4 })];
     expect(countInBuilding(LOCS, list, 'A')).toBe(1);
-    expect(locLabel(L2)).toBe('Корпус А, 2 этаж');
+    expect(locLabel(L2)).toBe('Building A, 2 этаж');
   });
 });

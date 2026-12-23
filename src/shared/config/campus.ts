@@ -1,13 +1,13 @@
 export const ZONES = {
-  cluster: { l: 'Учебный кластер', i: 'monitor' },
-  game: { l: 'Игровая', i: 'gamepad-2' },
-  kitchen: { l: 'Кухня', i: 'coffee' },
-  meeting: { l: 'Переговорная', i: 'message-square' },
-  wc: { l: 'Санузел', i: 'bath' },
-  tech: { l: 'Техническое', i: 'wrench' },
+  cluster: { l: 'Computer cluster', i: 'monitor' },
+  game: { l: 'Game room', i: 'gamepad-2' },
+  kitchen: { l: 'Kitchen', i: 'coffee' },
+  meeting: { l: 'Meeting room', i: 'message-square' },
+  wc: { l: 'Restroom', i: 'bath' },
+  tech: { l: 'Utility', i: 'wrench' },
 } as const;
 
-export const BUILDINGS = { A: 'Корпус А', B: 'Корпус Б' } as const;
+export const BUILDINGS = { A: 'Building A', B: 'Building B' } as const;
 
 export type Zone = keyof typeof ZONES;
 export type Building = keyof typeof BUILDINGS;

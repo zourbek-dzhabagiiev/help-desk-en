@@ -35,14 +35,14 @@ describe('журнал', () => {
   it('смена статуса показывает названия, старое зачёркнуто', () => {
     const e = one({ action: 'status_changed', old: 'new', new: 'assigned' });
     expect(e?.change).toEqual([
-      { kind: 'old', text: 'Новая' },
+      { kind: 'old', text: 'New' },
       { kind: 'text', text: ' → ' },
-      { kind: 'new', text: 'Назначена' },
+      { kind: 'new', text: 'Assigned' },
     ]);
   });
   it('первый статус без стрелки', () => {
     expect(one({ action: 'status_changed', new: 'new' })?.change).toEqual([
-      { kind: 'new', text: 'Новая' },
+      { kind: 'new', text: 'New' },
     ]);
   });
   it('исполнитель назначен или снят', () => {

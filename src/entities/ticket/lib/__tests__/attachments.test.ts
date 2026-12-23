@@ -30,7 +30,7 @@ describe('группы файлов', () => {
       ['before', [2]],
       ['extra', [1, 3]],
     ]);
-    expect(groups[0]?.label).toBe('Фото «до»');
+    expect(groups[0]?.label).toBe('Before photos');
   });
   it('без файлов групп нет', () => expect(groupAttachments([])).toEqual([]));
 });
