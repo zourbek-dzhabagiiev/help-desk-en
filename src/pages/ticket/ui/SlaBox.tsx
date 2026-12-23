@@ -9,7 +9,7 @@ export function SlaBox({ label, part }: SlaBoxView) {
         {part.due && (
           <>
             {' '}
-            · до <span className="num">{when(part.due)}</span>
+            · due <span className="num">{when(part.due)}</span>
           </>
         )}
       </span>

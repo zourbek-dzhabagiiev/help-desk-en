@@ -9,7 +9,7 @@ interface StepsListProps {
 
 export function StepsList({ steps, status }: StepsListProps) {
   return (
-    <ol className={status === 'cancelled' ? 'steps cancel' : 'steps'} aria-label="Этапы">
+    <ol className={status === 'cancelled' ? 'steps cancel' : 'steps'} aria-label="Stages">
       {steps.map(step => (
         <li
           key={step.status}

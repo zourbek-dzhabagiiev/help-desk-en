@@ -1,27 +1,27 @@
 import { Icon, Page, StatePanel } from '@/shared/ui';
 
-const CRUMBS = [{ label: 'Заявки', to: '/tickets' }, { label: 'Заявка' }];
+const CRUMBS = [{ label: 'Tickets', to: '/tickets' }, { label: 'Ticket' }];
 
 export function TicketLoading() {
   return (
-    <Page title="Заявка" crumbs={CRUMBS}>
-      <StatePanel icon="clock" title="Загружаем заявку…" text="Это займёт пару секунд." />
+    <Page title="Ticket" crumbs={CRUMBS}>
+      <StatePanel icon="clock" title="Loading the ticket…" text="This will take a few seconds." />
     </Page>
   );
 }
 
 export function TicketLoadError({ onRetry }: { onRetry: () => void }) {
   return (
-    <Page title="Заявка" crumbs={CRUMBS}>
+    <Page title="Ticket" crumbs={CRUMBS}>
       <StatePanel
         icon="circle-alert"
-        title="Не получилось загрузить заявку"
-        text="Проверьте связь и попробуйте ещё раз."
+        title="Couldn’t load the ticket"
+        text="Check your connection and try again."
         alert
       >
         <button type="button" className="btn pri" onClick={onRetry}>
           <Icon name="refresh-cw" />
-          Повторить
+          Retry
         </button>
       </StatePanel>
     </Page>

@@ -8,7 +8,7 @@ interface LinkKindFieldProps {
 
 export function LinkKindField({ value, onChange }: LinkKindFieldProps) {
   return (
-    <Field label="Тип связи">
+    <Field label="Link type">
       {control => (
         <select
           {...control}

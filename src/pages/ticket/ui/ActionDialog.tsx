@@ -14,7 +14,7 @@ interface ActionDialogProps {
   onClose: () => void;
 }
 
-/* Диалог выбранного действия. «Взять в работу» диалога не открывает */
+/* The dialog of the selected action. “Start work” opens none */
 export function ActionDialog({ action, ticket, me, refs, onClose }: ActionDialogProps) {
   switch (action) {
     case 'assign':

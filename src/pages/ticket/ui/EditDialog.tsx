@@ -25,18 +25,11 @@ export function EditDialog({ ticket, me, refs, onClose }: EditDialogProps) {
     if (problem) throw new Error(problem);
     const patch = editPatch(ticket, form, withPriority);
     if (Object.keys(patch).length === 0) return;
-    finish('Изменения сохранены', await edit.mutateAsync({ id: ticket.id, patch }));
+    finish('Changes saved', await edit.mutateAsync({ id: ticket.id, patch }));
   };
 
   return (
-    <Dialog
-      title="Изменить заявку"
-      ok="Сохранить"
-      cancel="Отмена"
-      wide
-      onSubmit={submit}
-      onClose={onClose}
-    >
+    <Dialog title="Edit ticket" ok="Save" cancel="Cancel" wide onSubmit={submit} onClose={onClose}>
       <EditFields
         ticket={ticket}
         refs={refs}
@@ -45,8 +38,8 @@ export function EditDialog({ ticket, me, refs, onClose }: EditDialogProps) {
         onChange={patch => setForm(prev => ({ ...prev, ...patch }))}
       />
       <p className="hint">
-        <Icon name="info" size="s" /> Смена срочности или категории пересчитает сроки. Все изменения
-        попадут в журнал.
+        <Icon name="info" size="s" /> Changing the priority or category recalculates the deadlines.
+        All changes go into the history.
       </p>
     </Dialog>
   );

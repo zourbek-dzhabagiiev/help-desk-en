@@ -7,7 +7,7 @@ import { useSendComment } from '../model/use-send-comment';
 
 interface ComposerProps {
   ticket: Ticket;
-  /* Служебный комментарий доступен сотрудникам */
+  /* Internal comments are available to staff */
   staff: boolean;
 }
 
@@ -23,15 +23,15 @@ function ComposerFooter({ staff, internal, pending }: ComposerFooterProps) {
       {staff && (
         <label className="switch">
           <input ref={internal} type="checkbox" />
-          Служебный — заявитель не увидит
+          Internal: the requester won’t see it
         </label>
       )}
       <span className="hint hide-m">
         <kbd>Ctrl</kbd>+<kbd>Enter</kbd>
       </span>
-      <BusyButton type="submit" className="btn pri sm" busy={pending} busyLabel="Отправляем…">
+      <BusyButton type="submit" className="btn pri sm" busy={pending} busyLabel="Sending…">
         <Icon name="send" size="s" />
-        Отправить
+        Send
       </BusyButton>
     </div>
   );
@@ -65,14 +65,14 @@ export function Composer({ ticket, staff }: ComposerProps) {
   return (
     <form className="composer mt-14" onSubmit={e => void submit(e)}>
       <label htmlFor="ctext" className="sr-only">
-        Комментарий
+        Comment
       </label>
       <textarea
         id="ctext"
         ref={field}
         rows={2}
         maxLength={4000}
-        placeholder="Написать комментарий"
+        placeholder="Write a comment"
         value={text}
         onChange={e => setText(e.target.value)}
         onKeyDown={onKeyDown}

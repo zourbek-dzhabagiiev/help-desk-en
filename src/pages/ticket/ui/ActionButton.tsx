@@ -4,12 +4,12 @@ import type { TicketAction } from '@/entities/ticket';
 interface ActionButtonProps {
   action: TicketAction;
   busy: boolean;
-  /* Пока выполняется другое действие, остальные кнопки заблокированы */
+  /* While another action is running, the other buttons are disabled */
   disabled: boolean;
   onRun: () => void;
 }
 
-/* data-a нужен стилям: на телефоне эти кнопки в шапке скрыты, их заменяет нижняя панель */
+/* data-a is for styles: on a phone these header buttons are hidden and the bottom bar replaces them */
 export function ActionButton({ action, busy, disabled, onRun }: ActionButtonProps) {
   return (
     <BusyButton

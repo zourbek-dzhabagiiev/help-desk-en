@@ -1,8 +1,8 @@
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
-/* Нижняя панель главных действий на телефоне (на компьютере CSS её скрывает).
-   Основной области нужен отступ снизу: класс на неё ставим вручную, потому что она живёт в Shell. */
+/* The bottom bar with primary actions on a phone (CSS hides it on desktop).
+   The main area needs bottom padding: we set a class on it by hand, since it lives in Shell. */
 export function MobileBar({ children }: { children: ReactNode }) {
   useEffect(() => {
     const page = document.getElementById('page');

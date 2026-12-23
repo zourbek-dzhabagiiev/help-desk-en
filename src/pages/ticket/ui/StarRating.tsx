@@ -7,11 +7,11 @@ interface StarRatingProps {
   onChange: (value: number) => void;
 }
 
-/* Оценка от 1 до 5: набор радиокнопок, стили показывают закрашенные звёзды */
+/* A rating from 1 to 5: a set of radio buttons, styles show filled stars */
 export function StarRating({ value, onChange }: StarRatingProps) {
   return (
     <fieldset>
-      <legend className="flabel">Как исполнитель справился?</legend>
+      <legend className="flabel">How did the technician do?</legend>
       <div className="stars">
         {STARS.map(i => (
           <label key={i}>
@@ -22,7 +22,7 @@ export function StarRating({ value, onChange }: StarRatingProps) {
               checked={value === i}
               onChange={() => onChange(i)}
             />
-            <span className="sr-only">{i} из 5</span>
+            <span className="sr-only">{i} out of 5</span>
             <Icon name="star" />
           </label>
         ))}

@@ -12,30 +12,30 @@ export function LinkDialog({ ticket, onClose }: { ticket: Ticket; onClose: () =>
   const [kind, setKind] = useState<LinkKind>('related');
 
   const submit = async () => {
-    if (!number.trim()) throw new Error('Введите номер заявки');
+    if (!number.trim()) throw new Error('Enter a ticket number');
     const found = await link.mutateAsync({
       id: ticket.id,
       number: ticketNumberQuery(number, new Date().getFullYear()),
       kind,
     });
-    toast(`Связь с ${found} добавлена`);
+    toast(`Link to ${found} added`);
   };
 
   return (
     <Dialog
-      title="Связать с другой заявкой"
-      ok="Связать"
+      title="Link to another ticket"
+      ok="Link"
       okIcon="link"
-      cancel="Отмена"
+      cancel="Cancel"
       onSubmit={submit}
       onClose={onClose}
     >
-      <Field label="Номер заявки">
+      <Field label="Ticket number">
         {control => (
           <input
             {...control}
             className="inp num"
-            placeholder="Например: 2026-00012"
+            placeholder="For example: 2026-00012"
             autoComplete="off"
             value={number}
             onChange={e => setNumber(e.target.value)}

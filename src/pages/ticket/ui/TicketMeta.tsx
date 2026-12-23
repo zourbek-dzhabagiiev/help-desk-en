@@ -19,7 +19,7 @@ interface TicketMetaProps {
   refs: Refs;
 }
 
-/* Строка чипов под заголовком: статус, срочность (не для заявителя), категория, переоткрытия, место */
+/* The row of chips under the heading: status, priority (not for the requester), category, reopens, location */
 export function TicketMeta({ ticket: t, me, refs }: TicketMetaProps) {
   const place = refs.locations.find(l => l.id === t.location)?.name ?? t.location_name;
   const catStyle = {
@@ -36,7 +36,7 @@ export function TicketMeta({ ticket: t, me, refs }: TicketMetaProps) {
       {t.reopen_count > 0 && (
         <span className="tag warn">
           <Icon name="rotate-ccw" size="s" />
-          Переоткрыта {t.reopen_count} {plural(t.reopen_count, 'раз', 'раза', 'раз')}
+          Reopened {t.reopen_count} {plural(t.reopen_count, 'time', 'times', 'times')}
         </span>
       )}
       <span className="tag">

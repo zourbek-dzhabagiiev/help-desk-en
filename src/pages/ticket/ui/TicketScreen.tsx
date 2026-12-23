@@ -7,15 +7,15 @@ import { useSession } from '@/shared/auth';
 import { TicketLoadError, TicketLoading } from './TicketStates';
 import { TicketView } from './TicketView';
 
-const NOT_FOUND_TEXT = 'Заявки с таким номером нет. Возможно, ссылка устарела.';
+const NOT_FOUND_TEXT = 'There’s no ticket with that number. The link may be out of date.';
 const FORBIDDEN_TEXT =
-  'Эта заявка видна только заявителю, исполнителю и службе кампуса. Если она ваша, войдите под своим аккаунтом.';
+  'Only the requester, the technician and Campus services can see this ticket. If it’s yours, sign in with your account.';
 
 function Forbidden403() {
-  return <Forbidden title="У вас нет доступа к этой заявке" text={FORBIDDEN_TEXT} />;
+  return <Forbidden title="You don’t have access to this ticket" text={FORBIDDEN_TEXT} />;
 }
 
-/* Маршрут /t/:id: загрузка, ошибка, «не найдена» и «нет доступа», затем сама карточка */
+/* The /t/:id route: loading, error, “not found” and “access denied”, then the card itself */
 export function TicketScreen() {
   const { me } = useSession();
   const id = parseTicketId(useParams().id);

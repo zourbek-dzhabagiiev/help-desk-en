@@ -14,11 +14,11 @@ interface EditFieldsProps {
 
 const PRIORITIES = Object.entries(PRIORITY) as [Priority, (typeof PRIORITY)[Priority]][];
 
-/* Поля формы изменения заявки */
+/* Fields of the ticket edit form */
 export function EditFields({ ticket, refs, form, withPriority, onChange }: EditFieldsProps) {
   return (
     <div className="fgrid">
-      <Field label="Тема" className="full">
+      <Field label="Subject" className="full">
         {c => (
           <input
             {...c}
@@ -29,7 +29,7 @@ export function EditFields({ ticket, refs, form, withPriority, onChange }: EditF
           />
         )}
       </Field>
-      <Field label="Описание" className="full">
+      <Field label="Description" className="full">
         {c => (
           <textarea
             {...c}
@@ -41,7 +41,7 @@ export function EditFields({ ticket, refs, form, withPriority, onChange }: EditF
         )}
       </Field>
       {withPriority && (
-        <Field label="Срочность">
+        <Field label="Priority">
           {c => (
             <select
               {...c}
@@ -51,7 +51,7 @@ export function EditFields({ ticket, refs, form, withPriority, onChange }: EditF
             >
               {PRIORITIES.map(([key, p]) => (
                 <option key={key} value={key}>
-                  {p.l} — реакция {p.sla[0]} ч, выполнение {p.sla[1]} ч
+                  {p.l}: response {p.sla[0]}h, resolution {p.sla[1]}h
                 </option>
               ))}
             </select>

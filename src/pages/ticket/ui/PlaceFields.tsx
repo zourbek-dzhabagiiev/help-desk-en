@@ -12,7 +12,7 @@ interface PlaceFieldsProps {
 
 function CategoryField({ ticket, refs, form, onChange }: PlaceFieldsProps) {
   return (
-    <Field label="Категория">
+    <Field label="Category">
       {c => (
         <select
           {...c}
@@ -20,10 +20,10 @@ function CategoryField({ ticket, refs, form, onChange }: PlaceFieldsProps) {
           value={form.category}
           onChange={e => onChange({ category: Number(e.target.value) })}
         >
-          <option value={-1}>Другое (без категории)</option>
+          <option value={-1}>Other (no category)</option>
           {categoryGroups(refs.categories, ticket).map(({ root, children }) => (
             <optgroup key={root.id} label={root.name}>
-              <option value={root.id}>{root.name} — в целом</option>
+              <option value={root.id}>{root.name} (general)</option>
               {children.map(child => (
                 <option key={child.id} value={child.id}>
                   {child.name}
@@ -39,7 +39,7 @@ function CategoryField({ ticket, refs, form, onChange }: PlaceFieldsProps) {
 
 function LocationField({ ticket, refs, form, onChange }: PlaceFieldsProps) {
   return (
-    <Field label="Помещение">
+    <Field label="Room">
       {c => (
         <select
           {...c}
@@ -51,7 +51,7 @@ function LocationField({ ticket, refs, form, onChange }: PlaceFieldsProps) {
             <optgroup key={group.building} label={group.label}>
               {group.items.map(l => (
                 <option key={l.id} value={l.id}>
-                  {l.name}, {l.floor} этаж
+                  {l.name}, Floor {l.floor}
                 </option>
               ))}
             </optgroup>
@@ -62,14 +62,14 @@ function LocationField({ ticket, refs, form, onChange }: PlaceFieldsProps) {
   );
 }
 
-/* Категория, помещение и уточнение места */
+/* Category, room and location details */
 export function PlaceFields(props: PlaceFieldsProps) {
   const { form, onChange } = props;
   return (
     <>
       <CategoryField {...props} />
       <LocationField {...props} />
-      <Field label="Уточнение места">
+      <Field label="Location details">
         {c => (
           <input
             {...c}

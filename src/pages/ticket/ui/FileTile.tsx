@@ -36,7 +36,7 @@ export function FileTile({ file, author }: FileTileProps) {
     <button
       type="button"
       className="file"
-      title={`Скачать ${file.name}`}
+      title={`Download ${file.name}`}
       onClick={() => void download()}
     >
       <div className="th">

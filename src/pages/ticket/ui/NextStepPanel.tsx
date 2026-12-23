@@ -17,7 +17,7 @@ interface NextStepPanelProps {
   findUser: (id: UserId | null) => User | undefined;
 }
 
-/* Главный блок карточки: что делать дальше и кто отвечает, сроки и этапы заявки */
+/* The main card block: what to do next and who is responsible, deadlines and ticket stages */
 export function NextStepPanel({ ticket: t, me, findUser }: NextStepPanelProps) {
   const sla = slaOf(t);
   const step = nextStep(t, me, findUser);

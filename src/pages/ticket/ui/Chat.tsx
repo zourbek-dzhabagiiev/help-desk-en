@@ -12,7 +12,9 @@ interface ChatProps {
 
 export function Chat({ comments, directory, meId }: ChatProps) {
   if (!comments.length) {
-    return <p className="small muted">Пока тихо. Здесь можно уточнить детали с исполнителем.</p>;
+    return (
+      <p className="small muted">Nothing here yet. You can clarify details with the technician.</p>
+    );
   }
   return (
     <div className="chat">
@@ -27,10 +29,10 @@ export function Chat({ comments, directory, meId }: ChatProps) {
             <Avatar name={author?.name} />
             <div className="bb">
               <p className="bh">
-                <b>{mine ? 'Вы' : author?.name}</b>
+                <b>{mine ? 'You' : author?.name}</b>
                 {c.internal && (
                   <span>
-                    <Icon name="lock" size="s" /> служебный, заявитель не видит
+                    <Icon name="lock" size="s" /> internal, hidden from the requester
                   </span>
                 )}
                 <span>{ago(c.at)}</span>

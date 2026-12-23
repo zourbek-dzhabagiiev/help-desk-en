@@ -15,7 +15,7 @@ type DiscussionTab = 'chat' | 'log';
 
 const ID_BASE = 'ticket-discussion';
 
-/* Вкладка хранится в адресе (?tab=log), как раньше: по ссылке открывается нужная */
+/* The tab is kept in the URL (?tab=log), as before: a link opens the right one */
 function useDiscussionTab(): [DiscussionTab, (tab: DiscussionTab) => void] {
   const [params, setParams] = useSearchParams();
   const tab: DiscussionTab = params.get('tab') === 'log' ? 'log' : 'chat';
@@ -36,23 +36,23 @@ export function DiscussionPanel({ ticket, me }: { ticket: Ticket; me: Me }) {
   const entries = useMemo(
     () =>
       journalEntries(ticket.history, staff, e =>
-        e.actor === null ? '' : (directory[String(e.actor)]?.name ?? 'Пользователь'),
+        e.actor === null ? '' : (directory[String(e.actor)]?.name ?? 'User'),
       ),
     [ticket.history, staff, directory],
   );
   const items: TabItem<DiscussionTab>[] = [
-    { id: 'chat', label: 'Обсуждение', icon: 'message-square', count: comments.length },
-    { id: 'log', label: 'Журнал', icon: 'history' },
+    { id: 'chat', label: 'Discussion', icon: 'message-square', count: comments.length },
+    { id: 'log', label: 'History', icon: 'history' },
   ];
 
   return (
-    <Panel label="Обсуждение и журнал">
+    <Panel label="Discussion and history">
       <div className="ph">
         <Tabs
           items={items}
           value={tab}
           onChange={select}
-          label="Обсуждение и журнал"
+          label="Discussion and history"
           idBase={ID_BASE}
           flip="tabs-tk"
         />
@@ -68,8 +68,8 @@ export function DiscussionPanel({ ticket, me }: { ticket: Ticket; me: Me }) {
             ) : (
               <p className="hint mt-12">
                 {isTerminal(ticket)
-                  ? 'Заявка закрыта, обсуждение только для чтения.'
-                  : 'Комментировать могут заявитель, исполнитель и диспетчер.'}
+                  ? 'The ticket is closed, the discussion is read-only.'
+                  : 'The requester, the technician and the dispatcher can comment.'}
               </p>
             )}
           </>

@@ -13,7 +13,7 @@ interface FilesPanelProps {
   me: Me;
 }
 
-/* Файлы заявки. Добавлять можно кнопкой или перетаскиванием на панель — если роль и статус позволяют */
+/* Ticket files. Add them with a button or by dropping onto the panel, if the role and status allow */
 export function FilesPanel({ ticket, me }: FilesPanelProps) {
   const directory = useDirectory();
   const kind = uploadKind(ticket, me);
@@ -29,9 +29,9 @@ export function FilesPanel({ ticket, me }: FilesPanelProps) {
       {...drop.handlers}
       title={
         <>
-          Файлы{' '}
+          Files{' '}
           <span className="count num">
-            {count} из {LIMITS.maxFilesPerTicket}
+            {count} of {LIMITS.maxFilesPerTicket}
           </span>
         </>
       }
@@ -47,8 +47,8 @@ export function FilesPanel({ ticket, me }: FilesPanelProps) {
         ) : (
           <p className="small muted">
             {kind
-              ? 'Файлов пока нет. Фото помогает исполнителю взять нужные запчасти.'
-              : 'Файлов нет.'}
+              ? 'No files yet. A photo helps the technician bring the right parts.'
+              : 'No files.'}
           </p>
         )}
         <p className="err" role="alert">

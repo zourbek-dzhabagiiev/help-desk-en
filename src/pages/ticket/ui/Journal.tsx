@@ -17,7 +17,7 @@ function Change({ parts }: { parts: readonly ChangePart[] }) {
 }
 
 export function Journal({ entries }: { entries: readonly JournalEntry[] }) {
-  if (!entries.length) return <p className="small muted">Записей пока нет.</p>;
+  if (!entries.length) return <p className="small muted">No history yet.</p>;
   return (
     <ol>
       {entries.map(e => (
@@ -39,7 +39,7 @@ export function Journal({ entries }: { entries: readonly JournalEntry[] }) {
               <Change parts={e.change} />
             </span>
           )}
-          {e.comment && <span className="ech">«{e.comment}»</span>}
+          {e.comment && <span className="ech">“{e.comment}”</span>}
           <span className="em num">{when(e.at)}</span>
         </li>
       ))}

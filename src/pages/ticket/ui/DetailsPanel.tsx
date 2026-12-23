@@ -34,8 +34,8 @@ function Person({ user, note }: { user: User | undefined; note?: string }) {
 }
 
 function AssigneeCell({ ticket, me, user }: { ticket: Ticket; me: Me; user: User | undefined }) {
-  if (ticket.assignee === null) return <span className="muted">Не назначен</span>;
-  if (isApplicant(me)) return 'Назначен';
+  if (ticket.assignee === null) return <span className="muted">Unassigned</span>;
+  if (isApplicant(me)) return 'Assigned';
   return <Person user={user} note={can.staff(me) ? user?.phone : undefined} />;
 }
 
@@ -53,25 +53,25 @@ export function DetailsPanel({ ticket: t, me, refs, findUser }: DetailsPanelProp
   const category = findCategory(refs.categories, t.category);
   const applicant = findUser(t.applicant);
   return (
-    <Panel title="Детали">
+    <Panel title="Details">
       <div className="pb">
         <dl className="dl">
-          <Row label="Где">
+          <Row label="Where">
             <b>{place?.name ?? t.location_name}</b>
             <small>{locationLabel(place)}</small>
             {isAdmin(me) && place && (
               <Link className="small" to={`/map?b=${place.building}&room=${place.id}`}>
-                Показать на карте
+                Show on map
               </Link>
             )}
           </Row>
-          <Row label="Заявитель">
+          <Row label="Requester">
             <Person user={applicant} note={can.staff(me) ? applicant?.email : undefined} />
           </Row>
-          <Row label="Исполнитель">
+          <Row label="Technician">
             <AssigneeCell ticket={t} me={me} user={findUser(t.assignee)} />
           </Row>
-          <Row label="Категория">
+          <Row label="Category">
             <span className="who">
               <CategoryBadge categories={refs.categories} id={t.category} />
               <span>
@@ -80,7 +80,7 @@ export function DetailsPanel({ ticket: t, me, refs, findUser }: DetailsPanelProp
               </span>
             </span>
           </Row>
-          <Row label="Создана">
+          <Row label="Created">
             <span className="num">{when(t.created_at)}</span>
           </Row>
         </dl>

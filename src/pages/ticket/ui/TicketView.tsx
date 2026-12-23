@@ -33,7 +33,7 @@ export function TicketView({ ticket: t, me, refs }: TicketViewProps) {
       title={t.title}
       docTitle={t.number}
       crumbs={[
-        { label: 'Заявки', to: '/tickets' },
+        { label: 'Tickets', to: '/tickets' },
         { label: t.number, num: true },
       ]}
       action={<TicketActions actions={actionsFor(t, me)} control={control} />}
@@ -47,7 +47,7 @@ export function TicketView({ ticket: t, me, refs }: TicketViewProps) {
           <FilesPanel ticket={t} me={me} />
           <DiscussionPanel ticket={t} me={me} />
         </div>
-        <aside className="stack" aria-label="Подробности">
+        <aside className="stack" aria-label="Details">
           <DetailsPanel ticket={t} me={me} refs={refs} findUser={findUser} />
           {isAdmin(me) && (
             <LinksPanel ticket={t} known={known} onLink={() => control.run('link')} />

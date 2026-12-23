@@ -11,17 +11,17 @@ export function ConfirmDialog({ ticket, onClose }: { ticket: Ticket; onClose: ()
   const [comment, setComment] = useState('');
 
   const submit = async () => {
-    if (!rating) throw new Error('Поставьте оценку от 1 до 5');
+    if (!rating) throw new Error('Rate from 1 to 5');
     const fresh = await confirm.mutateAsync({ id: ticket.id, rating, comment: comment.trim() });
-    finish('Спасибо за оценку! Заявка закрыта', fresh);
+    finish('Thanks for rating! The ticket is closed', fresh);
   };
 
   return (
     <Dialog
-      title="Принять работу"
-      ok="Закрыть заявку"
+      title="Accept work"
+      ok="Close ticket"
       okIcon="star"
-      cancel="Отмена"
+      cancel="Cancel"
       onSubmit={submit}
       onClose={onClose}
     >
@@ -30,26 +30,26 @@ export function ConfirmDialog({ ticket, onClose }: { ticket: Ticket; onClose: ()
         <div className="note ok">
           <Icon name="circle-check" />
           <span>
-            <b>Что сделано.</b> {ticket.resolution}
+            <b>Work done.</b> {ticket.resolution}
           </span>
         </div>
       )}
       <StarRating value={rating} onChange={setRating} />
-      <Field label="Комментарий — по желанию">
+      <Field label="Comment (optional)">
         {control => (
           <textarea
             {...control}
             className="inp"
             rows={2}
             maxLength={1000}
-            placeholder="Что понравилось или что улучшить"
+            placeholder="What went well or what could be better"
             value={comment}
             onChange={e => setComment(e.target.value)}
           />
         )}
       </Field>
       {ticket.reopen_count < 1 && (
-        <p className="hint">Если проблема осталась, закройте окно и нажмите «Переоткрыть».</p>
+        <p className="hint">Problem still there? Close this window and select “Reopen”.</p>
       )}
     </Dialog>
   );

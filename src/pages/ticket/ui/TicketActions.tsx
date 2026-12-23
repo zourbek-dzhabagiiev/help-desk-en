@@ -11,7 +11,7 @@ interface TicketActionsProps {
   control: TicketActionsControl;
 }
 
-/* Опасные действия отделяются от остальных чертой */
+/* Dangerous actions are separated from the rest by a line */
 function menuItems(rest: readonly TicketAction[], run: TicketActionsControl['run']): MenuEntry[] {
   return rest.flatMap<MenuEntry>((a, i) => {
     const item: MenuEntry = {
@@ -28,13 +28,13 @@ function useCopyLink(): () => void {
   const toast = useToast();
   return () => {
     navigator.clipboard.writeText(location.href).then(
-      () => toast('Ссылка скопирована'),
+      () => toast('Link copied'),
       () => toast(location.href),
     );
   };
 }
 
-/* Кнопки справа от заголовка: ссылка, главные действия и меню «Ещё» */
+/* Buttons to the right of the heading: link, primary actions and the “More” menu */
 export function TicketActions({ actions, control }: TicketActionsProps) {
   const copyLink = useCopyLink();
   const { anchor, toggle, close } = useMenuAnchor();
@@ -56,7 +56,7 @@ export function TicketActions({ actions, control }: TicketActionsProps) {
       <button
         type="button"
         className="ibtn glass"
-        aria-label="Скопировать ссылку на заявку"
+        aria-label="Copy the ticket link"
         onClick={copyLink}
       >
         <Icon name="link" />
@@ -72,7 +72,7 @@ export function TicketActions({ actions, control }: TicketActionsProps) {
           onClick={toggle}
         >
           <Icon name="ellipsis" />
-          Ещё
+          More
         </button>
       )}
       {anchor && <Menu anchor={anchor} items={menuItems(rest, control.run)} onClose={close} />}
