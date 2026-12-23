@@ -14,7 +14,7 @@ interface DescriptionStepProps {
 export function DescriptionStep({ draft, categories, errors, onChange }: DescriptionStepProps) {
   const hint =
     draft.cat === null
-      ? 'For example: the kitchen tap is dripping'
+      ? 'For example: the faucet is dripping'
       : findCategory(categories, draft.cat).name;
   return (
     <>

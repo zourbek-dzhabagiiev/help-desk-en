@@ -89,7 +89,7 @@ export function PlaceStep(props: PlaceStepProps) {
             className="inp"
             maxLength={200}
             value={draft.detail}
-            placeholder="For example: the desk by the window, the second booth"
+            placeholder="For example: desk by the window"
             onChange={e => onChange({ detail: e.target.value })}
           />
         )}
