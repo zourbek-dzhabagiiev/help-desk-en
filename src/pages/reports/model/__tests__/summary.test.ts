@@ -28,7 +28,7 @@ describe('report counters', () => {
   });
 
   it('rating and average resolution time', () => {
-    expect(rating).toMatchObject({ value: '4.5', detail: 'Avg. resolution time: 7.3 h' });
+    expect(rating).toMatchObject({ value: '4.5', detail: 'Avg. resolution time: 7.3h' });
   });
 
   it('without data SLA raises no alarm and the rating is a dash', () => {

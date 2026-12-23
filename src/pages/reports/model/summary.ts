@@ -23,7 +23,7 @@ function slaCard(key: string, label: string, b: SlaBucket): StatCardData {
 }
 
 export function summaryCards(s: ReportSummary, sla: ReportSla): StatCardData[] {
-  const hours = s.avg_resolution_hours === null ? '—' : `${decimalText(s.avg_resolution_hours)} h`;
+  const hours = s.avg_resolution_hours === null ? '—' : `${decimalText(s.avg_resolution_hours)}h`;
   return [
     {
       key: 'total',
