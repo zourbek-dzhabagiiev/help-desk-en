@@ -8,7 +8,7 @@ export interface DayGroup {
   items: AppNotification[];
 }
 
-/* Больше в ленту не выводим: старые уведомления уже не требуют реакции */
+/* The feed shows no more than this: older notifications no longer need a reaction */
 export const FEED_LIMIT = 80;
 
 export const parseFilter = (value: string | null): NotificationFilter =>
@@ -16,8 +16,8 @@ export const parseFilter = (value: string | null): NotificationFilter =>
 
 export function dayLabel(iso: string): string {
   const diff = dayDiff(iso);
-  if (diff === 0) return 'Сегодня';
-  return diff === -1 ? 'Вчера' : dateShort(iso);
+  if (diff === 0) return 'Today';
+  return diff === -1 ? 'Yesterday' : dateShort(iso);
 }
 
 export const applyFilter = (
@@ -25,7 +25,7 @@ export const applyFilter = (
   filter: NotificationFilter,
 ): AppNotification[] => (filter === 'unread' ? list.filter(n => !n.read) : [...list]);
 
-/* Уведомления идут от новых к старым; новая группа начинается там, где меняется подпись дня */
+/* Notifications go from newest to oldest; a new group starts where the day label changes */
 export function groupByDay(list: readonly AppNotification[], limit = FEED_LIMIT): DayGroup[] {
   const groups: DayGroup[] = [];
   for (const n of list.slice(0, limit)) {

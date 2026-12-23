@@ -20,13 +20,13 @@ export function NotificationsBar({
   return (
     <div className="row-flex">
       <LinkTabs
-        label="Фильтр"
+        label="Filter"
         flip="tabs-n"
         items={[
-          { to: '/notifications', label: 'Все', count: total, current: filter === 'all' },
+          { to: '/notifications', label: 'All', count: total, current: filter === 'all' },
           {
             to: '/notifications?f=unread',
-            label: 'Непрочитанные',
+            label: 'Unread',
             count: unread,
             current: filter === 'unread',
           },
@@ -36,12 +36,12 @@ export function NotificationsBar({
         {unread > 0 && (
           <button type="button" className="btn sm" disabled={readingAll} onClick={onReadAll}>
             <Icon name="check" size="s" />
-            Прочитать все
+            Mark all as read
           </button>
         )}
         <Link className="btn sm ghost" to="/profile#notify">
           <Icon name="sliders-horizontal" size="s" />
-          Настроить
+          Configure
         </Link>
       </span>
     </div>

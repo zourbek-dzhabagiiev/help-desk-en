@@ -16,12 +16,12 @@ export function NotificationsFeed({ list, filter, titleOf, onOpen }: Notificatio
     return (
       <StatePanel
         icon="bell"
-        title={filter === 'unread' ? 'Всё прочитано' : 'Уведомлений нет'}
-        text="Здесь появятся новости по вашим заявкам: назначения, комментарии, сроки."
+        title={filter === 'unread' ? 'All caught up' : 'No notifications'}
+        text="News about your tickets will show up here: assignments, comments, deadlines."
       />
     );
   return (
-    <section className="panel" aria-label="Уведомления">
+    <section className="panel" aria-label="Notifications">
       {groups.map(g => (
         <div key={g.label}>
           <h2 className="daygrp">{g.label}</h2>

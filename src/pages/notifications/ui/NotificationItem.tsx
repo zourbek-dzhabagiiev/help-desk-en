@@ -6,7 +6,7 @@ import { notificationIcon, notificationText } from '../model/copy';
 
 interface NotificationItemProps {
   notification: AppNotification;
-  /* Название заявки из списка; пока список не загрузился, подходит текст из самого уведомления */
+  /* Ticket subject from the list; until the list loads, the notification’s own text will do */
   ticketTitle: string;
   onOpen: (n: AppNotification) => void;
 }
@@ -18,9 +18,9 @@ export function NotificationItem({ notification: n, ticketTitle, onOpen }: Notif
         <Icon name={notificationIcon(n.type)} size="s" />
       </span>
       <span className="nx">
-        {!n.read && <span className="sr-only">Непрочитанное. </span>}
+        {!n.read && <span className="sr-only">Unread. </span>}
         {notificationText(n)}
-        {ticketTitle ? `: «${ticketTitle}»` : ''}
+        {ticketTitle ? `: “${ticketTitle}”` : ''}
       </span>
       {n.read ? <span /> : <span className="dot" aria-hidden="true" />}
       <span className="nm">

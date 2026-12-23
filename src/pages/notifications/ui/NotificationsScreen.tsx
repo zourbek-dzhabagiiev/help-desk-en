@@ -12,17 +12,17 @@ export function NotificationsScreen() {
 
   const failed = notifications.isError;
   return (
-    <Page title="Уведомления">
+    <Page title="Notifications">
       <StatePanel
         icon={failed ? 'circle-alert' : 'clock'}
-        title={failed ? 'Не получилось загрузить уведомления' : 'Загружаем уведомления…'}
-        text={failed ? 'Проверьте связь и попробуйте ещё раз.' : 'Это займёт пару секунд.'}
+        title={failed ? 'Couldn’t load notifications' : 'Loading notifications…'}
+        text={failed ? 'Check your connection and try again.' : 'This will take a few seconds.'}
         alert={failed}
       >
         {failed && (
           <button type="button" className="btn pri" onClick={() => void notifications.refetch()}>
             <Icon name="refresh-cw" />
-            Повторить
+            Retry
           </button>
         )}
       </StatePanel>

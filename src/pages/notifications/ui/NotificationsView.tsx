@@ -1,6 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
 import { useToast, useFailToast, Page } from '@/shared/ui';
-import { plural } from '@/shared/lib/format';
 import { type AppNotification, useMarkAllRead, useMarkRead } from '@/shared/api';
 import type { Ticket } from '@/entities/ticket';
 import { applyFilter, parseFilter } from '../model/group';
@@ -13,8 +12,8 @@ interface NotificationsViewProps {
 }
 
 function subtitle(unread: number): string {
-  if (!unread) return 'Всё прочитано';
-  return `${unread} ${plural(unread, 'непрочитанное', 'непрочитанных', 'непрочитанных')}`;
+  if (!unread) return 'All caught up';
+  return `${unread} unread`;
 }
 
 export function NotificationsView({ list, tickets }: NotificationsViewProps) {
@@ -32,12 +31,12 @@ export function NotificationsView({ list, tickets }: NotificationsViewProps) {
   };
   const readAll = () =>
     markAll.mutate(undefined, {
-      onSuccess: () => toast('Все уведомления прочитаны'),
+      onSuccess: () => toast('All notifications marked as read'),
       onError: failToast,
     });
 
   return (
-    <Page title="Уведомления" sub={subtitle(unread)}>
+    <Page title="Notifications" sub={subtitle(unread)}>
       <NotificationsBar
         total={list.length}
         unread={unread}
