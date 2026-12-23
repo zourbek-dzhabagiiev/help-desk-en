@@ -85,10 +85,15 @@ describe('dates relative to “now”', () => {
   });
 
   it('when puts today/yesterday/tomorrow and the time', () => {
-    expect(when(at(0, 9, 5))).toBe('today, 09:05');
-    expect(when(at(-1, 18, 30))).toBe('yesterday, 18:30');
-    expect(when(at(1, 7, 0))).toBe('tomorrow, 07:00');
-    expect(when(at(-5, 7, 0))).toMatch(/^\d{1,2} \S+, 07:00$/);
+    expect(when(at(0, 9, 5))).toBe('today, 9:05 AM');
+    expect(when(at(-1, 18, 30))).toBe('yesterday, 6:30 PM');
+    expect(when(at(1, 7, 0))).toBe('tomorrow, 7:00 AM');
+    expect(when(at(-5, 7, 0))).toBe('Dec 13, 7:00 AM');
+  });
+
+  it('midnight and noon are 12, not 0', () => {
+    expect(when(at(0, 0, 5))).toBe('today, 12:05 AM');
+    expect(when(at(0, 12, 0))).toBe('today, 12:00 PM');
   });
 
   it('ago', () => {
@@ -97,6 +102,6 @@ describe('dates relative to “now”', () => {
     expect(ago(back(5))).toBe('5m ago');
     expect(ago(back(59))).toBe('59m ago');
     expect(ago(back(150))).toBe('2h ago');
-    expect(ago(at(-1, 10, 0))).toBe('yesterday, 10:00');
+    expect(ago(at(-1, 10, 0))).toBe('yesterday, 10:00 AM');
   });
 });

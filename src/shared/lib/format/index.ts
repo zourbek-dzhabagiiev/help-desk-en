@@ -5,6 +5,7 @@ export {
   firstName,
   formatDuration,
   formatFileSize,
+  hm,
   initials,
   plural,
   when,

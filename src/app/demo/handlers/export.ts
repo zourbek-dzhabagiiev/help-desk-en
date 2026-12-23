@@ -1,4 +1,5 @@
 import { PRIORITY, STATUS } from '@/shared/config';
+import { hm } from '@/shared/lib/format';
 import type { DbTicket } from '../db';
 import type { Ctx } from '../http';
 import { categoryName, locationName } from '../views';
@@ -20,7 +21,7 @@ const HEADER = [
 ];
 
 const date = (iso: string | null): string =>
-  iso ? new Date(iso).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' }) : '';
+  iso ? `${new Date(iso).toLocaleDateString('en-US', { dateStyle: 'short' })} ${hm(iso)}` : '';
 
 /* A spreadsheet would run a value starting with =, +, -, or @ as a formula */
 function cell(value: string): string {

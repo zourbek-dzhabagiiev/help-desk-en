@@ -1,7 +1,5 @@
 import { MS } from '@/shared/config';
 
-const pad = (n: number): string => String(n).padStart(2, '0');
-
 const startOfDay = (d: number | string | Date): Date => {
   const x = new Date(d);
   x.setHours(0, 0, 0, 0);
@@ -13,13 +11,13 @@ export const dayDiff = (iso: string): number =>
 
 export const hm = (iso: string): string => {
   const d = new Date(iso);
-  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const h = d.getHours();
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${h % 12 || 12}:${mm} ${h < 12 ? 'AM' : 'PM'}`;
 };
 
 export const dateShort = (iso: string): string =>
-  new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' })
-    .format(new Date(iso))
-    .replace('.', '');
+  new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short' }).format(new Date(iso));
 
 const DAY_WORD: Record<number, string> = { 0: 'today', [-1]: 'yesterday', 1: 'tomorrow' };
 

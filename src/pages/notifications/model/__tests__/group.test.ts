@@ -24,7 +24,11 @@ const note = (id: number, hours: number, over: Partial<AppNotification> = {}): A
 describe('grouping by day', () => {
   it('today and yesterday are labeled with words, the rest with a date', () => {
     const groups = groupByDay([note(1, -1), note(2, -2), note(3, -20), note(4, -24 * 5)]);
-    expect(groups.map(g => g.label)).toEqual(['Today', 'Yesterday', expect.stringMatching(/дек/)]);
+    expect(groups.map(g => g.label)).toEqual([
+      'Today',
+      'Yesterday',
+      expect.stringMatching(/^Dec \d{1,2}$/),
+    ]);
     expect(groups.map(g => g.items.map(n => n.id))).toEqual([[1, 2], [3], [4]]);
   });
 

@@ -126,6 +126,7 @@ describe('demo API: reports', () => {
     const csv = await (await admin.raw('GET', '/reports/export/')).text();
     expect(csv.trim().split('\r\n')).toHaveLength((await admin.tickets()).length + 1);
     expect(csv).toContain(`"'=HYPERLINK(""x"")"`);
+    expect(csv).toMatch(/"\d{1,2}\/\d{1,2}\/\d{2} \d{1,2}:\d{2} [AP]M"/);
     const me = await admin.call<UserDto>('GET', '/auth/me/');
     expect(me.role_codes).toContain('admin');
   });
