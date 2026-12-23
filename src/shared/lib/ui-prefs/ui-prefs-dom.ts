@@ -1,12 +1,12 @@
 import { CUSTOM_PHOTO_KEY, type Background, type UiPrefs } from './ui-prefs-storage';
 
 const PHONE_QUERY = '(max-width: 760px)';
-/* На телефоне стекло плотнее: сквозь прозрачные панели на маленьком экране хуже читается текст */
+/* The glass is denser on phones: text reads worse through clear panels on a small screen */
 const PHONE_GLASS_FACTOR = 0.5;
 
 export const isPhone = (): boolean => matchMedia(PHONE_QUERY).matches;
 
-/* Слабые устройства получают облегчённую вёрстку (класс «lite»): стекло дорого размывать на каждом кадре */
+/* Weak devices get a lighter layout (the “lite” class): blurring glass on every frame is expensive */
 export function isLowPower(): boolean {
   const nav = navigator as Navigator & {
     deviceMemory?: number;
@@ -45,7 +45,7 @@ function backgroundSrc(bg: Exclude<Background, 'none'>): string {
   return `${import.meta.env.BASE_URL}assets/bg/${bg}.webp`;
 }
 
-/* Фон — картинка за приложением, вне корня React: её подставляет и убирает эта функция */
+/* The background is a picture behind the app, outside the React root: this function adds and removes it */
 export function paintBackground(bg: Background): void {
   const current = document.querySelector<HTMLImageElement>('.bg-photo');
   if (current?.dataset.bg === bg) return;
@@ -61,7 +61,7 @@ export function paintBackground(bg: Background): void {
   document.body.prepend(img);
 }
 
-/* Своя картинка заменяется на месте, даже если выбран тот же «custom» */
+/* A custom picture is replaced in place even when “custom” is selected again */
 export function resetCustomBackground(): void {
   document.querySelector('.bg-photo[data-bg="custom"]')?.remove();
 }

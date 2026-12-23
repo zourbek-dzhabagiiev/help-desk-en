@@ -5,7 +5,7 @@ import { canTransition, readMotionEnv } from './policy';
 const ENTER_MS = 1500;
 let enterTimer: ReturnType<typeof setTimeout> | undefined;
 
-/* Блоки нового экрана «поднимаются» по очереди: стили лежат за классом enter на корне приложения */
+/* Blocks of a new screen “rise” in turn: the styles sit behind the enter class on the app root */
 export function markScreenEntering(): void {
   const root = document.getElementById('root');
   if (!root) return;
@@ -14,8 +14,8 @@ export function markScreenEntering(): void {
   enterTimer = setTimeout(() => root.classList.remove('enter'), ENTER_MS);
 }
 
-/* Переходы между экранами идут через View Transitions самого роутера; мы лишь решаем, когда их просить.
-   Переходы с replace (редиректы из эффектов) не анимируем: flushSync внутри эффекта запрещён. Подмена navigate — единственное место, через которое проходят и ссылки, и программные переходы. */
+/* Screen changes use the router’s own View Transitions; we only decide when to ask for them.
+   Replace navigations (redirects from effects) aren’t animated: flushSync is forbidden inside an effect. Wrapping navigate is the one place both links and programmatic navigation pass through. */
 export function animateRouter(router: DataRouter): DataRouter {
   const navigate: DataRouter['navigate'] = router.navigate.bind(router);
   router.navigate = ((to: To | number | null, options?: Parameters<typeof navigate>[1]) => {

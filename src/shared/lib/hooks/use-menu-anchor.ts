@@ -1,6 +1,6 @@
 import { useCallback, useState, type MouseEvent } from 'react';
 
-/* Кнопка, открывающая меню: её элемент служит точкой привязки, и на неё же возвращается фокус */
+/* The button that opens a menu: its element is the anchor, and focus returns to it */
 export function useMenuAnchor() {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const toggle = useCallback((e: MouseEvent<HTMLElement>) => {

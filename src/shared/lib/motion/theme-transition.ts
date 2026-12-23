@@ -4,8 +4,8 @@ import { defaultOrigin, revealRadius, type Point } from './reveal';
 const REVEAL_MS = 650;
 const GUARD_MS = 500;
 
-/* Новая тема раскрывается кругом от точки нажатия. Без View Transitions или при выключенных
-   анимациях тема просто меняется. update вызывается ровно один раз. */
+/* The new theme unfolds in a circle from the click point. Without View Transitions or with animations
+   off, the theme just switches. update is called exactly once. */
 export function transitionTheme(origin: Point | undefined, update: () => void): void {
   if (!canTransition(readMotionEnv())) {
     update();
@@ -22,7 +22,7 @@ export function transitionTheme(origin: Point | undefined, update: () => void): 
   root.dataset.vt = 'theme';
   try {
     const transition = document.startViewTransition(apply);
-    /* Если браузер не дал кадр (скрытая панель), тему всё равно меняем */
+    /* If the browser gives no frame (hidden pane), the theme still changes */
     const guard = setTimeout(() => {
       apply();
       transition.skipTransition();
@@ -45,7 +45,7 @@ export function transitionTheme(origin: Point | undefined, update: () => void): 
           },
         ),
       )
-      .catch(() => {}); /* пропущенный переход — не ошибка */
+      .catch(() => {}); /* a skipped transition isn’t an error */
     void transition.finished
       .catch(() => {})
       .finally(() => {

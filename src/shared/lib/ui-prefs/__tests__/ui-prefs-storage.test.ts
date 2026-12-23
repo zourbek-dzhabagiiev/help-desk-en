@@ -17,20 +17,20 @@ class MemoryStorage implements Pick<Storage, 'getItem' | 'setItem'> {
 const storage = () => new MemoryStorage() as unknown as Storage;
 
 describe('parsePrefs', () => {
-  it('пустое и испорченное хранилище дают умолчания', () => {
+  it('empty and corrupted storage give defaults', () => {
     expect(parsePrefs(null)).toEqual(DEFAULT_PREFS);
     expect(parsePrefs('abc')).toEqual(DEFAULT_PREFS);
     expect(parsePrefs([])).toEqual(DEFAULT_PREFS);
   });
 
-  it('читает сохранённые значения', () => {
+  it('reads saved values', () => {
     const prefs = parsePrefs({
       theme: 'light',
       bg: 'none',
       motion: 'off',
       rail: 'off',
       transparency: 35,
-      drafts: { 12: 'текст', new: { title: 'Лампа' } },
+      drafts: { 12: 'text', new: { title: 'Lamp' } },
     });
     expect(prefs).toEqual({
       theme: 'light',
@@ -38,20 +38,20 @@ describe('parsePrefs', () => {
       motion: 'off',
       railOff: true,
       transparency: 35,
-      drafts: { 12: 'текст', new: { title: 'Лампа' } },
+      drafts: { 12: 'text', new: { title: 'Lamp' } },
     });
   });
 
-  it('«как в системе» означает «анимации включены»', () => {
+  it('“system” means animations are on', () => {
     expect(parsePrefs({ motion: 'system' }).motion).toBe('on');
   });
 
-  it('неизвестный фон заменяется на «Кабинки», свой фон остаётся', () => {
+  it('an unknown background becomes “Booths”, a custom one stays', () => {
     expect(parsePrefs({ bg: 'ocean' }).bg).toBe('booths');
     expect(parsePrefs({ bg: 'custom' }).bg).toBe('custom');
   });
 
-  it('прозрачность 0 сохраняется, нечисловая — умолчание', () => {
+  it('transparency 0 is kept, a non-number gives the default', () => {
     expect(parsePrefs({ transparency: 0 }).transparency).toBe(0);
     expect(parsePrefs({ transparency: '40' }).transparency).toBe(80);
   });
@@ -63,14 +63,14 @@ describe('savePrefs', () => {
     store = storage();
   });
 
-  it('пишет в desk-en.ui и читается обратно', () => {
+  it('writes to desk-en.ui and reads back', () => {
     const prefs = { ...DEFAULT_PREFS, theme: 'light' as const, railOff: true };
     savePrefs(store, prefs);
     expect(loadPrefs(store)).toEqual(prefs);
     expect(JSON.parse(store.getItem(UI_KEY) ?? '{}')).toMatchObject({ rail: 'off' });
   });
 
-  it('не стирает чужие ключи', () => {
+  it('doesn’t erase unknown keys', () => {
     store.setItem(UI_KEY, JSON.stringify({ foreignKey: 1 }));
     savePrefs(store, DEFAULT_PREFS);
     expect(JSON.parse(store.getItem(UI_KEY) ?? '{}')).toMatchObject({ foreignKey: 1 });
@@ -78,10 +78,10 @@ describe('savePrefs', () => {
 });
 
 describe('backgroundFromQuery', () => {
-  it('берёт встроенный фон из ?bg=', () => {
+  it('takes a built-in background from ?bg=', () => {
     expect(backgroundFromQuery('?bg=none', 'booths')).toBe('none');
   });
-  it('игнорирует неизвестное значение', () => {
+  it('ignores an unknown value', () => {
     expect(backgroundFromQuery('?bg=zzz', 'custom')).toBe('custom');
     expect(backgroundFromQuery('', 'booths')).toBe('booths');
   });

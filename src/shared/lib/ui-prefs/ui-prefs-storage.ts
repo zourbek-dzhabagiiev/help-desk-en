@@ -1,8 +1,8 @@
-/* Настройки вида живут в localStorage */
+/* View preferences live in localStorage */
 export const UI_KEY = 'desk-en.ui';
 export const CUSTOM_PHOTO_KEY = 'campus-photo-en';
 
-export const BACKGROUNDS = { booths: 'Кабинки', none: 'Без фона' } as const;
+export const BACKGROUNDS = { booths: 'Booths', none: 'No background' } as const;
 export type BuiltInBackground = keyof typeof BACKGROUNDS;
 export type Background = BuiltInBackground | 'custom';
 export type Theme = 'dark' | 'light';
@@ -16,11 +16,11 @@ export interface UiPrefs {
   theme: Theme;
   bg: Background;
   motion: Motion;
-  /* Боковое меню на компьютере свёрнуто до значков */
+  /* The desktop sidebar is collapsed to icons */
   railOff: boolean;
-  /* Прозрачность стекла, 0–100 */
+  /* Glass transparency, 0–100 */
   transparency: number;
-  /* Черновики: ключ — id заявки (комментарий) или «new» (форма создания) */
+  /* Drafts keyed by ticket id (comment) or “new” (create form) */
   drafts: Readonly<Record<string, DraftValue>>;
 }
 
@@ -52,8 +52,8 @@ function readBackground(raw: unknown): Background {
   return isBuiltInBackground(raw) || raw === 'custom' ? raw : DEFAULT_PREFS.bg;
 }
 
-/* Неверные значения заменяются умолчаниями: хранилище мог править кто угодно.
-   «motion» читается так же, как раньше: всё, кроме 'off', означает «включено». */
+/* Invalid values fall back to defaults: anyone could have edited the storage.
+   “motion” is read as before: anything but 'off' means on. */
 export function parsePrefs(raw: unknown): UiPrefs {
   if (!isRecord(raw)) return DEFAULT_PREFS;
   const t = raw.transparency;
@@ -78,18 +78,18 @@ function readStored(storage: Storage): Record<string, unknown> {
 
 export const loadPrefs = (storage: Storage): UiPrefs => parsePrefs(readStored(storage));
 
-/* Чужие ключи в desk-en.ui сохраняем как есть: их мог записать другой экран */
+/* Unknown keys in desk-en.ui are kept as is: another screen may have written them */
 export function savePrefs(storage: Storage, prefs: UiPrefs): void {
   const { railOff, ...rest } = prefs;
   const next = { ...readStored(storage), ...rest, rail: railOff ? 'off' : 'on' };
   try {
     storage.setItem(UI_KEY, JSON.stringify(next));
   } catch {
-    /* хранилище переполнено или закрыто: настройки живут до перезагрузки */
+    /* storage is full or blocked: preferences last until reload */
   }
 }
 
-/* Параметр ?bg=… в адресе временно выбирает фон (для скриншотов и проверки) */
+/* The ?bg=… address parameter picks a background temporarily (for screenshots and checks) */
 export function backgroundFromQuery(search: string, current: Background): Background {
   const bg = new URLSearchParams(search).get('bg');
   return isBuiltInBackground(bg) ? bg : current;

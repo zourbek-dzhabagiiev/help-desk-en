@@ -1,6 +1,6 @@
 import { useState, type DragEvent } from 'react';
 
-/* Перетаскивание файлов на элемент; пока выключено, события не перехватываются */
+/* Dragging files onto an element; while disabled, events aren’t intercepted */
 export function useFileDrop(enabled: boolean, onFiles: (files: File[]) => void) {
   const [over, setOver] = useState(false);
   if (!enabled) return { over: false, handlers: {} };

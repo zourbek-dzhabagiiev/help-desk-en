@@ -15,7 +15,7 @@ export interface FlipStep {
 const MIN_SHIFT = 1;
 const MIN_SCALE_CHANGE = 0.01;
 
-/* Как «вернуть» элемент из нового места на старое. null — сдвиг незаметен или есть нулевой размер */
+/* How to put an element back from its new place to the old one. null: the shift is invisible or a size is zero */
 export function flipStep(from: Box, to: Box): FlipStep | null {
   if (!from.width || !to.width || !from.height || !to.height) return null;
   const step: FlipStep = {
@@ -41,8 +41,8 @@ export function playFlip(el: HTMLElement, step: FlipStep): void {
   );
 }
 
-/* Положения только что убранных элементов: новый элемент с тем же именем стартует с них.
-   Запись живёт до конца текущего коммита React: «старое место» относится к той же перерисовке. */
+/* Positions of just-removed elements: a new element with the same name starts from them.
+   A record lives until the current React commit ends: the “old place” belongs to the same re-render. */
 const removed = new Map<string, Box>();
 
 export function rememberBox(name: string, box: Box): void {

@@ -5,7 +5,7 @@ const MAX_TARGET = 9999;
 
 const easeOutCubic = (progress: number): number => 1 - (1 - progress) ** 3;
 
-/* Число, до которого стоит «добегать»: целое от 2 до 9999. Проценты, дроби и «—» показываем как есть */
+/* A number worth counting up to: an integer from 2 to 9999. Percentages, fractions and “—” show as is */
 export function countTarget(value: number | string): number | null {
   const text = String(value).trim();
   if (!/^\d{1,4}$/.test(text)) return null;

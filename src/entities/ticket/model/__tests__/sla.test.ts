@@ -18,17 +18,17 @@ describe('slaOf', () => {
 
   it('идущий срок: «Осталось …» и тон ok', () => {
     const s = slaOf(makeTicket({ created_at: hoursFromNow(-2), due_at: hoursFromNow(22) }));
-    expect(s.exec).toMatchObject({ state: 'run', cls: 'ok', text: 'Осталось 22 ч' });
+    expect(s.exec).toMatchObject({ state: 'run', cls: 'ok', text: 'Осталось 22h' });
   });
 
   it('предупреждение, когда остался час или меньше четверти окна', () => {
     const s = slaOf(makeTicket({ created_at: hoursFromNow(-23), due_at: hoursFromNow(0.5) }));
-    expect(s.exec).toMatchObject({ state: 'run', cls: 'warn', text: 'Осталось 30 мин' });
+    expect(s.exec).toMatchObject({ state: 'run', cls: 'warn', text: 'Осталось 30m' });
   });
 
   it('просрочка', () => {
     const s = slaOf(makeTicket({ due_at: hoursFromNow(-3) }));
-    expect(s.exec).toMatchObject({ state: 'over', cls: 'bad', text: 'Просрочено на 3 ч' });
+    expect(s.exec).toMatchObject({ state: 'over', cls: 'bad', text: 'Просрочено на 3h' });
   });
 
   it('реакция засчитана вовремя и с опозданием', () => {
@@ -39,7 +39,7 @@ describe('slaOf', () => {
     });
     expect(slaOf(makeTicket({ ...base, reacted_at: hoursFromNow(-0.5) })).reaction).toMatchObject({
       state: 'missed',
-      text: 'С опозданием на 30 мин',
+      text: 'С опозданием на 30m',
     });
   });
 
@@ -69,7 +69,7 @@ describe('slaOf', () => {
       due_at: hoursFromNow(-2),
       completed_at: hoursFromNow(-1),
     });
-    expect(slaOf(late).exec).toMatchObject({ state: 'missed', text: 'С опозданием на 1 ч' });
+    expect(slaOf(late).exec).toMatchObject({ state: 'missed', text: 'С опозданием на 1h' });
   });
 
   it('у отменённой заявки срок не идёт', () => {

@@ -7,7 +7,7 @@ import {
   readMotionEnv,
 } from '@/shared/lib/motion';
 
-/* Число «добегает» до значения только при первом показе; обновление данных потом не пересчитывает его */
+/* The number counts up only on first display; later data updates don’t replay it */
 export function useCountUp(value: number | string): number | string {
   const target = countTarget(value);
   const [initial] = useState(() => target !== null && canAnimate(readMotionEnv()));

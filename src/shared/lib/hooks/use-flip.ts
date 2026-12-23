@@ -8,8 +8,8 @@ import {
   readMotionEnv,
 } from '@/shared/lib/motion';
 
-/* Элемент с именем перетекает туда, где появился, с места, где только что исчез элемент с тем же именем.
-   Так «пилюля» меню и вкладок переезжает на новый пункт, хотя в React это два разных узла. */
+/* A named element flows to where it appeared from the spot where one with the same name just vanished.
+   This moves the menu and tab “pill” to the new item although React sees two different nodes. */
 export function useFlip<T extends HTMLElement>(name: string | undefined): RefObject<T | null> {
   const ref = useRef<T>(null);
   useLayoutEffect(() => {

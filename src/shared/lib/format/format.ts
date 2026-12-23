@@ -21,7 +21,7 @@ export const dateShort = (iso: string): string =>
     .format(new Date(iso))
     .replace('.', '');
 
-const DAY_WORD: Record<number, string> = { 0: 'сегодня', [-1]: 'вчера', 1: 'завтра' };
+const DAY_WORD: Record<number, string> = { 0: 'today', [-1]: 'yesterday', 1: 'tomorrow' };
 
 export function when(iso: string): string {
   return `${DAY_WORD[dayDiff(iso)] ?? dateShort(iso)}, ${hm(iso)}`;
@@ -29,9 +29,9 @@ export function when(iso: string): string {
 
 export function ago(iso: string): string {
   const m = Math.round((Date.now() - Date.parse(iso)) / MS.minute);
-  if (m < 1) return 'только что';
-  if (m < 60) return `${m} мин назад`;
-  if (m < 24 * 60) return `${Math.floor(m / 60)} ч назад`;
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  if (m < 24 * 60) return `${Math.floor(m / 60)}h ago`;
   return when(iso);
 }
 
@@ -40,12 +40,12 @@ export function formatDuration(ms: number): string {
   const d = Math.floor(m / 1440);
   const h = Math.floor((m % 1440) / 60);
   const mm = m % 60;
-  if (d) return `${d} д ${h} ч`;
-  if (h) return `${h} ч${mm ? ` ${mm} мин` : ''}`;
-  return `${mm} мин`;
+  if (d) return `${d}d ${h}h`;
+  if (h) return `${h}h${mm ? ` ${mm}m` : ''}`;
+  return `${mm}m`;
 }
 
-/* Русское склонение: one — 1, few — 2–4, many — 5–20 и остальные; 11–14 всегда many */
+/* Russian plural forms: one for 1, few for 2–4, many for 5–20 and the rest; 11–14 are always many */
 export const plural = (n: number, one: string, few: string, many: string): string => {
   const t = n % 10;
   const h = n % 100;
@@ -66,5 +66,5 @@ export const firstName = (u: { name?: string } | null | undefined): string =>
 
 export const formatFileSize = (bytes: number): string =>
   bytes > 1e6
-    ? `${(bytes / 1e6).toFixed(1).replace('.', ',')} МБ`
-    : `${Math.max(1, Math.round(bytes / 1e3))} КБ`;
+    ? `${(bytes / 1e6).toFixed(1).replace('.', ',')} MB`
+    : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
