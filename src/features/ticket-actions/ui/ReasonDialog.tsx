@@ -16,7 +16,7 @@ interface ReasonDialogProps {
   onClose: () => void;
 }
 
-/* Отказ, «Отмена» исполнителя, переоткрытие и отмена заявки: один диалог с полем причины */
+/* Decline, the technician’s “Cancel”, reopen and cancel: one dialog with a reason field */
 export function ReasonDialog({ ticket, kind, onClose }: ReasonDialogProps) {
   const copy = REASON_COPY[kind];
   const finish = useFinishAction();
@@ -38,7 +38,7 @@ export function ReasonDialog({ ticket, kind, onClose }: ReasonDialogProps) {
     <Dialog
       title={copy.title}
       ok={copy.ok}
-      cancel={copy.cancel ?? 'Отмена'}
+      cancel={copy.cancel ?? 'Cancel'}
       danger={copy.danger}
       onSubmit={submit}
       onClose={onClose}

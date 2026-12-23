@@ -1,6 +1,6 @@
 import type { IconName } from '@/shared/ui';
 
-/* Диалоги с одним полем «причина»: отказ, переоткрытие, отмена */
+/* Dialogs with a single “reason” field: decline, reopen, cancel */
 export type ReasonKey = 'reject' | 'reopen' | 'cancel' | 'exec_cancel';
 
 export interface ReasonCopy {
@@ -12,7 +12,7 @@ export interface ReasonCopy {
   label: string;
   placeholder: string;
   hint: string;
-  /* Пустая строка — причина необязательна */
+  /* An empty string means the reason is optional */
   empty: string;
   maxLength: number;
   done: string;
@@ -20,49 +20,49 @@ export interface ReasonCopy {
 
 export const REASON_COPY: Record<ReasonKey, ReasonCopy> = {
   reject: {
-    title: 'Отказаться от заявки',
-    ok: 'Отказаться',
+    title: 'Decline ticket',
+    ok: 'Decline',
     danger: true,
-    label: 'Почему отказываетесь',
-    placeholder: 'Например: нужен специалист с допуском',
-    hint: 'Заявка вернётся администратору, он назначит другого исполнителя.',
-    empty: 'Напишите причину — администратору будет проще найти замену',
+    label: 'Why are you declining?',
+    placeholder: 'For example: this needs a certified specialist',
+    hint: 'The ticket goes back to the administrator, who will assign another technician.',
+    empty: 'Write a reason so the administrator can find a replacement',
     maxLength: 1000,
-    done: 'Вы отказались от заявки',
+    done: 'You declined the ticket',
   },
-  /* «Отмена» у исполнителя — это отказ: он возвращает заявку администратору */
+  /* A technician’s “Cancel” is a decline: the ticket goes back to the administrator */
   exec_cancel: {
-    title: 'Отмена: вернуть заявку',
-    ok: 'Вернуть администратору',
-    cancel: 'Не отменять',
+    title: 'Return ticket',
+    ok: 'Return to administrator',
+    cancel: 'Keep ticket',
     danger: true,
-    label: 'Почему отменяете',
-    placeholder: 'Например: нужен другой специалист, нет запчасти',
-    hint: 'Заявка уйдёт из вашего списка и вернётся администратору со статусом «Новая». Он получит уведомление.',
-    empty: 'Напишите причину — администратору нужно понимать, что случилось',
+    label: 'Why are you canceling?',
+    placeholder: 'For example: needs a different specialist, or a part is missing',
+    hint: 'The ticket leaves your list and goes back to the administrator as “New”. They’ll be notified.',
+    empty: 'Write a reason so the administrator knows what happened',
     maxLength: 1000,
-    done: 'Заявка возвращена администратору',
+    done: 'Ticket returned to the administrator',
   },
   reopen: {
-    title: 'Переоткрыть заявку',
-    ok: 'Переоткрыть',
-    label: 'Что не так',
-    placeholder: 'Например: кран снова капает',
-    hint: 'Переоткрыть можно один раз. Сроки начнутся заново.',
-    empty: 'Опишите, что осталось не так',
+    title: 'Reopen ticket',
+    ok: 'Reopen',
+    label: 'What’s wrong?',
+    placeholder: 'For example: the faucet is dripping again',
+    hint: 'You can reopen a ticket only once. Deadlines start over.',
+    empty: 'Describe what’s still wrong',
     maxLength: 1000,
-    done: 'Заявка переоткрыта',
+    done: 'Ticket reopened',
   },
   cancel: {
-    title: 'Отменить заявку?',
-    ok: 'Отменить заявку',
-    cancel: 'Не отменять',
+    title: 'Cancel ticket?',
+    ok: 'Cancel ticket',
+    cancel: 'Keep ticket',
     danger: true,
-    label: 'Причина — по желанию',
-    placeholder: 'Например: починили сами',
-    hint: 'Отменённую заявку нельзя вернуть в работу.',
+    label: 'Reason (optional)',
+    placeholder: 'For example: we fixed it ourselves',
+    hint: 'A canceled ticket can’t be put back to work.',
     empty: '',
     maxLength: 1000,
-    done: 'Заявка отменена',
+    done: 'Ticket canceled',
   },
 };
