@@ -1,6 +1,6 @@
 import { createDemoApi } from './api';
 
-/* Небольшая задержка, чтобы были видны состояния «Сохраняем…», как с настоящим сервером */
+/* A short delay so that “Saving…” states are visible, as with a real server */
 const LATENCY_MS = 120;
 
 const api = createDemoApi({ storage: localStorage });

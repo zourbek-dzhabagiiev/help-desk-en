@@ -51,6 +51,6 @@ export function createClient(storage = memoryStorage(), now = () => NOW) {
   };
 
   const [applicant, executor, admin] = DEMO_ACCOUNTS.map(a => () => login(a.email));
-  if (!applicant || !executor || !admin) throw new Error('Нет демо-аккаунтов');
+  if (!applicant || !executor || !admin) throw new Error('No demo accounts');
   return { as, login, applicant, executor, admin, storage };
 }

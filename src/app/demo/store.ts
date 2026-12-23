@@ -4,7 +4,7 @@ import { seedDb } from './seed/build';
 
 export const DEMO_KEY = 'desk-en.demo';
 const VERSION = 1;
-/* Сроки заявок отсчитываются от момента создания данных: старше суток — пересоздаём */
+/* Ticket deadlines count from when the data was generated: regenerate it after a day */
 const LIFETIME_MS = 864e5;
 
 interface Saved {
@@ -29,7 +29,7 @@ export function openStore(storage: KeyValueStore, now: () => number) {
     try {
       storage.setItem(DEMO_KEY, JSON.stringify(state));
     } catch {
-      /* хранилище недоступно или переполнено: данные живут до перезагрузки */
+      /* storage is unavailable or full: the data lasts until reload */
     }
   };
   return {

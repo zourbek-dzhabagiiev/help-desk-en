@@ -31,10 +31,10 @@ function userOf(db: Db, init: RequestInit): DbUser | undefined {
 
 function handle(url: URL, init: RequestInit, base: Pick<Ctx, 'db' | 'now' | 'files'>): Response {
   const found = matchRoute(init.method ?? 'GET', url.pathname);
-  if (!found) return refuse(404, 'Демо-API не знает такого адреса');
+  if (!found) return refuse(404, 'The demo API has no such endpoint');
   const user = userOf(base.db, init);
-  if (found.route.access !== 'public' && !user) refuse(401, 'Нужно войти.');
-  if (!mayEnter(found.route.access, user)) refuse(403, 'Недостаточно прав для этого действия.');
+  if (found.route.access !== 'public' && !user) refuse(401, 'Sign in first.');
+  if (!mayEnter(found.route.access, user)) refuse(403, 'You don’t have permission to do this.');
   return found.route.handler({
     ...base,
     me: user ?? GUEST,
@@ -45,7 +45,7 @@ function handle(url: URL, init: RequestInit, base: Pick<Ctx, 'db' | 'now' | 'fil
   });
 }
 
-/* Замена серверу: принимает те же запросы, что и REST API, и отвечает Response */
+/* Stands in for the server: accepts the same requests as the REST API and returns a Response */
 export function createDemoApi({ storage, now = Date.now }: DemoOptions) {
   const store = openStore(storage, now);
   const files = new Map<number, Blob>();

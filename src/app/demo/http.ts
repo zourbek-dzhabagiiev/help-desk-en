@@ -3,7 +3,7 @@ import type { Db, DbUser } from './db';
 export interface Ctx {
   db: Db;
   now: number;
-  /* для публичных адресов — гость без прав */
+  /* for public endpoints this is a guest with no permissions */
   me: DbUser;
   params: Record<string, string>;
   query: URLSearchParams;

@@ -5,24 +5,24 @@ import { categoryName, locationName } from '../views';
 import { selected } from './reports';
 
 const HEADER = [
-  'Номер',
-  'Тема',
-  'Статус',
-  'Срочность',
-  'Категория',
-  'Помещение',
-  'Заявитель',
-  'Исполнитель',
-  'Создана',
-  'Срок',
-  'Выполнена',
-  'Оценка',
+  'Number',
+  'Subject',
+  'Status',
+  'Priority',
+  'Category',
+  'Room',
+  'Requester',
+  'Technician',
+  'Created',
+  'Due',
+  'Completed',
+  'Rating',
 ];
 
 const date = (iso: string | null): string =>
   iso ? new Date(iso).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' }) : '';
 
-/* Значение, начинающееся с =, +, - или @, табличный редактор исполнил бы как формулу */
+/* A spreadsheet would run a value starting with =, +, -, or @ as a formula */
 function cell(value: string): string {
   const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
   return `"${safe.replace(/[\r\n]+/g, ' ').replaceAll('"', '""')}"`;

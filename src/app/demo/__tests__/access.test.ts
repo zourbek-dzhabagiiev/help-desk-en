@@ -5,8 +5,8 @@ import { createClient, memoryStorage, NOW } from './client';
 
 const errorOf = async (r: Response) => (await r.json()) as { code?: string; errors?: object };
 
-describe('демо-API: вход', () => {
-  it('пускает три демо-роли и отдаёт их профиль', async () => {
+describe('demo API: sign-in', () => {
+  it('lets in the three demo roles and returns their profiles', async () => {
     const api = createClient();
     const roles = [];
     for (const enter of [api.applicant, api.executor, api.admin]) {
@@ -15,7 +15,7 @@ describe('демо-API: вход', () => {
     expect(roles).toEqual([['employee'], ['employee', 'executor'], ['employee', 'admin']]);
   });
 
-  it('отвечает кодами, которые понимает форма входа', async () => {
+  it('responds with codes the sign-in form understands', async () => {
     const anon = createClient().as('');
     const attempt = (email: string, password = DEMO_PASSWORD) =>
       anon.raw('POST', '/auth/login/', { body: { email, password } });
@@ -24,7 +24,7 @@ describe('демо-API: вход', () => {
     expect((await errorOf(await attempt('blocked@campus.ru'))).code).toBe('USER_BLOCKED');
   });
 
-  it('обновляет access по refresh, а без токена отвечает 401', async () => {
+  it('refreshes the access token and answers 401 without one', async () => {
     const api = createClient();
     const body = { email: DEMO_ACCOUNTS[0]?.email, password: DEMO_PASSWORD };
     const session = await api.as('').call<LoginResponseDto>('POST', '/auth/login/', { body });
@@ -35,9 +35,9 @@ describe('демо-API: вход', () => {
     expect(await api.as('').status('GET', '/tickets/')).toBe(401);
   });
 
-  it('регистрация создаёт заявку на доступ, занятая почта — ошибка поля', async () => {
+  it('sign-up creates an access request, and a taken email is a field error', async () => {
     const api = createClient();
-    const body = { email: 'new@campus.ru', password: 'password-1', full_name: 'Новый Человек' };
+    const body = { email: 'new@campus.example', password: 'password-1', full_name: 'New Person' };
     expect(await api.as('').status('POST', '/auth/register/', { body })).toBe(201);
     const again = await api.as('').raw('POST', '/auth/register/', { body });
     expect(again.status).toBe(400);
@@ -45,27 +45,27 @@ describe('демо-API: вход', () => {
     expect(api.storage.getItem('desk-en.demo')).not.toContain('password-1');
   });
 
-  it('отдаёт согласие, справочники и сохраняет профиль', async () => {
+  it('serves the consent text and reference data, and saves the profile', async () => {
     const api = createClient();
     expect(await api.as('').call('GET', '/consent/current/')).toHaveProperty('body');
     const me = await api.applicant();
     expect((await me.call<unknown[]>('GET', '/categories/')).length).toBeGreaterThan(5);
     expect((await me.call<unknown[]>('GET', '/locations/')).length).toBeGreaterThan(5);
-    await me.call('PATCH', '/auth/me/', { body: { full_name: 'Другое Имя' } });
-    expect((await me.call<UserDto>('GET', '/auth/me/')).full_name).toBe('Другое Имя');
+    await me.call('PATCH', '/auth/me/', { body: { full_name: 'Other Name' } });
+    expect((await me.call<UserDto>('GET', '/auth/me/')).full_name).toBe('Other Name');
     expect(await me.status('POST', '/auth/logout/', { body: {} })).toBe(204);
   });
 });
 
-describe('демо-API: пользователи', () => {
-  it('доступны только администратору', async () => {
+describe('demo API: users', () => {
+  it('are available to administrators only', async () => {
     const api = createClient();
     expect(await (await api.applicant()).status('GET', '/users/')).toBe(403);
     expect(await (await api.executor()).status('GET', '/users/')).toBe(403);
     expect(await (await api.admin()).status('GET', '/users/')).toBe(200);
   });
 
-  it('подтверждает, меняет роли и блокирует', async () => {
+  it('approves, changes roles, and blocks', async () => {
     const api = createClient();
     const admin = await api.admin();
     const users = await admin.call<UserDto[]>('GET', '/users/');
@@ -83,22 +83,22 @@ describe('демо-API: пользователи', () => {
   });
 });
 
-describe('демо-API: хранение', () => {
-  it('изменения переживают перезагрузку, а через сутки данные создаются заново', async () => {
+describe('demo API: storage', () => {
+  it('changes survive a reload, and the data is regenerated after a day', async () => {
     const storage = memoryStorage();
     const first = await createClient(storage).applicant();
-    await first.call('PATCH', '/auth/me/', { body: { full_name: 'Изменённое Имя' } });
+    await first.call('PATCH', '/auth/me/', { body: { full_name: 'Changed Name' } });
     const nameAt = async (now: number) => {
       const me = await createClient(storage, () => now).applicant();
       return (await me.call<UserDto>('GET', '/auth/me/')).full_name;
     };
-    expect(await nameAt(NOW + 3600e3)).toBe('Изменённое Имя');
+    expect(await nameAt(NOW + 3600e3)).toBe('Changed Name');
     expect(await nameAt(NOW + 25 * 3600e3)).toBe(DEMO_ACCOUNTS[0]?.name);
   });
 
-  it('испорченное или переполненное хранилище не ломает демо', async () => {
+  it('corrupted or full storage doesn’t break the demo', async () => {
     const storage = memoryStorage();
-    storage.setItem('desk-en.demo', '{не json');
+    storage.setItem('desk-en.demo', '{not json');
     storage.setItem = () => {
       throw new Error('QuotaExceededError');
     };

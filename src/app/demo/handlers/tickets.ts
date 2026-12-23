@@ -21,35 +21,37 @@ export const get = (ctx: Ctx): Response => ok(detailDto(ctx, findTicket(ctx)));
 
 export function byNumber(ctx: Ctx): Response {
   const t = ctx.db.tickets.find(x => x.number === ctx.params.number && canSee(x, ctx.me));
-  return t ? ok(detailDto(ctx, t)) : refuse(404, 'Заявка не найдена');
+  return t ? ok(detailDto(ctx, t)) : refuse(404, 'Ticket not found');
 }
 
 function title(ctx: Ctx): string {
   const value = text(ctx, 'title');
-  return value.length >= MIN_TITLE ? value : invalid('title', 'Тема — не короче 5 символов');
+  return value.length >= MIN_TITLE
+    ? value
+    : invalid('title', 'Subject must be at least 5 characters');
 }
 
 function location(ctx: Ctx): number {
   const id = Number(ctx.body.location);
-  return LOCATIONS.some(l => l.id === id) ? id : invalid('location', 'Выберите помещение');
+  return LOCATIONS.some(l => l.id === id) ? id : invalid('location', 'Select a room');
 }
 
 function category(ctx: Ctx): number | null {
   const raw = ctx.body.category;
   if (raw === null || raw === undefined) return null;
   const id = Number(raw);
-  return CATEGORIES.some(c => c.id === id) ? id : invalid('category', 'Нет такой категории');
+  return CATEGORIES.some(c => c.id === id) ? id : invalid('category', 'No such category');
 }
 
 export function create(ctx: Ctx): Response {
-  if (!can.create(ctx.me)) refuse(403, 'Заявки создают только заявители.');
+  if (!can.create(ctx.me)) refuse(403, 'Only requesters can create tickets.');
   const id = nextTicketId(ctx.db);
   const now = new Date(ctx.now).toISOString();
   const t: DbTicket = {
     id,
     number: `${new Date(ctx.now).getFullYear()}-${String(id).padStart(5, '0')}`,
     title: title(ctx),
-    description: required(ctx, 'description', 'Опишите проблему'),
+    description: required(ctx, 'description', 'Describe the problem'),
     status: 'new',
     priority: 'normal',
     category: category(ctx),
@@ -83,25 +85,28 @@ export function create(ctx: Ctx): Response {
 
 const isPriority = (v: string): v is Priority => Object.hasOwn(PRIORITY, v);
 
-/* Изменяемые поля: проверка новой версии и подпись для журнала */
+/* Editable fields: how to validate the new value, and the label for the history */
 const EDITABLE = {
-  title: { label: 'Тема', read: title },
-  description: { label: 'Описание', read: (c: Ctx) => required(c, 'description', 'Опишите') },
-  location: { label: 'Помещение', read: location },
-  location_detail: { label: 'Уточнение места', read: (c: Ctx) => text(c, 'location_detail') },
-  category: { label: 'Категория', read: category },
+  title: { label: 'Subject', read: title },
+  description: {
+    label: 'Description',
+    read: (c: Ctx) => required(c, 'description', 'Enter a description'),
+  },
+  location: { label: 'Room', read: location },
+  location_detail: { label: 'Location details', read: (c: Ctx) => text(c, 'location_detail') },
+  category: { label: 'Category', read: category },
   priority: {
-    label: 'Срочность',
+    label: 'Priority',
     read: (c: Ctx) => {
       const value = text(c, 'priority');
-      return isPriority(value) ? value : invalid('priority', 'Нет такой срочности');
+      return isPriority(value) ? value : invalid('priority', 'No such priority');
     },
   },
 };
 
 export function edit(ctx: Ctx): Response {
   const t = findTicket(ctx);
-  if (!can.assign(ctx.me)) refuse(403, 'Менять заявку может только администратор.');
+  if (!can.assign(ctx.me)) refuse(403, 'Only an administrator can edit a ticket.');
   const keys = (Object.keys(EDITABLE) as (keyof typeof EDITABLE)[]).filter(k => k in ctx.body);
   const patch = Object.fromEntries(keys.map(k => [k, EDITABLE[k].read(ctx)]));
   const change = { db: ctx.db, now: ctx.now, actor: ctx.me.id };
@@ -124,11 +129,11 @@ export function history(ctx: Ctx): Response {
     .map(({ actorId, ...e }) => ({
       ...e,
       actor: userRef(ctx, actorId),
-      /* имя исполнителя заявителю не показываем и в журнале */
+      /* the technician’s name is hidden from the requester in the history too */
       new_value:
-        hidden && e.action === 'assignee_changed' && e.new_value ? 'Исполнитель' : e.new_value,
+        hidden && e.action === 'assignee_changed' && e.new_value ? 'Technician' : e.new_value,
       old_value:
-        hidden && e.action === 'assignee_changed' && e.old_value ? 'Исполнитель' : e.old_value,
+        hidden && e.action === 'assignee_changed' && e.old_value ? 'Technician' : e.old_value,
     }));
   return ok(events);
 }

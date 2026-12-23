@@ -41,7 +41,7 @@ export function summary(ctx: Ctx): Response {
   });
 }
 
-/* Оцениваем только то, что уже решено: сделано или срок прошёл */
+/* Judge only what is already settled: completed, or past its deadline */
 function bucket(
   tickets: DbTicket[],
   now: number,

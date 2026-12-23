@@ -11,20 +11,20 @@ const REFRESH_PREFIX = 'demo-refresh.';
 const byEmail = (ctx: Ctx, email: string) =>
   ctx.db.users.find(u => u.email === email.toLowerCase());
 
-/* Пароли не хранятся: у демо-аккаунтов он общий, у зарегистрированных подойдёт любой */
+/* Passwords aren’t stored: demo accounts share one, registered accounts accept any */
 const passwordFits = (u: DbUser, password: string): boolean =>
   !DEMO_ACCOUNTS.some(a => a.email === u.email) || password === DEMO_PASSWORD;
 
 export function login(ctx: Ctx): Response {
   const user = byEmail(ctx, text(ctx, 'email'));
   if (!user || !passwordFits(user, text(ctx, 'password'))) {
-    return refuse(401, 'Неверная почта или пароль.');
+    return refuse(401, 'Wrong email or password.');
   }
   if (user.status === 'pending_approval') {
-    refuse(403, 'Аккаунт не подтверждён.', { code: ERROR_CODES.userNotApproved });
+    refuse(403, 'This account hasn’t been approved yet.', { code: ERROR_CODES.userNotApproved });
   }
   if (user.status === 'blocked') {
-    refuse(403, 'Аккаунт заблокирован.', { code: ERROR_CODES.userBlocked });
+    refuse(403, 'This account is blocked.', { code: ERROR_CODES.userBlocked });
   }
   return ok({
     access: ACCESS_PREFIX + user.id,
@@ -37,16 +37,17 @@ export function refresh(ctx: Ctx): Response {
   const token = text(ctx, 'refresh');
   const id = token.startsWith(REFRESH_PREFIX) ? Number(token.slice(REFRESH_PREFIX.length)) : 0;
   const user = ctx.db.users.find(u => u.id === id && u.status === 'active');
-  if (!user) return refuse(401, 'Сессия завершилась.');
+  if (!user) return refuse(401, 'Your session ended.');
   return ok({ access: ACCESS_PREFIX + user.id, refresh: token });
 }
 
 export const logout = (): Response => noContent();
 
 export function register(ctx: Ctx): Response {
-  const email = required(ctx, 'email', 'Укажите почту').toLowerCase();
-  if (byEmail(ctx, email)) invalid('email', 'Аккаунт с такой почтой уже есть');
-  if (text(ctx, 'password').length < 8) invalid('password', 'Пароль короче 8 символов');
+  const email = required(ctx, 'email', 'Enter your email').toLowerCase();
+  if (byEmail(ctx, email)) invalid('email', 'An account with this email already exists');
+  if (text(ctx, 'password').length < 8)
+    invalid('password', 'Password must be at least 8 characters');
   const user: DbUser = {
     id: nextId(ctx.db),
     email,
@@ -64,7 +65,7 @@ export const me = (ctx: Ctx): Response => ok(userDto(ctx.me));
 
 export function patchMe(ctx: Ctx): Response {
   if ('full_name' in ctx.body) {
-    ctx.me.full_name = required(ctx, 'full_name', 'Имя не может быть пустым');
+    ctx.me.full_name = required(ctx, 'full_name', 'Name can’t be empty');
   }
   if ('phone' in ctx.body) ctx.me.phone = text(ctx, 'phone');
   return me(ctx);
@@ -73,5 +74,5 @@ export function patchMe(ctx: Ctx): Response {
 export const consent = (): Response =>
   ok({
     version: '1.0',
-    body: 'Это демонстрация: введённые данные никуда не отправляются и хранятся только в вашем браузере.',
+    body: 'This is a demo. Nothing you enter is sent anywhere: it’s stored only in your browser.',
   });

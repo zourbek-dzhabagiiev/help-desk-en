@@ -23,7 +23,7 @@ const worker = (ctx: Ctx, t: DbTicket) => isAdmin(ctx.me) || t.assignee === ctx.
 const owner = (ctx: Ctx, t: DbTicket) => isAdmin(ctx.me) || t.applicant === ctx.me.id;
 const isDone = (t: DbTicket) => t.status === 'done';
 
-const reason = (ctx: Ctx) => required(ctx, 'reason', 'Укажите причину');
+const reason = (ctx: Ctx) => required(ctx, 'reason', 'Enter a reason');
 
 function setAssignee(change: Change, t: DbTicket, id: number | null): void {
   const name = (userId: number | null) =>
@@ -40,7 +40,7 @@ const ACTIONS: Record<string, Action> = {
     run(ctx, t, change) {
       const user = findUser(ctx, Number(ctx.body.assignee_id));
       if (!user.roles.includes('executor') || user.status !== 'active') {
-        invalid('assignee_id', 'Выберите действующего исполнителя');
+        invalid('assignee_id', 'Select an active technician');
       }
       setAssignee(change, t, user.id);
       t.assigned_at = new Date(ctx.now).toISOString();
@@ -59,7 +59,7 @@ const ACTIONS: Record<string, Action> = {
     when: t => t.status === 'in_progress',
     notice: 'ticket_completed',
     run(ctx, t, change) {
-      t.resolution = required(ctx, 'resolution', 'Опишите, что сделано');
+      t.resolution = required(ctx, 'resolution', 'Describe the work done');
       t.completed_at = new Date(ctx.now).toISOString();
       moveTo(change, t, 'done');
     },
@@ -81,7 +81,7 @@ const ACTIONS: Record<string, Action> = {
     notice: 'ticket_closed',
     run(ctx, t, change) {
       const rating = Number(ctx.body.rating);
-      if (!(rating >= 1 && rating <= 5)) invalid('rating', 'Поставьте оценку от 1 до 5');
+      if (!(rating >= 1 && rating <= 5)) invalid('rating', 'Rate from 1 to 5');
       t.rating = rating;
       t.closed_at = new Date(ctx.now).toISOString();
       moveTo(change, t, 'closed', text(ctx, 'comment'));
@@ -115,10 +115,10 @@ export const ACTION_NAMES = Object.keys(ACTIONS);
 export const runAction =
   (name: string): Handler =>
   ctx => {
-    const action = ACTIONS[name] ?? refuse(404, 'Нет такого действия');
+    const action = ACTIONS[name] ?? refuse(404, 'No such action');
     const t = findTicket(ctx);
-    if (!action.who(ctx, t)) refuse(403, 'Недостаточно прав для этого действия.');
-    if (!action.when(t)) refuse(409, 'Статус заявки уже изменился. Обновите страницу.');
+    if (!action.who(ctx, t)) refuse(403, 'You don’t have permission to do this.');
+    if (!action.when(t)) refuse(409, 'The ticket status has already changed. Reload the page.');
     const change = { db: ctx.db, now: ctx.now, actor: ctx.me.id };
     action.run(ctx, t, change);
     notify(change, t, action.notice);

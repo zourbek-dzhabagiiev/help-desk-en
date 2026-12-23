@@ -16,16 +16,16 @@ export const userDto = (u: DbUser): UserDto => ({
 });
 
 export const findUser = (ctx: Ctx, id: number): DbUser =>
-  ctx.db.users.find(u => u.id === id) ?? refuse(404, 'Пользователь не найден');
+  ctx.db.users.find(u => u.id === id) ?? refuse(404, 'User not found');
 
 export function findTicket(ctx: Ctx): DbTicket {
   const id = Number(ctx.params.id);
-  const t = ctx.db.tickets.find(x => x.id === id) ?? refuse(404, 'Заявка не найдена');
-  if (!canSee(t, ctx.me)) refuse(403, 'Эта заявка вам недоступна');
+  const t = ctx.db.tickets.find(x => x.id === id) ?? refuse(404, 'Ticket not found');
+  if (!canSee(t, ctx.me)) refuse(403, 'You don’t have access to this ticket');
   return t;
 }
 
-/* Заявитель видит сотрудников службы только по роли: без id, имени и контактов */
+/* A requester sees staff by role only: no id, name, or contacts */
 export function userRef(ctx: Ctx, id: number | null): UserRefDto | null {
   const u = ctx.db.users.find(x => x.id === id);
   if (!u) return null;
@@ -35,7 +35,7 @@ export function userRef(ctx: Ctx, id: number | null): UserRefDto | null {
 }
 
 export const categoryName = (id: number | null): string =>
-  CATEGORIES.find(c => c.id === id)?.name ?? 'Другое';
+  CATEGORIES.find(c => c.id === id)?.name ?? 'Other';
 
 export const locationName = (id: number): string => LOCATIONS.find(l => l.id === id)?.name ?? '';
 

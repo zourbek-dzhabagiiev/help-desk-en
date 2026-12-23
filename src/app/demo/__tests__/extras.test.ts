@@ -15,7 +15,7 @@ async function setup() {
   const executor = await api.executor();
   const admin = await api.admin();
   const [open] = (await executor.tickets()).filter(t => t.status === 'in_progress');
-  if (!open) throw new Error('В демо-данных нет заявки в работе у исполнителя');
+  if (!open) throw new Error('The demo data has no in-progress ticket for the technician');
   return { api, applicant, executor, admin, id: open.id };
 }
 
@@ -26,20 +26,20 @@ const photo = (name: string, type = 'image/png') => {
   return { form };
 };
 
-describe('демо-API: комментарии, файлы, связи', () => {
-  it('служебные комментарии не видны заявителю', async () => {
+describe('demo API: comments, files, and links', () => {
+  it('internal comments are hidden from the requester', async () => {
     const { applicant, admin } = await setup();
     const [own] = (await applicant.tickets()).filter(t => t.status === 'assigned');
     const path = `/tickets/${own?.id}/comments/`;
-    await admin.call('POST', path, { body: { text: 'Внутреннее', is_internal: true } });
-    await applicant.call('POST', path, { body: { text: 'Привет', is_internal: false } });
+    await admin.call('POST', path, { body: { text: 'Internal note', is_internal: true } });
+    await applicant.call('POST', path, { body: { text: 'Hi there', is_internal: false } });
     const texts = async (c: typeof admin) =>
       (await c.ticket(own?.id ?? 0)).comments.map(x => x.text);
-    expect(await texts(admin)).toEqual(expect.arrayContaining(['Внутреннее', 'Привет']));
-    expect(await texts(applicant)).not.toContain('Внутреннее');
+    expect(await texts(admin)).toEqual(expect.arrayContaining(['Internal note', 'Hi there']));
+    expect(await texts(applicant)).not.toContain('Internal note');
   });
 
-  it('вложение сохраняется и скачивается, формат и число проверяются', async () => {
+  it('an attachment is saved and downloaded, with format and count checks', async () => {
     const { executor, id } = await setup();
     const path = `/tickets/${id}/attachments/`;
     await executor.call('POST', path, photo('after.png'));
@@ -57,7 +57,7 @@ describe('демо-API: комментарии, файлы, связи', () => {
     expect(last).toBe(400);
   });
 
-  it('связывает заявки и ищет по номеру', async () => {
+  it('links tickets and finds them by number', async () => {
     const { admin, id } = await setup();
     const other = (await admin.tickets()).find(t => t.id !== id);
     const found = await admin.call<TicketDetailDto>('GET', `/tickets/by-number/${other?.number}/`);
@@ -69,14 +69,14 @@ describe('демо-API: комментарии, файлы, связи', () => {
   });
 });
 
-describe('демо-API: уведомления', () => {
-  it('приходят по событиям, читаются по одному и все сразу', async () => {
+describe('demo API: notifications', () => {
+  it('arrive on events and can be read one by one or all at once', async () => {
     const { admin, executor, id } = await setup();
     const unread = async () =>
       (await executor.call<UnreadCountDto>('GET', '/notifications/unread-count/')).unread;
     const before = await unread();
     await admin.call('POST', `/tickets/${id}/comments/`, {
-      body: { text: 'Как дела?', is_internal: false },
+      body: { text: 'How is it going?', is_internal: false },
     });
     expect(await unread()).toBe(before + 1);
     const [latest] = await executor.call<NotificationDto[]>('GET', '/notifications/');
@@ -87,7 +87,7 @@ describe('демо-API: уведомления', () => {
     expect(await unread()).toBe(0);
   });
 
-  it('настройки сохраняются', async () => {
+  it('preferences are saved', async () => {
     const { executor } = await setup();
     const prefs = { email: false, quiet_mode: true, quiet_start: '23:00', quiet_end: '07:00' };
     await executor.call('PATCH', '/notifications/preferences/', { body: prefs });
@@ -96,7 +96,7 @@ describe('демо-API: уведомления', () => {
   });
 });
 
-describe('демо-API: отчёты', () => {
+describe('demo API: reports', () => {
   const reports = ['summary', 'sla', 'categories', 'locations', 'executors'] as const;
 
   async function load(client: Awaited<ReturnType<typeof setup>>['admin'], query = '') {
@@ -106,7 +106,7 @@ describe('демо-API: отчёты', () => {
     return Object.fromEntries(entries) as unknown as ReportsDto;
   }
 
-  it('считаются по заявкам и фильтруются по дате', async () => {
+  it('are computed from tickets and filtered by date', async () => {
     const { admin, applicant } = await setup();
     const all = await load(admin);
     const total = (await admin.tickets()).length;
@@ -118,7 +118,7 @@ describe('демо-API: отчёты', () => {
     expect(await applicant.status('GET', '/reports/summary/')).toBe(403);
   });
 
-  it('CSV содержит все заявки и не исполняет формулы', async () => {
+  it('the CSV lists every ticket and doesn’t run formulas', async () => {
     const { admin, applicant } = await setup();
     await applicant.call('POST', '/tickets/', {
       body: { title: '=HYPERLINK("x")', description: 'd', location: 1, category: null },

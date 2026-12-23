@@ -11,7 +11,7 @@ import { nextId, type Db, type DbEvent, type DbTicket, type DbUser } from './db'
 
 const HOUR = 3600e3;
 
-/* Кто и когда меняет заявку */
+/* Who changes a ticket, and when */
 export interface Change {
   db: Db;
   now: number;
@@ -61,7 +61,7 @@ export function moveTo(change: Change, t: DbTicket, status: Status, comment = ''
 const watches = (u: DbUser, t: DbTicket): boolean =>
   u.status === 'active' && (isAdmin(u) || u.id === t.assignee || u.id === t.applicant);
 
-/* Уведомление участникам заявки и администраторам, кроме того, кто сделал изменение */
+/* Notifies the ticket participants and administrators, except whoever made the change */
 export function notify(
   { db, now, actor }: Change,
   t: DbTicket,

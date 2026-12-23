@@ -100,6 +100,6 @@ export interface Db {
 
 export const nextId = (db: Db): number => ++db.lastId;
 
-/* Заявки нумеруются отдельно от остальных записей, чтобы номера шли подряд */
+/* Tickets are numbered apart from other records so that the numbers stay consecutive */
 export const nextTicketId = (db: Db): number =>
   db.tickets.reduce((max, t) => Math.max(max, t.id), 0) + 1;
