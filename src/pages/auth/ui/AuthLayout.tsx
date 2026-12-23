@@ -2,9 +2,9 @@ import { useEffect, type ReactNode } from 'react';
 import { BrandLogo, ThemeToggle, Icon } from '@/shared/ui';
 
 const POINTS = [
-  { icon: 'send', text: 'Заявка за минуту — с фото и точным местом' },
-  { icon: 'clock', text: 'Статус и сроки всегда перед глазами' },
-  { icon: 'star', text: 'Готовую работу принимаете и оцениваете вы' },
+  { icon: 'send', text: 'A ticket in a minute, with a photo and the exact location' },
+  { icon: 'clock', text: 'Status and deadlines always in view' },
+  { icon: 'star', text: 'You accept and rate the finished work' },
 ] as const;
 
 interface AuthLayoutProps {
@@ -26,7 +26,7 @@ export function AuthLayout({ title, children }: AuthLayoutProps) {
           <ThemeToggle />
         </div>
         <h1>
-          Служба <span>кампуса</span>
+          Campus <span>services</span>
         </h1>
         <ul className="auth-points">
           {POINTS.map(p => (

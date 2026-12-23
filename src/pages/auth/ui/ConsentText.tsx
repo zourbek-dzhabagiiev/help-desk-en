@@ -1,13 +1,13 @@
 import { isApiError, type ConsentDto } from '@/shared/api';
 import { useConsent } from '../api/consent';
 
-const describe = (c: ConsentDto) => `Версия ${String(c.version)}. ${String(c.body)}`;
+const describe = (c: ConsentDto) => `Version ${String(c.version)}. ${String(c.body)}`;
 
-/* Запрос уходит при первом раскрытии: компонент монтируется, только когда текст открыт */
+/* The request is sent on first expand: the component mounts only while the text is open */
 export function ConsentText({ id }: { id: string }) {
   const { data, error } = useConsent();
-  let text = 'Загружаем…';
-  if (error) text = isApiError(error) ? error.text : 'Не удалось загрузить текст согласия.';
+  let text = 'Loading…';
+  if (error) text = isApiError(error) ? error.text : 'Couldn’t load the consent text.';
   else if (data) text = describe(data);
   return (
     <p className="small muted" id={id}>

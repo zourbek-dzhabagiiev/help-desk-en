@@ -15,7 +15,7 @@ export function ConsentField({ error }: { error: string | undefined }) {
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
         />
-        <span>Согласен на обработку персональных данных.</span>
+        <span>I consent to the processing of my personal data.</span>
       </label>
       <button
         type="button"
@@ -24,7 +24,7 @@ export function ConsentField({ error }: { error: string | undefined }) {
         aria-controls={bodyId}
         onClick={() => setOpen(prev => !prev)}
       >
-        Текст согласия
+        Consent text
       </button>
       {open ? <ConsentText id={bodyId} /> : null}
       {error ? (

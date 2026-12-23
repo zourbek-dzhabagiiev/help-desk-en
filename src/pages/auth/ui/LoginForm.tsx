@@ -20,7 +20,7 @@ interface LoginFormProps {
 function LoginFields({ errors }: { errors: FieldErrors<LoginField> }) {
   return (
     <>
-      <Field label="Почта" error={errors.email}>
+      <Field label="Email" error={errors.email}>
         {control => (
           <input
             {...control}
@@ -28,12 +28,12 @@ function LoginFields({ errors }: { errors: FieldErrors<LoginField> }) {
             type="email"
             name="email"
             autoComplete="username"
-            placeholder="name@campus.ru"
+            placeholder="name@campus.example"
             required
           />
         )}
       </Field>
-      <Field label="Пароль" error={errors.password}>
+      <Field label="Password" error={errors.password}>
         {control => (
           <input
             {...control}
@@ -67,8 +67,8 @@ export function LoginForm({ busy, error, onSubmit }: LoginFormProps) {
       <p className="err" role="alert">
         {error}
       </p>
-      <BusyButton type="submit" className="btn pri" busy={busy} busyLabel="Входим…">
-        Войти
+      <BusyButton type="submit" className="btn pri" busy={busy} busyLabel="Signing in…">
+        Sign in
       </BusyButton>
     </form>
   );

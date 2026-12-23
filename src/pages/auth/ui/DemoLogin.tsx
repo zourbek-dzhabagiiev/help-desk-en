@@ -12,7 +12,7 @@ export function DemoLogin({ disabled, onPick }: DemoLoginProps) {
   if (!IS_DEMO) return null;
   return (
     <div className="auth-demo">
-      <span>Демо-вход</span>
+      <span>Demo sign-in</span>
       <div className="demo">
         {DEMO_ACCOUNTS.map(u => (
           <button

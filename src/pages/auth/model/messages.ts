@@ -6,22 +6,22 @@ import type { Me } from '@/shared/auth';
 import type { RegisterField } from './validation';
 
 export function loginErrorText(e: unknown): string {
-  if (!isApiError(e)) return 'Не удалось войти.';
+  if (!isApiError(e)) return 'Couldn’t sign in.';
   if (e.is(ERROR_CODES.userNotApproved)) {
-    return 'Аккаунт ещё не подтверждён. Администратор получил заявку на доступ.';
+    return 'Your account isn’t approved yet. The administrator has received your access request.';
   }
   if (e.is(ERROR_CODES.userBlocked)) {
-    return 'Аккаунт заблокирован. Обратитесь к администратору кампуса.';
+    return 'Your account is blocked. Contact the campus administrator.';
   }
-  if (e.status === 401 || e.status === 400) return 'Неверная почта или пароль.';
-  return e.text || 'Не удалось войти.';
+  if (e.status === 401 || e.status === 400) return 'Wrong email or password.';
+  return e.text || 'Couldn’t sign in.';
 }
 
 export const welcomeText = (me: Me): string =>
-  `Здравствуйте, ${firstName(me)}! Вы вошли как ${ROLES[primaryRole(me)].toLowerCase()}.`;
+  `Hello, ${firstName(me)}! You’re signed in as ${ROLES[primaryRole(me)].toLowerCase()}.`;
 
 export interface RegisterFailure {
-  /* Поле, к которому относится ошибка сервера; без него ошибка общая */
+  /* The field a server error belongs to; without one the error is general */
   field?: Extract<RegisterField, 'email' | 'password'>;
   message: string;
 }
@@ -29,8 +29,7 @@ export interface RegisterFailure {
 const SERVER_FIELDS = ['email', 'password'] as const;
 
 export function registerFailure(e: unknown): RegisterFailure {
-  if (!(e instanceof ApiError))
-    return { message: 'Не удалось отправить заявку. Попробуйте ещё раз.' };
+  if (!(e instanceof ApiError)) return { message: 'Couldn’t submit your request. Try again.' };
   const field = SERVER_FIELDS.find(k => e.field(k));
   return field ? { field, message: e.field(field) } : { message: e.text };
 }

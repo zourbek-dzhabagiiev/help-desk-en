@@ -8,36 +8,38 @@ import {
   validateRegister,
 } from '../validation';
 
-describe('проверка формы входа', () => {
-  it('пустая почта и пароль', () => {
+describe('sign-in form validation', () => {
+  it('empty email and password', () => {
     expect(validateLogin({ email: '  ', password: '' })).toEqual({
       email: AUTH_MESSAGES.emailEmpty,
       password: AUTH_MESSAGES.passwordEmpty,
     });
   });
-  it('почта без домена', () => {
+  it('email without a domain', () => {
     expect(validateLogin({ email: 'name@campus', password: 'x' })).toEqual({
       email: AUTH_MESSAGES.emailInvalid,
     });
   });
-  it('верные данные ошибок не дают, регистр и пробелы почты не мешают', () => {
-    expect(hasErrors(validateLogin({ email: ' Hadi@Campus.RU ', password: 'x' }))).toBe(false);
-    expect(normalizeEmail(' Hadi@Campus.RU ')).toBe('hadi@campus.ru');
+  it('valid input gives no errors, email case and spaces don’t matter', () => {
+    expect(hasErrors(validateLogin({ email: ' Hannah@Campus.EXAMPLE ', password: 'x' }))).toBe(
+      false,
+    );
+    expect(normalizeEmail(' Hannah@Campus.EXAMPLE ')).toBe('hannah@campus.example');
   });
 });
 
-describe('проверка формы регистрации', () => {
+describe('sign-up form validation', () => {
   const valid = {
-    name: 'Хади Хамхоева',
-    email: 'hadi@campus.ru',
+    name: 'Hannah Brooks',
+    email: 'hannah@campus.example',
     password: '12345678',
     consent: true,
   };
 
-  it('верные данные', () => {
+  it('valid input', () => {
     expect(validateRegister(valid)).toEqual({});
   });
-  it('все поля с ошибками, фокус — на первом по порядку формы', () => {
+  it('every field has an error, focus goes to the first one in form order', () => {
     const errors = validateRegister({ name: ' ', email: 'x', password: '1234567', consent: false });
     expect(errors).toEqual({
       name: AUTH_MESSAGES.nameEmpty,
@@ -47,10 +49,10 @@ describe('проверка формы регистрации', () => {
     });
     expect(firstErrorField(errors, ['name', 'email', 'password', 'consent'])).toBe('name');
   });
-  it('пароль ровно из 8 символов подходит', () => {
+  it('a password of exactly 8 characters is fine', () => {
     expect(validateRegister({ ...valid, password: 'abcdefgh' }).password).toBeUndefined();
   });
-  it('без согласия аккаунт не создаётся', () => {
+  it('no account is created without consent', () => {
     expect(validateRegister({ ...valid, consent: false })).toEqual({
       consent: AUTH_MESSAGES.consentMissing,
     });

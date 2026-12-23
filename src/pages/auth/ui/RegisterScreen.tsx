@@ -7,18 +7,18 @@ import { RegisterForm } from './RegisterForm';
 export function RegisterScreen() {
   const [done, setDone] = useState(false);
   return (
-    <AuthLayout title="Регистрация">
+    <AuthLayout title="Sign up">
       {done ? (
         <RegisterDone />
       ) : (
         <>
-          <h2 className="auth-title">Регистрация</h2>
+          <h2 className="auth-title">Sign up</h2>
           <p className="small muted">
-            После регистрации администратор подтвердит доступ и выдаст роль.
+            After you sign up, the administrator will approve your access and give you a role.
           </p>
           <RegisterForm onDone={() => setDone(true)} />
           <p className="small muted">
-            Уже есть аккаунт? <Link to="/login">Войти</Link>
+            Already have an account? <Link to="/login">Sign in</Link>
           </p>
         </>
       )}

@@ -6,10 +6,10 @@ export function RegisterForm({ onDone }: { onDone: () => void }) {
   const { formRef, errors, busy, error, submit, onChange } = useRegister(onDone);
   return (
     <form ref={formRef} noValidate className="grid-14" onSubmit={submit} onChange={onChange}>
-      <Field label="Имя и фамилия" error={errors.name}>
+      <Field label="Full name" error={errors.name}>
         {control => <input {...control} className="inp" name="name" autoComplete="name" required />}
       </Field>
-      <Field label="Рабочая почта" error={errors.email}>
+      <Field label="Work email" error={errors.email}>
         {control => (
           <input
             {...control}
@@ -21,7 +21,7 @@ export function RegisterForm({ onDone }: { onDone: () => void }) {
           />
         )}
       </Field>
-      <Field label="Пароль" hint="Не короче 8 символов, не слишком простой" error={errors.password}>
+      <Field label="Password" hint="At least 8 characters, not too simple" error={errors.password}>
         {control => (
           <input
             {...control}
@@ -38,8 +38,8 @@ export function RegisterForm({ onDone }: { onDone: () => void }) {
       <p className="err" role="alert">
         {error}
       </p>
-      <BusyButton type="submit" className="btn pri" busy={busy} busyLabel="Отправляем…">
-        Зарегистрироваться
+      <BusyButton type="submit" className="btn pri" busy={busy} busyLabel="Sending…">
+        Sign up
       </BusyButton>
     </form>
   );

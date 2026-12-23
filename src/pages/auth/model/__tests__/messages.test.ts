@@ -3,35 +3,37 @@ import { ApiError } from '@/shared/api';
 import type { Me } from '@/shared/auth';
 import { loginErrorText, registerFailure, welcomeText } from '../messages';
 
-describe('текст ошибки входа', () => {
-  it('аккаунт не подтверждён и заблокирован', () => {
+describe('sign-in error text', () => {
+  it('account pending approval and blocked', () => {
     expect(loginErrorText(new ApiError(403, { code: 'USER_NOT_APPROVED' }))).toMatch(
-      /ещё не подтверждён/,
+      /isn’t approved yet/,
     );
-    expect(loginErrorText(new ApiError(403, { code: 'USER_BLOCKED' }))).toMatch(/заблокирован/);
+    expect(loginErrorText(new ApiError(403, { code: 'USER_BLOCKED' }))).toMatch(/blocked/);
   });
-  it('неверные данные: 400 и 401', () => {
-    expect(loginErrorText(new ApiError(401))).toBe('Неверная почта или пароль.');
-    expect(loginErrorText(new ApiError(400))).toBe('Неверная почта или пароль.');
+  it('wrong credentials: 400 and 401', () => {
+    expect(loginErrorText(new ApiError(401))).toBe('Wrong email or password.');
+    expect(loginErrorText(new ApiError(400))).toBe('Wrong email or password.');
   });
-  it('таймаут и обрыв связи показывают текст клиента', () => {
+  it('timeout and lost connection show the client’s text', () => {
     expect(
-      loginErrorText(new ApiError(0, { code: 'TIMEOUT', detail: 'Сервер долго не отвечает.' })),
-    ).toBe('Сервер долго не отвечает.');
+      loginErrorText(
+        new ApiError(0, { code: 'TIMEOUT', detail: 'The server is taking too long to respond.' }),
+      ),
+    ).toBe('The server is taking too long to respond.');
     expect(loginErrorText(new ApiError(0))).toMatch(/Can’t reach/);
     expect(loginErrorText(new ApiError(429))).toMatch(/Too many/);
   });
-  it('посторонняя ошибка', () => {
-    expect(loginErrorText(new Error('x'))).toBe('Не удалось войти.');
+  it('unrelated error', () => {
+    expect(loginErrorText(new Error('x'))).toBe('Couldn’t sign in.');
   });
 });
 
-describe('ошибка регистрации', () => {
-  it('ошибка поля сервера привязывается к полю', () => {
-    const e = new ApiError(400, { errors: { email: ['Почта уже занята'] } });
-    expect(registerFailure(e)).toEqual({ field: 'email', message: 'Почта уже занята' });
+describe('sign-up error', () => {
+  it('a server field error is attached to the field', () => {
+    const e = new ApiError(400, { errors: { email: ['This email is already taken'] } });
+    expect(registerFailure(e)).toEqual({ field: 'email', message: 'This email is already taken' });
   });
-  it('без поля — общее сообщение', () => {
+  it('without a field, a general message', () => {
     expect(registerFailure(new ApiError(500))).toEqual({
       message: 'The server isn’t responding right now. Try again later.',
     });
@@ -39,9 +41,9 @@ describe('ошибка регистрации', () => {
   });
 });
 
-describe('приветствие', () => {
-  it('имя и роль', () => {
-    const me = { name: 'Берс Барахоев', roles: ['executor'] } as unknown as Me;
-    expect(welcomeText(me)).toBe('Здравствуйте, Берс! Вы вошли как technician.');
+describe('welcome message', () => {
+  it('name and role', () => {
+    const me = { name: 'Ben Carter', roles: ['executor'] } as unknown as Me;
+    expect(welcomeText(me)).toBe('Hello, Ben! You’re signed in as technician.');
   });
 });

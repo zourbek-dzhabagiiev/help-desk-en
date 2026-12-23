@@ -9,7 +9,7 @@ interface LoginState {
   signIn: (email: string, password: string) => Promise<void>;
 }
 
-/* После успеха экран входа размонтируется (PublicGate уводит на главную), поэтому busy не сбрасываем */
+/* On success the sign-in screen unmounts (PublicGate redirects to the home page), so busy is not reset */
 export function useLogin(): LoginState {
   const { login } = useSession();
   const toast = useToast();

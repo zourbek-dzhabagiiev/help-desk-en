@@ -5,13 +5,13 @@ export function RegisterDone() {
   return (
     <div className="state auth-done">
       <Icon name="circle-check" size="l" />
-      <h2>Заявка на доступ отправлена</h2>
+      <h2>Access request sent</h2>
       <p>
-        Администратор подтвердит аккаунт и выдаст роль. После этого войдите со своей почтой и
-        паролем.
+        The administrator will approve your account and give you a role. Then sign in with your
+        email and password.
       </p>
       <Link className="btn" to="/login">
-        На страницу входа
+        Go to sign-in
       </Link>
     </div>
   );

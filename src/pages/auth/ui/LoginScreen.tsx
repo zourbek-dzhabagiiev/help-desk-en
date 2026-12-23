@@ -10,8 +10,8 @@ export function LoginScreen() {
   const { notice } = useSession();
   const { busy, error, signIn } = useLogin();
   return (
-    <AuthLayout title="Вход">
-      <h2 className="auth-title">Вход</h2>
+    <AuthLayout title="Sign in">
+      <h2 className="auth-title">Sign in</h2>
       {notice ? (
         <p className="note warn" role="alert">
           <Icon name="clock" />
@@ -20,7 +20,7 @@ export function LoginScreen() {
       ) : null}
       <LoginForm busy={busy} error={error} onSubmit={signIn} />
       <p className="small muted">
-        Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
+        No account? <Link to="/register">Sign up</Link>
       </p>
       <DemoLogin disabled={busy} onPick={signIn} />
     </AuthLayout>

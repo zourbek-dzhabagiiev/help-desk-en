@@ -4,10 +4,10 @@ import { firstErrorField, type FieldErrors } from './validation';
 interface FormErrors<K extends string> {
   formRef: RefObject<HTMLFormElement | null>;
   errors: FieldErrors<K>;
-  /* Показывает ошибки и переводит фокус на первое проблемное поле */
+  /* Shows the errors and moves focus to the first invalid field */
   fail: (next: FieldErrors<K>) => void;
   reset: () => void;
-  /* Ошибка поля пропадает, как только в нём что-то меняют */
+  /* A field’s error disappears as soon as something in it changes */
   onChange: (e: ChangeEvent<HTMLFormElement>) => void;
 }
 

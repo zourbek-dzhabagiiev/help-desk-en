@@ -2,12 +2,12 @@ const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 const MIN_PASSWORD_LENGTH = 8;
 
 export const AUTH_MESSAGES = {
-  emailEmpty: 'Введите почту',
-  emailInvalid: 'Проверьте почту — нужен адрес вида name@campus.ru',
-  passwordEmpty: 'Введите пароль',
-  passwordShort: 'Пароль короче 8 символов',
-  nameEmpty: 'Как вас зовут?',
-  consentMissing: 'Без согласия мы не можем создать аккаунт',
+  emailEmpty: 'Enter your email',
+  emailInvalid: 'Check your email. It should look like name@campus.example',
+  passwordEmpty: 'Enter your password',
+  passwordShort: 'Password must be at least 8 characters',
+  nameEmpty: 'What’s your name?',
+  consentMissing: 'We can’t create an account without your consent',
 } as const;
 
 export type FieldErrors<K extends string> = Partial<Record<K, string>>;
@@ -39,7 +39,7 @@ export interface RegisterInput {
 
 export type RegisterField = keyof RegisterInput;
 
-/* Порядок ключей совпадает с порядком полей в форме: первое с ошибкой получает фокус */
+/* Key order matches the field order in the form: the first one with an error gets focus */
 export function validateRegister(input: RegisterInput): FieldErrors<RegisterField> {
   const errors: FieldErrors<RegisterField> = {};
   if (!input.name.trim()) errors.name = AUTH_MESSAGES.nameEmpty;
