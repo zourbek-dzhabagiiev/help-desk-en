@@ -4,7 +4,7 @@ import { loadText, type ExecutorLoad } from '../model/executor-load';
 
 interface ExecutorPickProps {
   rows: readonly ExecutorLoad[];
-  /* Нынешний исполнитель: выбрать его же нельзя */
+  /* The current technician can’t be picked again */
   current: UserId | null;
   picked: string;
   onPick: (id: string) => void;
@@ -13,7 +13,7 @@ interface ExecutorPickProps {
 export function ExecutorPick({ rows, current, picked, onPick }: ExecutorPickProps) {
   return (
     <fieldset>
-      <legend className="flabel">Исполнитель — первым самый свободный</legend>
+      <legend className="flabel">Technician (least busy first)</legend>
       <div className="pick">
         {rows.map(({ user, ...load }) => {
           const id = String(user.id);
@@ -30,7 +30,7 @@ export function ExecutorPick({ rows, current, picked, onPick }: ExecutorPickProp
               />
               <b>{user.name}</b>
               <Avatar name={user.name} />
-              <small>{isCurrent ? 'Назначен сейчас' : loadText({ user, ...load })}</small>
+              <small>{isCurrent ? 'Currently assigned' : loadText({ user, ...load })}</small>
             </label>
           );
         })}

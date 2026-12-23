@@ -5,7 +5,7 @@ import { executorLoad, loadText } from '../executor-load';
 
 const user = (id: number, over: Partial<User> = {}): User => ({
   id,
-  name: `Исполнитель ${id}`,
+  name: `Technician ${id}`,
   email: '',
   phone: '',
   roles: ['executor'],
@@ -13,7 +13,7 @@ const user = (id: number, over: Partial<User> = {}): User => ({
   ...over,
 });
 
-describe('загрузка исполнителей', () => {
+describe('technician workload', () => {
   const users = [
     user(1),
     user(2),
@@ -27,20 +27,20 @@ describe('загрузка исполнителей', () => {
     makeTicket({ id: 4, status: 'in_progress', assignee: 2, due_at: '2999-01-01T00:00:00Z' }),
   ];
 
-  it('берёт только активных исполнителей, самого свободного — первым', () => {
+  it('takes only active technicians, the least busy first', () => {
     const rows = executorLoad(users, tickets);
     expect(rows.map(r => r.user.id)).toEqual([2, 1]);
   });
 
-  it('считает «в работе», «ждёт», просроченные; закрытые не в счёте', () => {
+  it('counts in progress, waiting and overdue tickets, skipping closed ones', () => {
     const [, first] = executorLoad(users, tickets);
     expect(first).toMatchObject({ prog: 1, wait: 1, over: 1, total: 2 });
   });
 
-  it('подпись нагрузки склоняет слова и добавляет просрочки', () => {
+  it('the workload label adds the overdue count', () => {
     expect(executorLoad(users, tickets).map(loadText)).toEqual([
-      '1 в работе, 0 ждут начала',
-      '1 в работе, 1 ждёт начала, 1 просрочено',
+      '1 in progress, 0 waiting to start',
+      '1 in progress, 1 waiting to start, 1 overdue',
     ]);
   });
 });

@@ -1,19 +1,18 @@
 import { isActive } from '@/shared/config';
-import { plural } from '@/shared/lib/format';
 import { isOverdue, type Ticket } from '@/entities/ticket';
 import type { User } from '@/shared/auth';
 
 export interface ExecutorLoad {
   user: User;
-  /* В работе сейчас */
+  /* In progress right now */
   prog: number;
-  /* Назначены, но ещё не начаты */
+  /* Assigned but not started yet */
   wait: number;
   over: number;
   total: number;
 }
 
-/* Активные исполнители, первым — самый свободный */
+/* Active technicians, the least busy first */
 export function executorLoad(users: readonly User[], tickets: readonly Ticket[]): ExecutorLoad[] {
   return users
     .filter(u => u.roles.includes('executor') && u.status === 'active')
@@ -31,6 +30,4 @@ export function executorLoad(users: readonly User[], tickets: readonly Ticket[])
 }
 
 export const loadText = ({ prog, wait, over }: ExecutorLoad): string =>
-  `${prog} в работе, ${wait} ${plural(wait, 'ждёт', 'ждут', 'ждут')} начала${
-    over ? `, ${over} просрочено` : ''
-  }`;
+  `${prog} in progress, ${wait} waiting to start${over ? `, ${over} overdue` : ''}`;

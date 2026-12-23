@@ -30,27 +30,27 @@ export function AssignDialog({ ticket, refs, onClose }: AssignDialogProps) {
 
   const submit = async () => {
     const row = rows.find(r => String(r.user.id) === picked);
-    if (!row) throw new Error('Выберите исполнителя');
+    if (!row) throw new Error('Select a technician');
     const fresh = await assign.mutateAsync({ id: ticket.id, assigneeId: row.user.id });
-    finish(`Исполнитель назначен: ${row.user.name}`, fresh);
+    finish(`Technician assigned: ${row.user.name}`, fresh);
   };
 
   return (
     <Dialog
-      title={ticket.assignee ? 'Переназначить исполнителя' : 'Назначить исполнителя'}
-      ok="Назначить"
+      title={ticket.assignee ? 'Reassign technician' : 'Assign technician'}
+      ok="Assign"
       okIcon="user-plus"
-      cancel="Отмена"
+      cancel="Cancel"
       wide
       onSubmit={submit}
       onClose={onClose}
     >
       <TicketLine ticket={ticket} extra={placeOf(ticket, refs.locations)} />
-      {users.isError && <p className="err">Не удалось загрузить исполнителей.</p>}
-      {users.isPending && <p className="small muted">Загружаем исполнителей…</p>}
+      {users.isError && <p className="err">Couldn’t load technicians.</p>}
+      {users.isPending && <p className="small muted">Loading technicians…</p>}
       {users.data && rows.length === 0 && (
         <p className="small muted">
-          Нет активных исполнителей. Выдайте роль «Исполнитель» в разделе «Пользователи».
+          No active technicians. Give someone the “Technician” role in “Users”.
         </p>
       )}
       {rows.length > 0 && (
