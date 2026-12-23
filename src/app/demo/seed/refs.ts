@@ -4,16 +4,16 @@ import type { Building, Zone } from '@/shared/config';
 type Group = [slug: string, name: string, children: string[]];
 
 const GROUPS: Group[] = [
-  ['plumbing', 'Сантехника', ['Протечка', 'Засор', 'Кран или бачок']],
-  ['electricity', 'Электрика', ['Нет света', 'Розетка не работает']],
-  ['furniture', 'Мебель', ['Стул или кресло', 'Стол']],
-  ['cleaning', 'Уборка', ['Разлив', 'Мусор']],
-  ['it', 'Интернет и техника', ['Wi-Fi', 'Компьютер', 'Проектор']],
-  ['hvac', 'Климат', ['Жарко или холодно', 'Вентиляция']],
-  ['doors', 'Двери и замки', ['Замок', 'Доводчик']],
+  ['plumbing', 'Plumbing', ['Leak', 'Clog', 'Faucet or toilet tank']],
+  ['electricity', 'Electrical', ['No light', 'Outlet not working']],
+  ['furniture', 'Furniture', ['Chair or armchair', 'Table']],
+  ['cleaning', 'Cleaning', ['Spill', 'Trash']],
+  ['it', 'Internet and equipment', ['Wi-Fi', 'Computer', 'Projector']],
+  ['hvac', 'Climate', ['Too hot or cold', 'Ventilation']],
+  ['doors', 'Doors and locks', ['Lock', 'Door closer']],
 ];
 
-/* Разделы получают id 1–7, подкатегории — с 101 по порядку */
+/* Groups get ids 1–7, subcategories are numbered from 101 in order */
 export const CATEGORIES: CategoryDto[] = (() => {
   let child = 100;
   return GROUPS.flatMap(([slug, name, children], i) => [
@@ -31,18 +31,18 @@ export const CATEGORIES: CategoryDto[] = (() => {
 type Room = [building: Building, floor: number, zone: Zone, name: string];
 
 const ROOMS: Room[] = [
-  ['A', 1, 'cluster', 'Кластер «Север»'],
-  ['A', 1, 'kitchen', 'Кухня 1 этажа'],
-  ['A', 1, 'wc', 'Санузел 1 этажа'],
-  ['A', 2, 'cluster', 'Кластер «Юг»'],
-  ['A', 2, 'meeting', 'Переговорная 201'],
-  ['A', 2, 'game', 'Игровая'],
-  ['A', 3, 'cluster', 'Кластер «Горы»'],
-  ['A', 3, 'tech', 'Серверная'],
-  ['B', 1, 'meeting', 'Переговорная «Башня»'],
-  ['B', 1, 'kitchen', 'Кухня корпуса Б'],
-  ['B', 2, 'cluster', 'Кластер «Река»'],
-  ['B', 2, 'wc', 'Санузел 2 этажа'],
+  ['A', 1, 'cluster', 'North cluster'],
+  ['A', 1, 'kitchen', '1st floor kitchen'],
+  ['A', 1, 'wc', '1st floor restroom'],
+  ['A', 2, 'cluster', 'South cluster'],
+  ['A', 2, 'meeting', 'Meeting room 201'],
+  ['A', 2, 'game', 'Game room'],
+  ['A', 3, 'cluster', 'Mountain cluster'],
+  ['A', 3, 'tech', 'Server room'],
+  ['B', 1, 'meeting', 'Tower meeting room'],
+  ['B', 1, 'kitchen', 'Building B kitchen'],
+  ['B', 2, 'cluster', 'River cluster'],
+  ['B', 2, 'wc', '2nd floor restroom'],
 ];
 
 export const LOCATIONS: LocationDto[] = ROOMS.map(([building, floor, zone, name], i) => ({

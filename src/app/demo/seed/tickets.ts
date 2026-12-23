@@ -1,6 +1,6 @@
 import type { Priority, Status } from '@/shared/config';
 
-/* Пользователи по id из seed/users: 1 — Хади, 2 — Берс, 4 и 5 — исполнители, 6 — Амина */
+/* User ids from seed/users: 1 is Hannah, 2 is Ben, 4 and 5 are technicians, 6 is Amy */
 export interface TicketSpec {
   title: string;
   text: string;
@@ -11,9 +11,9 @@ export interface TicketSpec {
   status: Status;
   by: number;
   to?: number;
-  /* сколько часов назад создана */
+  /* how many hours ago it was created */
   ago: number;
-  /* через сколько часов после создания выполнена */
+  /* how many hours after creation it was completed */
   took?: number;
   rating?: number;
   photo?: boolean;
@@ -22,11 +22,11 @@ export interface TicketSpec {
 
 export const TICKETS: TicketSpec[] = [
   {
-    title: 'Искрит розетка у окна',
-    text: 'При включении зарядки из розетки летят искры.',
+    title: 'Outlet sparking by the window',
+    text: 'Sparks fly out of the outlet when I plug in a charger.',
     category: 105,
     location: 1,
-    detail: 'ряд у окна',
+    detail: 'window row',
     priority: 'critical',
     status: 'new',
     by: 1,
@@ -34,8 +34,8 @@ export const TICKETS: TicketSpec[] = [
     photo: true,
   },
   {
-    title: 'Не закрывается дверь переговорной',
-    text: 'Доводчик сорван, дверь хлопает и не защёлкивается.',
+    title: 'Meeting room door won’t close',
+    text: 'The door closer came loose, so the door slams and won’t latch.',
     category: 116,
     location: 5,
     priority: 'normal',
@@ -44,8 +44,8 @@ export const TICKETS: TicketSpec[] = [
     ago: 1,
   },
   {
-    title: 'Течёт кран на кухне',
-    text: 'Капает из-под смесителя, на столешнице лужа.',
+    title: 'Kitchen faucet is leaking',
+    text: 'It drips from under the faucet, and there’s a puddle on the counter.',
     category: 103,
     location: 2,
     priority: 'high',
@@ -53,11 +53,11 @@ export const TICKETS: TicketSpec[] = [
     by: 1,
     to: 2,
     ago: 3,
-    comment: 'Подставили ведро, но оно быстро наполняется.',
+    comment: 'We put a bucket under it, but it fills up fast.',
   },
   {
-    title: 'Сломан стул в кластере',
-    text: 'Отломилась спинка.',
+    title: 'Broken chair in the cluster',
+    text: 'The backrest snapped off.',
     category: 106,
     location: 4,
     priority: 'low',
@@ -67,8 +67,8 @@ export const TICKETS: TicketSpec[] = [
     ago: 30,
   },
   {
-    title: 'Пропадает Wi-Fi на третьем этаже',
-    text: 'Сеть отваливается каждые несколько минут.',
+    title: 'Wi-Fi keeps dropping on the third floor',
+    text: 'The network cuts out every few minutes.',
     category: 110,
     location: 7,
     priority: 'high',
@@ -76,11 +76,11 @@ export const TICKETS: TicketSpec[] = [
     by: 1,
     to: 2,
     ago: 10,
-    comment: 'Особенно плохо в дальнем углу.',
+    comment: 'It’s worst in the far corner.',
   },
   {
-    title: 'Душно в кластере «Река»',
-    text: 'Вентиляция не гудит, окна не спасают.',
+    title: 'Stuffy in the River cluster',
+    text: 'The ventilation is silent, and opening the windows doesn’t help.',
     category: 113,
     location: 11,
     priority: 'normal',
@@ -90,8 +90,8 @@ export const TICKETS: TicketSpec[] = [
     ago: 8,
   },
   {
-    title: 'Не работает проектор',
-    text: 'Проектор включается, но показывает чёрный экран.',
+    title: 'Projector isn’t working',
+    text: 'It turns on but only shows a black screen.',
     category: 112,
     location: 9,
     priority: 'normal',
@@ -103,8 +103,8 @@ export const TICKETS: TicketSpec[] = [
     photo: true,
   },
   {
-    title: 'Засор в раковине',
-    text: 'Вода уходит очень медленно.',
+    title: 'Clogged sink',
+    text: 'The water drains very slowly.',
     category: 102,
     location: 3,
     priority: 'normal',
@@ -115,8 +115,8 @@ export const TICKETS: TicketSpec[] = [
     took: 30,
   },
   {
-    title: 'Перегорели лампы в игровой',
-    text: 'Не горят две лампы над столом.',
+    title: 'Lights burned out in the game room',
+    text: 'Two lamps above the table are out.',
     category: 104,
     location: 6,
     priority: 'normal',
@@ -127,8 +127,8 @@ export const TICKETS: TicketSpec[] = [
     took: 47,
   },
   {
-    title: 'Разлили кофе на ковёр',
-    text: 'Большое пятно у входа.',
+    title: 'Coffee spilled on the carpet',
+    text: 'There’s a big stain by the entrance.',
     category: 108,
     location: 4,
     priority: 'low',
@@ -140,8 +140,8 @@ export const TICKETS: TicketSpec[] = [
     rating: 5,
   },
   {
-    title: 'Заедает замок серверной',
-    text: 'Ключ поворачивается с трудом.',
+    title: 'Server room lock keeps sticking',
+    text: 'The key is hard to turn.',
     category: 115,
     location: 8,
     priority: 'high',
@@ -153,8 +153,8 @@ export const TICKETS: TicketSpec[] = [
     rating: 4,
   },
   {
-    title: 'Шатается стол',
-    text: 'Стол качается, чай проливается.',
+    title: 'Wobbly table',
+    text: 'The table rocks, and tea spills over.',
     category: 107,
     location: 10,
     priority: 'low',
@@ -166,8 +166,8 @@ export const TICKETS: TicketSpec[] = [
     rating: 3,
   },
   {
-    title: 'Переполнены урны',
-    text: 'После мероприятия не вынесли мусор.',
+    title: 'Trash cans overflowing',
+    text: 'Nobody took the trash out after the event.',
     category: 109,
     location: 10,
     priority: 'normal',
@@ -179,8 +179,8 @@ export const TICKETS: TicketSpec[] = [
     rating: 5,
   },
   {
-    title: 'Не греет батарея',
-    text: 'В переговорной холодно.',
+    title: 'Radiator isn’t heating',
+    text: 'It’s cold in the meeting room.',
     category: 113,
     location: 5,
     priority: 'normal',
@@ -192,8 +192,8 @@ export const TICKETS: TicketSpec[] = [
     rating: 4,
   },
   {
-    title: 'Монитор мерцает',
-    text: 'Изображение дрожит на рабочем месте 14.',
+    title: 'Flickering monitor',
+    text: 'The picture keeps jittering at desk 14.',
     category: 111,
     location: 1,
     priority: 'normal',
@@ -205,8 +205,8 @@ export const TICKETS: TicketSpec[] = [
     rating: 5,
   },
   {
-    title: 'Подтекает бачок',
-    text: 'Вода постоянно шумит.',
+    title: 'Toilet tank is leaking',
+    text: 'You can hear water running nonstop.',
     category: 103,
     location: 12,
     priority: 'high',
@@ -218,8 +218,8 @@ export const TICKETS: TicketSpec[] = [
     rating: 2,
   },
   {
-    title: 'Повесить доску',
-    text: 'Нужно повесить маркерную доску.',
+    title: 'Mount a whiteboard',
+    text: 'We need a whiteboard put up on the wall.',
     category: 107,
     location: 7,
     priority: 'low',

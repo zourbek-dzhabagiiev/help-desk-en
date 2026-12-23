@@ -42,7 +42,7 @@ function draft(db: Db, spec: TicketSpec, created: number): DbTicket {
   };
 }
 
-/* Проводит заявку по тем же шагам, что и действия в интерфейсе, расставляя время в прошлом */
+/* Takes a ticket through the same steps as the UI actions, with timestamps in the past */
 function advance(db: Db, t: DbTicket, spec: TicketSpec, created: number, now: number): void {
   const [react] = PRIORITY[spec.priority].sla;
   const assignedAt = Math.min(created + react * HOUR * 0.5, (created + now) / 2);
@@ -57,7 +57,7 @@ function advance(db: Db, t: DbTicket, spec: TicketSpec, created: number, now: nu
     if (spec.status === 'assigned' || spec.status === 'new') return;
   }
   if (spec.status === 'cancelled') {
-    t.cancel_reason = 'Доску повесили своими силами';
+    t.cancel_reason = 'We put the board up ourselves';
     return moveTo({ ...admin, now: assignedAt }, t, 'cancelled');
   }
   const executor = { db, now: Math.min(assignedAt + HOUR, now - 1), actor: spec.to ?? ADMIN_ID };
@@ -69,7 +69,7 @@ function finish(db: Db, t: DbTicket, spec: TicketSpec, created: number, now: num
   const doneAt = Math.min(created + (spec.took ?? 1) * HOUR, now - HOUR / 2);
   const executor = { db, now: doneAt, actor: spec.to ?? ADMIN_ID };
   t.completed_at = at(doneAt);
-  t.resolution = 'Работы выполнены, всё проверено.';
+  t.resolution = 'Work completed and checked.';
   moveTo(executor, t, 'done');
   notify(executor, t, 'ticket_completed');
   const later = { db, now: Math.min(doneAt + HOUR, now - 1), actor: spec.by };
@@ -77,13 +77,13 @@ function finish(db: Db, t: DbTicket, spec: TicketSpec, created: number, now: num
     t.completed_at = null;
     t.reopen_count = 1;
     Object.assign(t, deadlines(t.priority, later.now));
-    moveTo(later, t, 'reopened', 'Одна лампа снова погасла');
+    moveTo(later, t, 'reopened', 'One of the lamps went out again');
     notify(later, t, 'ticket_reopened');
   }
   if (spec.status === 'closed') {
     t.closed_at = at(later.now);
     t.rating = spec.rating ?? 5;
-    moveTo(later, t, 'closed', 'Спасибо!');
+    moveTo(later, t, 'closed', 'Thank you!');
   }
 }
 
@@ -110,7 +110,7 @@ function decorate(db: Db, t: DbTicket, spec: TicketSpec, created: number): void 
 export function seedDb(now: number): Db {
   const users: DbUser[] = seedUsers();
   const db: Db = { users, tickets: [], notifications: [], lastId: 0 };
-  /* Старые заявки создаются первыми, чтобы номера росли вместе с датой */
+  /* Older tickets are created first so that numbers grow with the date */
   for (const spec of [...TICKETS].sort((a, b) => b.ago - a.ago)) {
     const created = now - spec.ago * HOUR;
     const t = draft(db, spec, created);

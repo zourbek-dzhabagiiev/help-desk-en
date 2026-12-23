@@ -20,8 +20,10 @@ describe('demo API: sign-in', () => {
     const attempt = (email: string, password = DEMO_PASSWORD) =>
       anon.raw('POST', '/auth/login/', { body: { email, password } });
     expect((await attempt(DEMO_ACCOUNTS[0]?.email ?? '', 'wrong-pass')).status).toBe(401);
-    expect((await errorOf(await attempt('newcomer@campus.ru'))).code).toBe('USER_NOT_APPROVED');
-    expect((await errorOf(await attempt('blocked@campus.ru'))).code).toBe('USER_BLOCKED');
+    expect((await errorOf(await attempt('newcomer@campus.example'))).code).toBe(
+      'USER_NOT_APPROVED',
+    );
+    expect((await errorOf(await attempt('blocked@campus.example'))).code).toBe('USER_BLOCKED');
   });
 
   it('refreshes the access token and answers 401 without one', async () => {
@@ -69,7 +71,7 @@ describe('demo API: users', () => {
     const api = createClient();
     const admin = await api.admin();
     const users = await admin.call<UserDto[]>('GET', '/users/');
-    const id = users.find(u => u.email === 'newcomer@campus.ru')?.id;
+    const id = users.find(u => u.email === 'newcomer@campus.example')?.id;
     await admin.call('POST', `/users/${id}/approve/`, { body: { role: 'employee' } });
     const added = await admin.call<UserDto>('POST', `/users/${id}/roles/`, {
       body: { role: 'executor' },
@@ -77,7 +79,7 @@ describe('demo API: users', () => {
     expect(added.role_codes).toContain('executor');
     const removed = await admin.call<UserDto>('DELETE', `/users/${id}/roles/executor/`);
     expect(removed.role_codes).toEqual(['employee']);
-    const user = await api.login('newcomer@campus.ru');
+    const user = await api.login('newcomer@campus.example');
     await admin.call('POST', `/users/${id}/block/`);
     expect(await user.status('GET', '/auth/me/')).toBe(401);
   });
