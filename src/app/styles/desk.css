@@ -1593,6 +1593,9 @@ table.tbl {
 .tbl td.c-due {
   min-width: 190px;
 }
+.tbl td.c-who {
+  white-space: nowrap;
+}
 .tbl td.c-due .due {
   white-space: normal;
   align-items: flex-start;
@@ -3270,6 +3273,18 @@ dialog.dlg.out::backdrop {
 @media (max-width: 1180px) {
   .g2 {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1101px) and (max-width: 1320px) {
+  .tbl.cards th,
+  .tbl.cards td {
+    padding-inline: 10px;
+  }
+  .tbl.cards td.c-main {
+    min-width: 200px;
+  }
+  .tbl.cards td.c-due {
+    min-width: 150px;
   }
 }
 @media (max-width: 1100px) {

@@ -16,7 +16,10 @@ const ICONS: Record<string, IconName> = {
 
 /* “Resolution: 3h left”: the deadline text starts lowercase so it reads as one phrase */
 export function dueText({ k, text }: DueLine): string {
-  return k ? `${k}: ${text.charAt(0).toLowerCase()}${text.slice(1)}` : text;
+  if (!k) return text;
+  /* Non-breaking spaces: a narrow column may wrap only after the colon */
+  const rest = `${text.charAt(0).toLowerCase()}${text.slice(1)}`.replaceAll(' ', '\u00a0');
+  return `${k}: ${rest}`;
 }
 
 export function dueView(t: Ticket): DueView {
