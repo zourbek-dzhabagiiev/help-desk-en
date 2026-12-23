@@ -7,7 +7,7 @@ interface BusyButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function BusyButton({
   busy,
-  busyLabel = 'Сохраняем…',
+  busyLabel = 'Saving…',
   type = 'button',
   disabled,
   children,

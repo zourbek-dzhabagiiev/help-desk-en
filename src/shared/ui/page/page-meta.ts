@@ -2,13 +2,13 @@ import { createContext, useContext, useEffect } from 'react';
 
 export interface Crumb {
   label: string;
-  /* Без адреса — последняя крошка, текущая страница */
+  /* No address means the last crumb, the current page */
   to?: string;
-  /* Номер заявки и подобное набирается моноширинными цифрами */
+  /* Ticket numbers and the like are set in monospaced digits */
   num?: boolean;
 }
 
-/* Что экран сообщает оболочке: заголовок в шапке и вкладке, крошки, нужен ли поиск */
+/* What a screen tells the shell: header and tab title, breadcrumbs, whether search is needed */
 export interface PageMeta {
   title: string;
   docTitle?: string;
@@ -27,13 +27,13 @@ export const PageMetaContext = createContext<PageMetaValue | null>(null);
 
 export const usePageMetaState = (): PageMetaValue => {
   const value = useContext(PageMetaContext);
-  if (!value) throw new Error('usePageMeta вызван вне Shell');
+  if (!value) throw new Error('usePageMeta called outside Shell');
   return value;
 };
 
 const APP_TITLE = 'Campus Desk';
 
-/* Данные сравниваются по содержимому, поэтому новый массив крошек на каждый рендер не зацикливает эффект */
+/* Data is compared by content, so a new breadcrumbs array on every render doesn’t loop the effect */
 export function usePageMeta(meta: PageMeta): void {
   const { setMeta } = usePageMetaState();
   const key = JSON.stringify(meta);

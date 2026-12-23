@@ -5,8 +5,8 @@ const CLOSE_MS = 200;
 const PAGE = '#page';
 const FIRST_FIELD = '.db :is(input, textarea, select):not(:disabled):not([type="hidden"])';
 
-/* Открывает <dialog> модально при появлении, закрывает с анимацией и возвращает фокус на кнопку,
-   с которой диалог открыли. Фокус при открытии уходит на первое поле, а не на «×» */
+/* Opens the <dialog> modally on mount, closes it with animation and returns focus to the button
+   that opened it. On open, focus goes to the first field, not to “×” */
 export function useDialogLifecycle(ref: RefObject<HTMLDialogElement | null>, onClose: () => void) {
   const { prefs } = useUiPrefs();
   const [opener] = useState(() => document.activeElement);
@@ -26,7 +26,7 @@ export function useDialogLifecycle(ref: RefObject<HTMLDialogElement | null>, onC
     const finish = () => {
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
       onCloseRef.current();
-      /* Успешное действие часто убирает саму кнопку (статус сменился): фокус не должен пропасть */
+      /* Success often removes the button itself (the status changed): focus must not get lost */
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
           if (document.activeElement === document.body)

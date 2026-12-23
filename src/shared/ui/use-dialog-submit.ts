@@ -1,8 +1,8 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { dialogErrorText } from './dialog-error';
 
-/* Отправка формы диалога: пока действие выполняется, повторные отправки игнорируются,
-   исключение превращается в текст ошибки, успех закрывает диалог */
+/* Dialog form submit: repeat submits are ignored while the action runs,
+   an exception becomes error text, success closes the dialog */
 export function useDialogSubmit(
   action: (() => void | Promise<void>) | undefined,
   close: () => void,

@@ -2,10 +2,10 @@ import { useId, type HTMLAttributes, type ReactNode } from 'react';
 
 interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'className'> {
   title?: ReactNode;
-  /* Доступное имя, если заголовка нет */
+  /* Accessible name when there is no title */
   label?: string;
   count?: number;
-  /* Элемент справа в шапке: ссылка или кнопка */
+  /* Element on the right of the header: a link or a button */
   action?: ReactNode;
   pad?: boolean;
   className?: string;

@@ -10,7 +10,7 @@ export interface ActiveToast {
   leaving: boolean;
 }
 
-/* Один тост за раз: новый заменяет прежний и заново запускает его таймеры */
+/* One toast at a time: a new one replaces the old and restarts its timers */
 export function useToastState() {
   const { prefs } = useUiPrefs();
   const [active, setActive] = useState<ActiveToast | null>(null);

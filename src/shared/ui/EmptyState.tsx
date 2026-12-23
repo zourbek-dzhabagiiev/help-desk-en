@@ -5,11 +5,11 @@ import type { IconName } from './icon-names';
 interface EmptyStateProps {
   text: ReactNode;
   icon?: IconName;
-  /* Кнопка или ссылка под текстом */
+  /* A button or link under the text */
   children?: ReactNode;
 }
 
-/* Пустой список внутри панели; полноэкранные состояния — StatePanel в layout */
+/* An empty list inside a panel; full-screen states use StatePanel */
 export function EmptyState({ text, icon = 'inbox', children }: EmptyStateProps) {
   return (
     <div className="state compact">

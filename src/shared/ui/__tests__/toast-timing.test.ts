@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { toastLeaveTime, toastLifetime } from '../toast-timing';
 
-describe('время жизни тоста', () => {
-  it('с кнопкой «Отменить» живёт дольше обычного', () => {
+describe('toast lifetime', () => {
+  it('lasts longer with an “Undo” button', () => {
     expect(toastLifetime(true)).toBeGreaterThan(toastLifetime(false));
   });
-  it('без анимаций уходит сразу', () => {
+  it('leaves at once without animations', () => {
     expect(toastLeaveTime(true)).toBe(0);
     expect(toastLeaveTime(false)).toBeGreaterThan(0);
   });

@@ -1,4 +1,4 @@
-/* Имена символов SVG-спрайта из index.html */
+/* Symbol names of the SVG sprite in index.html */
 export const ICON_NAMES = [
   'armchair',
   'arrow-left',
@@ -80,6 +80,6 @@ export const ICON_NAMES = [
 
 export type IconName = (typeof ICON_NAMES)[number];
 
-/* Имя значка приходит с сервера строкой: неизвестное заменяем запасным */
+/* The server sends the icon name as a string: unknown ones get a fallback */
 export const iconNameOr = (name: string | undefined, fallback: IconName): IconName =>
   ICON_NAMES.find(n => n === name) ?? fallback;

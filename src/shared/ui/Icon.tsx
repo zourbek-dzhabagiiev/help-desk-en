@@ -6,8 +6,8 @@ interface IconProps {
   className?: string;
 }
 
-/* Значки лежат в спрайте внутри index.html; сам значок скрыт от читалок экрана,
-   подпись всегда пишется текстом рядом или в aria-label кнопки */
+/* Icons come from a sprite inside index.html; the icon itself is hidden from screen readers,
+   the label is always text next to it or the button’s aria-label */
 export function Icon({ name, size, className }: IconProps) {
   const classes = ['ic', size, className].filter(Boolean).join(' ');
   return (

@@ -10,9 +10,9 @@ interface FieldProps {
   label: string;
   error?: string;
   hint?: string;
-  /* Например `full` — поле на всю ширину сетки .fgrid */
+  /* For example `full`: a field spanning the whole .fgrid grid */
   className?: string;
-  /* Получает id и aria-атрибуты, которые нужно отдать полю ввода */
+  /* Receives the id and aria attributes to pass to the input */
   children: (control: FieldControlProps) => ReactNode;
 }
 

@@ -7,7 +7,7 @@ export interface SegmentOption<T extends string> {
   value: T;
   label: string;
   icon?: IconName;
-  /* Только значок: подпись остаётся для читалок экрана и всплывающей подсказки */
+  /* Icon only: the label stays for screen readers and the tooltip */
   iconOnly?: boolean;
 }
 
@@ -17,11 +17,11 @@ interface SegmentedProps<T extends string> {
   options: readonly SegmentOption<T>[];
   value: T;
   onChange: (value: T) => void;
-  /* Имя «линзы» для плавного перетекания между вариантами */
+  /* Name of the “lens” that flows between options */
   flip?: string;
 }
 
-/* Переключатель на радиокнопках: стрелки и фокус работают средствами браузера */
+/* A radio-button switch: arrows and focus work natively */
 export function Segmented<T extends string>({
   name,
   label,

@@ -7,9 +7,9 @@ import { useDialogSubmit } from './use-dialog-submit';
 
 interface DialogProps {
   title: string;
-  /* Диалог живёт, пока он смонтирован: вызывается после закрытия, родитель убирает его */
+  /* The dialog lives while mounted: called after closing so the parent removes it */
   onClose: () => void;
-  /* Асинхронное действие. Ошибку нужно бросить: текст появится под формой, диалог останется */
+  /* Async action. Throw on failure: the text appears under the form and the dialog stays */
   onSubmit?: () => void | Promise<void>;
   ok?: string;
   okIcon?: IconName;
@@ -58,7 +58,7 @@ export function Dialog({ title, onClose, onSubmit, wide, children, ...labels }: 
       <form noValidate onSubmit={submit}>
         <div className="dh">
           <h2 id={titleId}>{title}</h2>
-          <button type="button" className="ibtn" aria-label="Закрыть" onClick={requestClose}>
+          <button type="button" className="ibtn" aria-label="Close" onClick={requestClose}>
             <Icon name="x" />
           </button>
         </div>

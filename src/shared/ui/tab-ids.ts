@@ -1,6 +1,6 @@
 export const tabId = (idBase: string, id: string) => `${idBase}-tab-${id}`;
 
-/* Атрибуты панели содержимого: подставляются в её корневой элемент */
+/* Attributes of the tab panel, spread onto its root element */
 export function tabPanelProps(idBase: string, value: string) {
   return {
     role: 'tabpanel',

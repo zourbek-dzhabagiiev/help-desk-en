@@ -17,9 +17,9 @@ interface TabsProps<T extends string> {
   value: T;
   onChange: (id: T) => void;
   label: string;
-  /* Общий префикс id: по нему вкладки и панель находят друг друга */
+  /* Shared id prefix that lets tabs and panel find each other */
   idBase: string;
-  /* Имя пилюли для плавного перетекания между вкладками */
+  /* Name of the pill that flows between tabs */
   flip?: string;
 }
 

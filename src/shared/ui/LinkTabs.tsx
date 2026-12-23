@@ -14,7 +14,7 @@ interface LinkTabsProps {
   flip?: string;
 }
 
-/* Подборки-ссылки: выбор живёт в адресе (`?view=…`), поэтому это навигация, а не вкладки с панелью */
+/* Views as links: the choice lives in the address (`?view=…`), so this is navigation, not tabs with a panel */
 export function LinkTabs({ items, label, flip = 'tabs' }: LinkTabsProps) {
   return (
     <nav className="tabs" aria-label={label}>

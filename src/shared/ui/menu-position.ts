@@ -1,8 +1,8 @@
 const GAP = 6;
 const EDGE = 8;
 
-/* Карточка меню у кнопки: выравнивается по её правому краю, не вылезает за экран
-   и раскрывается вверх, если внизу не хватает места */
+/* Menu card by its button: aligned to the right edge, kept on screen
+   and opened upwards when there is no room below */
 export function placeMenu(menu: HTMLElement, anchor: HTMLElement): void {
   const r = anchor.getBoundingClientRect();
   const w = menu.offsetWidth;

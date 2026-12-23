@@ -5,7 +5,7 @@ import { useUiPrefs } from '@/shared/lib/ui-prefs';
 export function ThemeToggle() {
   const { prefs, toggleTheme } = useUiPrefs();
   const light = prefs.theme === 'light';
-  const label = light ? 'Тёмная тема' : 'Светлая тема';
+  const label = light ? 'Dark theme' : 'Light theme';
   return (
     <button
       type="button"

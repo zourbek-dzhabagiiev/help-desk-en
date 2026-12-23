@@ -3,12 +3,12 @@ import { usePageMeta, type PageMeta } from './page-meta';
 
 interface PageProps extends PageMeta {
   sub?: ReactNode;
-  /* Кнопки справа от заголовка */
+  /* Buttons to the right of the title */
   action?: ReactNode;
   children?: ReactNode;
 }
 
-/* Оболочка экрана: сообщает шапке заголовок и крошки и рисует заголовок страницы */
+/* Screen wrapper: passes title and breadcrumbs to the header and renders the page heading */
 export function Page({ sub, action, children, ...meta }: PageProps) {
   usePageMeta(meta);
   return (

@@ -20,7 +20,7 @@ interface MenuProps {
   anchor: HTMLElement;
   items: readonly MenuEntry[];
   head?: ReactNode;
-  /* refocus — вернуть фокус на кнопку, открывшую меню (после Esc) */
+  /* refocus returns focus to the button that opened the menu (after Esc) */
   onClose: (refocus: boolean) => void;
 }
 
@@ -64,7 +64,7 @@ function MenuRow({ item, onClose }: { item: MenuItem; onClose: MenuProps['onClos
       role="menuitem"
       className={[item.danger && 'danger', item.current && 'cur'].filter(Boolean).join(' ')}
       onClick={() => {
-        /* Фокус возвращается на кнопку меню до выбора: диалог из пункта запомнит её как место возврата */
+        /* Focus returns to the menu button before selection: a dialog opened by the item remembers it */
         onClose(true);
         item.onSelect();
       }}
@@ -76,7 +76,7 @@ function MenuRow({ item, onClose }: { item: MenuItem; onClose: MenuProps['onClos
   );
 }
 
-/* На компьютере — карточка у кнопки, на телефоне — нижняя шторка с затемнением */
+/* A card next to the button on desktop, a bottom sheet with a backdrop on phones */
 export function Menu({ anchor, items, head, onClose }: MenuProps) {
   const sheet = useMediaQuery('(max-width: 760px)');
   const { ref, onKeyDown } = useMenuBehavior(anchor, sheet, onClose);

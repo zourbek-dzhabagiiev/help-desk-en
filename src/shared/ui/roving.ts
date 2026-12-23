@@ -5,9 +5,9 @@ const STEP_KEYS: Record<Axis, { next: string; prev: string }> = {
   horizontal: { next: 'ArrowRight', prev: 'ArrowLeft' },
 };
 
-/* Куда перевести фокус в списке из `count` пунктов по стрелкам, Home и End.
-   Список замкнут в кольцо; `current` = -1, если фокус ещё не на пункте.
-   null — клавиша не навигационная. */
+/* Where arrows, Home and End move focus in a list of `count` items.
+   The list wraps around; `current` is -1 when no item is focused yet.
+   null: not a navigation key. */
 export function rovingIndex(
   key: string,
   current: number,

@@ -6,7 +6,7 @@ interface ToastProps {
   onUndo?: () => void;
 }
 
-/* Тост — ручной popover: он попадает в верхний слой и виден поверх открытых диалогов и «Оформления» */
+/* A toast is a manual popover: in the top layer it shows above open dialogs and “Appearance” */
 export function Toast({ message, leaving, onUndo }: ToastProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -25,7 +25,7 @@ export function Toast({ message, leaving, onUndo }: ToastProps) {
       <span>{message}</span>
       {onUndo ? (
         <button type="button" onClick={onUndo}>
-          Отменить
+          Undo
         </button>
       ) : null}
     </div>

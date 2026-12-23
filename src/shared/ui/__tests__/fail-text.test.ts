@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { ApiError, ERROR_CODES } from '@/shared/api';
 import { failText } from '../use-fail-toast';
 
-describe('текст ошибки для тоста', () => {
-  it('для неизвестной ошибки — общая фраза', () => {
-    expect(failText(new Error('x'))).toBe('Что-то пошло не так. Попробуйте ещё раз.');
+describe('toast error text', () => {
+  it('an unknown error gets a generic phrase', () => {
+    expect(failText(new Error('x'))).toBe('Something went wrong. Try again.');
   });
-  it('для истёкшей сессии — ничего', () => {
+  it('an expired session gets nothing', () => {
     expect(failText(new ApiError(401, { code: ERROR_CODES.sessionExpired }))).toBeNull();
   });
 });

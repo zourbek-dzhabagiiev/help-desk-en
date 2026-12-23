@@ -1,9 +1,9 @@
 import { isApiError, isSessionExpired } from '@/shared/api';
 import { useToast } from './toast-context';
 
-const FALLBACK = 'Что-то пошло не так. Попробуйте ещё раз.';
+const FALLBACK = 'Something went wrong. Try again.';
 
-/* Текст ошибки для тоста; null — показывать нечего: истёкшую сессию обрабатывает сам вход */
+/* Error text for a toast; null: nothing to show, sign-in handles an expired session */
 export function failText(error: unknown): string | null {
   if (isSessionExpired(error)) return null;
   return isApiError(error) ? error.text : FALLBACK;

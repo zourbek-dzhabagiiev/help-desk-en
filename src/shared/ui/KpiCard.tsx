@@ -9,7 +9,7 @@ interface KpiCardProps {
   to: string;
   detail?: string;
   icon?: IconName;
-  /* Показатель в тревожном состоянии: подсвечивается красным */
+  /* A metric in an alarming state is highlighted red */
   bad?: boolean;
 }
 

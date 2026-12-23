@@ -24,19 +24,19 @@ export function StatePanel({ icon, title, text, alert, children }: StatePanelPro
 }
 
 export function NotFound({
-  text = 'Такой страницы нет. Возможно, ссылка устарела или в ней опечатка.',
+  text = 'There’s no such page. The link may be out of date or mistyped.',
 }: {
   text?: string;
 }) {
   return (
-    <Page title="Не нашли">
-      <StatePanel icon="search" title="Страница не найдена" text={text}>
+    <Page title="Not found">
+      <StatePanel icon="search" title="Page not found" text={text}>
         <div className="row-flex">
           <Link className="btn pri" to="/">
-            На обзор
+            Go to overview
           </Link>
           <Link className="btn" to="/tickets">
-            К заявкам
+            Go to tickets
           </Link>
         </div>
       </StatePanel>
