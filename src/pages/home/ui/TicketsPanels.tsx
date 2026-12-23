@@ -17,7 +17,7 @@ interface QueuePanelProps extends PanelsProps {
 
 export function QueuePanel({ tickets, onAssign, ...ctx }: QueuePanelProps) {
   return (
-    <Panel title="Очередь без исполнителя" count={tickets.length}>
+    <Panel title="Unassigned queue" count={tickets.length}>
       {tickets.length ? (
         <div className="rows">
           {tickets.map(t => (
@@ -29,7 +29,7 @@ export function QueuePanel({ tickets, onAssign, ...ctx }: QueuePanelProps) {
               action={
                 <button type="button" className="btn sm" onClick={() => onAssign(t)}>
                   <Icon name="user-plus" size="s" />
-                  Назначить
+                  Assign
                   <span className="sr-only"> {t.number}</span>
                 </button>
               }
@@ -37,7 +37,7 @@ export function QueuePanel({ tickets, onAssign, ...ctx }: QueuePanelProps) {
           ))}
         </div>
       ) : (
-        <EmptyState text="Очередь пуста — все заявки распределены." />
+        <EmptyState text="The queue is empty. Every ticket is assigned." />
       )}
     </Panel>
   );
@@ -45,7 +45,7 @@ export function QueuePanel({ tickets, onAssign, ...ctx }: QueuePanelProps) {
 
 export function OverduePanel({ tickets, ...ctx }: PanelsProps & { tickets: readonly Ticket[] }) {
   return (
-    <Panel title="Горит по срокам выполнения" count={tickets.length}>
+    <Panel title="Overdue resolution" count={tickets.length}>
       {tickets.length ? (
         <div className="rows">
           {tickets.map(t => (
@@ -53,7 +53,7 @@ export function OverduePanel({ tickets, ...ctx }: PanelsProps & { tickets: reado
           ))}
         </div>
       ) : (
-        <EmptyState text="Просрочек нет." />
+        <EmptyState text="Nothing overdue." />
       )}
     </Panel>
   );

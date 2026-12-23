@@ -8,7 +8,7 @@ afterEach(() => vi.useRealTimers());
 
 const user = (id: number, over: Partial<User> = {}): User => ({
   id,
-  name: `Имя ${id}`,
+  name: `Name ${id}`,
   email: `u${id}@example.com`,
   phone: '',
   roles: ['executor'],
@@ -16,8 +16,8 @@ const user = (id: number, over: Partial<User> = {}): User => ({
   ...over,
 });
 
-describe('обзор администратора', () => {
-  it('очередь — заявки без исполнителя, срочные по реакции первыми', () => {
+describe('administrator overview', () => {
+  it('the queue is unassigned tickets, most urgent by response first', () => {
     const late = makeTicket({ id: 1, reaction_due_at: hoursFromNow(5) });
     const soon = makeTicket({ id: 2, reaction_due_at: hoursFromNow(1) });
     const taken = makeTicket({ id: 3, status: 'assigned', assignee: 20 });
@@ -25,14 +25,14 @@ describe('обзор администратора', () => {
     expect(queue.map(t => t.id)).toEqual([2, 1]);
   });
 
-  it('просроченная реакция считается только в очереди', () => {
+  it('overdue response is counted in the queue only', () => {
     const lateReact = makeTicket({ id: 1, reaction_due_at: hoursFromNow(-1) });
     const ok = makeTicket({ id: 2 });
     const { reactOver } = buildOverview([lateReact, ok], []);
     expect(reactOver.map(t => t.id)).toEqual([1]);
   });
 
-  it('просроченное выполнение не включает заявки без исполнителя', () => {
+  it('overdue resolution excludes unassigned tickets', () => {
     const noOne = makeTicket({ id: 1, due_at: hoursFromNow(-3) });
     const working = makeTicket({
       id: 2,
@@ -45,7 +45,7 @@ describe('обзор администратора', () => {
     expect(inProgress.map(t => t.id)).toEqual([2]);
   });
 
-  it('ожидающие подтверждения — пользователи со статусом pending_approval', () => {
+  it('pending approvals are users with the pending_approval status', () => {
     const { pending } = buildOverview(
       [],
       [user(1), user(2, { status: 'pending_approval', roles: ['employee'] })],
@@ -53,7 +53,7 @@ describe('обзор администратора', () => {
     expect(pending.map(u => u.id)).toEqual([2]);
   });
 
-  it('нагрузка: самый свободный исполнитель первым, шкала не меньше четырёх', () => {
+  it('workload: the least busy technician first, the scale is at least four', () => {
     const tickets = [
       makeTicket({ id: 1, status: 'in_progress', assignee: 1 }),
       makeTicket({ id: 2, status: 'assigned', assignee: 1 }),
@@ -66,7 +66,7 @@ describe('обзор администратора', () => {
     expect(maxLoad).toBe(4);
   });
 
-  it('шкала растёт вместе с самой большой нагрузкой', () => {
+  it('the scale grows with the largest workload', () => {
     const tickets = Array.from({ length: 6 }, (_, i) =>
       makeTicket({ id: i + 1, status: 'assigned', assignee: 1 }),
     );
@@ -74,25 +74,25 @@ describe('обзор администратора', () => {
   });
 });
 
-describe('подписи нагрузки', () => {
-  it('тон: просрочка важнее загруженности', () => {
+describe('workload labels', () => {
+  it('tone: overdue outweighs being busy', () => {
     expect(loadTone({ over: 1, total: 1 })).toBe('bad');
     expect(loadTone({ over: 0, total: 4 })).toBe('warn');
     expect(loadTone({ over: 0, total: 3 })).toBe('');
   });
 
-  it('ширина полосы не уже минимальной', () => {
+  it('the bar is never narrower than the minimum', () => {
     expect(loadWidth(0, 4)).toBe(4);
     expect(loadWidth(2, 4)).toBe(50);
     expect(loadWidth(6, 6)).toBe(100);
   });
 });
 
-describe('приветствие', () => {
+describe('greeting', () => {
   it.each([
-    [3, 'Доброй ночи'],
-    [5, 'Доброе утро'],
-    [12, 'Добрый день'],
-    [18, 'Добрый вечер'],
-  ])('в %i часов: %s', (h, text) => expect(greeting(h)).toBe(text));
+    [3, 'Good evening'],
+    [5, 'Good morning'],
+    [12, 'Good afternoon'],
+    [18, 'Good evening'],
+  ])('at %i o’clock: %s', (h, text) => expect(greeting(h)).toBe(text));
 });

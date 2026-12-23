@@ -19,8 +19,8 @@ interface HomeViewProps {
 }
 
 function subtitle(late: number): string {
-  if (!late) return 'Реакция по всем заявкам в срок';
-  return `${late} ${plural(late, 'заявка ждёт', 'заявки ждут', 'заявок ждут')} назначения дольше срока`;
+  if (!late) return 'Response is on time for all tickets';
+  return `${late} ${plural(late, 'ticket has', 'tickets have', 'tickets have')} been waiting too long for assignment`;
 }
 
 export function HomeView({ me, tickets, users, refs }: HomeViewProps) {

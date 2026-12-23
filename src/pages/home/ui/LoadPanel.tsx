@@ -1,5 +1,4 @@
 import { Avatar, Panel } from '@/shared/ui';
-import { plural } from '@/shared/lib/format';
 import type { ExecutorLoad } from '@/features/ticket-actions';
 import { loadTone, loadWidth } from '../model/overview';
 
@@ -12,10 +11,10 @@ function LoadBar({ row, max }: { row: ExecutorLoad; max: number }) {
         <b>{row.user.name}</b>
       </span>
       <span className="num muted">
-        {row.prog} в работе, {row.wait} {plural(row.wait, 'ждёт', 'ждут', 'ждут')}
+        {row.prog} in progress, {row.wait} waiting to start
         {row.over > 0 && (
           <>
-            , <span className="text-danger">{row.over} просроч.</span>
+            , <span className="text-danger">{row.over} overdue</span>
           </>
         )}
       </span>
@@ -28,12 +27,12 @@ function LoadBar({ row, max }: { row: ExecutorLoad; max: number }) {
 
 export function LoadPanel({ load, max }: { load: readonly ExecutorLoad[]; max: number }) {
   return (
-    <Panel title="Исполнители сейчас">
+    <Panel title="Technicians now">
       <div className="pb bars pt-4">
         {load.map(row => (
           <LoadBar key={row.user.id} row={row} max={max} />
         ))}
-        <p className="hint">Исполнители отсортированы по загрузке: первым — самый свободный.</p>
+        <p className="hint">Technicians are sorted by workload, least busy first.</p>
       </div>
     </Panel>
   );

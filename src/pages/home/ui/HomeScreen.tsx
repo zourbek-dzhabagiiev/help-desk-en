@@ -16,11 +16,11 @@ export function HomeScreen() {
 
   const failed = tickets.isError || users.isError || refs.isError;
   return (
-    <Page title="Обзор">
+    <Page title="Overview">
       <StatePanel
         icon={failed ? 'circle-alert' : 'clock'}
-        title={failed ? 'Не получилось загрузить обзор' : 'Загружаем обзор…'}
-        text={failed ? 'Проверьте связь и попробуйте ещё раз.' : 'Это займёт пару секунд.'}
+        title={failed ? 'Couldn’t load the overview' : 'Loading the overview…'}
+        text={failed ? 'Check your connection and try again.' : 'This will take a few seconds.'}
         alert={failed}
       >
         {failed && (
@@ -30,7 +30,7 @@ export function HomeScreen() {
             onClick={() => void Promise.all([tickets.refetch(), users.refetch(), refs.refetch()])}
           >
             <Icon name="refresh-cw" />
-            Повторить
+            Retry
           </button>
         )}
       </StatePanel>

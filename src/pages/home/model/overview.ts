@@ -4,10 +4,10 @@ import type { User } from '@/shared/auth';
 import { executorLoad, type ExecutorLoad } from '@/features/ticket-actions';
 
 export interface Overview {
-  /* Ждут исполнителя, самые срочные по реакции — первыми */
+  /* Waiting for a technician, most urgent by response first */
   queue: Ticket[];
   reactOver: Ticket[];
-  /* Просрочено выполнение; заявки без исполнителя считаются в очереди */
+  /* Overdue resolution; unassigned tickets are counted in the queue */
   over: Ticket[];
   inProgress: Ticket[];
   pending: User[];
@@ -15,11 +15,11 @@ export interface Overview {
   maxLoad: number;
 }
 
-/* Минимальная шкала нагрузки: один исполнитель с одной заявкой не растягивается на всю ширину */
+/* Minimum workload scale: one technician with one ticket doesn’t stretch to full width */
 const MIN_SCALE = 4;
 const WARN_AT = 4;
 
-/* Без срока реакции заявка уходит в конец очереди */
+/* A ticket without a response deadline goes to the end of the queue */
 const reactionKey = (t: Ticket): string => t.reaction_due_at ?? '\uffff';
 
 export function buildOverview(tickets: readonly Ticket[], users: readonly User[]): Overview {
@@ -39,10 +39,10 @@ export function buildOverview(tickets: readonly Ticket[], users: readonly User[]
 }
 
 export function greeting(hour: number): string {
-  if (hour < 5) return 'Доброй ночи';
-  if (hour < 12) return 'Доброе утро';
-  if (hour < 18) return 'Добрый день';
-  return 'Добрый вечер';
+  if (hour < 5) return 'Good evening';
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
 }
 
 export type LoadTone = 'bad' | 'warn' | '';

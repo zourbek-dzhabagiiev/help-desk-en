@@ -4,7 +4,7 @@ import type { User } from '@/shared/auth';
 
 export function PendingPanel({ users }: { users: readonly User[] }) {
   return (
-    <Panel title="Ждут подтверждения" count={users.length}>
+    <Panel title="Pending approval" count={users.length}>
       <div className="rows">
         {users.map(u => (
           <div key={u.id} className="rowi">
@@ -17,7 +17,7 @@ export function PendingPanel({ users }: { users: readonly User[] }) {
             </span>
             <span className="r">
               <Link className="btn sm" to="/users?tab=pending">
-                Открыть<span className="sr-only"> заявку {u.name}</span>
+                Open<span className="sr-only"> access request: {u.name}</span>
               </Link>
             </span>
           </div>

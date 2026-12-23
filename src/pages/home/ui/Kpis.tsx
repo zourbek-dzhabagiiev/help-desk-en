@@ -6,32 +6,32 @@ export function Kpis({ queue, reactOver, over, inProgress }: Overview) {
     <div className="kpis">
       <KpiCard
         value={queue.length}
-        label="Без исполнителя"
+        label="Unassigned"
         to="/tickets?view=unassigned"
-        detail="Ждут назначения"
+        detail="Waiting for assignment"
         icon="inbox"
       />
       <KpiCard
         value={reactOver.length}
-        label="Реакция просрочена"
+        label="Response overdue"
         to="/tickets?view=unassigned"
-        detail={reactOver.length ? 'Назначьте прямо сейчас' : 'Всё в срок'}
+        detail={reactOver.length ? 'Assign right now' : 'All on time'}
         icon="circle-alert"
         bad={reactOver.length > 0}
       />
       <KpiCard
         value={over.length}
-        label="Выполнение просрочено"
+        label="Resolution overdue"
         to="/tickets?view=overdue"
-        detail={over.length ? 'Проверьте исполнителей' : 'Просрочек нет'}
+        detail={over.length ? 'Check with technicians' : 'Nothing overdue'}
         icon="clock"
         bad={over.length > 0}
       />
       <KpiCard
         value={inProgress.length}
-        label="В работе"
+        label="In progress"
         to="/tickets?view=progress"
-        detail="Исполнители заняты"
+        detail="Technicians are busy"
         icon="wrench"
       />
     </div>

@@ -18,14 +18,14 @@ interface QueueRowProps {
   me: Me;
   refs: Refs;
   findUser: (id: UserId | null) => User | undefined;
-  /* Кто и что должен сделать дальше; в очереди без исполнителя это очевидно и скрывается */
+  /* Who has to do what next; obvious in the unassigned queue, so hidden there */
   showStep?: boolean;
   action?: ReactNode;
 }
 
 function Step({ ticket, me, findUser }: Pick<QueueRowProps, 'ticket' | 'me' | 'findUser'>) {
   const step = nextStep(ticket, me, findUser);
-  const who = step.mine ? 'вы' : step.who;
+  const who = step.mine ? 'you' : step.who;
   return (
     <span>
       {step.what}
@@ -34,7 +34,7 @@ function Step({ ticket, me, findUser }: Pick<QueueRowProps, 'ticket' | 'me' | 'f
   );
 }
 
-/* Строка заявки для очередей обзора */
+/* A ticket row for the overview queues */
 export function QueueRow({
   ticket: t,
   me,
