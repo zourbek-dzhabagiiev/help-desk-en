@@ -1,24 +1,32 @@
 # Campus Desk
 
-Веб-интерфейс help-desk кампуса. Заявитель сообщает о поломке, администратор назначает исполнителя, исполнитель ведёт работу по срокам SLA, заявитель принимает результат и ставит оценку.
+A web interface for a campus help desk. A requester reports a problem, an administrator assigns a technician, the technician does the work against SLA deadlines, and the requester accepts the result and rates it.
 
-Проект работает без сервера: вместо него в браузере запускается демонстрационный API с тестовыми данными. Никакие данные наружу не отправляются.
+The project runs without a backend: a demo API with sample data runs in the browser instead. Nothing you enter leaves your browser.
 
-**[Открыть демо](https://zourbek-dzhabagiiev.github.io/campus-desk/)** — на экране входа нажмите одну из кнопок «Демо-вход».
+**[Open the live demo](https://zourbek-dzhabagiiev.github.io/campus-desk-en/)** and pick one of the **Demo sign-in** buttons on the sign-in screen.
 
-![Обзор администратора](docs/screenshots/overview.jpg)
+![Administrator overview](docs/screenshots/overview.jpg)
 
-| Список заявок | Карточка заявки |
+| Ticket list | Ticket page |
 | --- | --- |
-| ![Список заявок](docs/screenshots/tickets.jpg) | ![Карточка заявки](docs/screenshots/ticket.jpg) |
+| ![Ticket list](docs/screenshots/tickets.jpg) | ![Ticket page](docs/screenshots/ticket.jpg) |
 
-| Отчёты | Телефон исполнителя |
+| Reports | Technician’s phone |
 | --- | --- |
-| ![Отчёты](docs/screenshots/reports.jpg) | <img src="docs/screenshots/mobile.jpg" alt="Заявки исполнителя на телефоне" width="240"> |
+| ![Reports](docs/screenshots/reports.jpg) | <img src="docs/screenshots/mobile.jpg" alt="Technician’s tickets on a phone" width="240"> |
 
-## Быстрый старт
+## Quick start
 
-Нужен Node.js 22.13+, 24 или новее.
+You need Node.js 22.13+, 24, or 26 and newer.
+
+```bash
+git clone https://github.com/zourbek-dzhabagiiev/campus-desk-en.git
+```
+
+```bash
+cd campus-desk-en
+```
 
 ```bash
 npm ci
@@ -28,102 +36,102 @@ npm ci
 npm run dev
 ```
 
-Откройте адрес из вывода Vite (обычно <http://localhost:5173/>) и нажмите одну из кнопок «Демо-вход»: пароль вводить не нужно.
+Open the address Vite prints (usually <http://localhost:5173/>) and pick one of the **Demo sign-in** buttons. No password needed.
 
-Демо-данные хранятся в `localStorage` и пересоздаются раз в сутки, чтобы сроки заявок оставались актуальными. Загруженные файлы держатся в памяти: после перезагрузки страницы вместо них отдаётся заглушка.
+Demo data lives in `localStorage` and is regenerated after a day, so ticket deadlines stay current. Uploaded files are kept in memory only: after a page reload, a placeholder is served instead.
 
-## Роли и возможности
+## Roles and features
 
-| Роль | Что может |
+| Role | What they can do |
 | --- | --- |
-| Заявитель | Создать заявку с местом, категорией и фото; следить за статусом; переписываться; принять и оценить работу или переоткрыть заявку |
-| Исполнитель | Вести назначенные заявки: начать, выполнить, отказаться; видеть сроки реакции и выполнения; прикладывать фото результата |
-| Администратор | Назначать исполнителей и приоритет; смотреть обзор, карту кампуса и отчёты с выгрузкой в CSV; подтверждать и блокировать пользователей |
+| Requester | Create a ticket with a location, category, and photos; follow its status; discuss it in comments; accept and rate the work, or reopen the ticket |
+| Technician | Work through assigned tickets: start, complete, or decline; see response and resolution deadlines; attach photos of the result |
+| Administrator | Assign technicians and set priority; use the overview, campus map, and reports with CSV export; approve and block users |
 
-Общее для всех: тёмная и светлая темы, отключаемые анимации, адаптивная вёрстка под телефон, управление с клавиатуры. У исполнителя и администратора есть уведомления.
+For everyone: dark and light themes, animations you can turn off, a responsive layout for phones, and keyboard navigation. Technicians and administrators also get notifications.
 
-## Стек
+## Tech stack
 
-| Что | Чем |
+| Area | Tool |
 | --- | --- |
-| Интерфейс | React 19 |
-| Язык | TypeScript (`strict`, `noUncheckedIndexedAccess`), без `any` |
-| Маршруты | React Router, хэш-адреса вида `#/tickets` |
-| Данные с сервера | TanStack Query |
-| Сборка | Vite |
-| Качество | ESLint, Prettier, Vitest |
+| UI | React 19 |
+| Language | TypeScript (`strict`, `noUncheckedIndexedAccess`), no `any` |
+| Routing | React Router with hash URLs such as `#/tickets` |
+| Server data | TanStack Query |
+| Build | Vite |
+| Quality | ESLint, Prettier, Vitest |
 
-## Архитектура и ключевые решения
+## Architecture and key decisions
 
-Проект разложен по [Feature-Sliced Design 2.1](https://fsd.how): модуль импортирует только то, что лежит ниже.
+The code follows [Feature-Sliced Design 2.1](https://fsd.how): a module imports only from the layers below it.
 
 ```
 app → pages → features → entities → shared
 ```
 
-- **React вместо сборки HTML строками.** JSX экранирует значения по умолчанию, а интерфейс обновляется без ручной перерисовки и восстановления фокуса.
-- **Правила отделены от интерфейса.** Права ролей, таблица действий над заявкой и расчёт SLA — чистые функции в `src/entities`. Ими пользуются и экраны, и демо-сервер, и тесты.
-- **Демо подменяет только транспорт.** `src/shared/api/transport.ts` вызывает либо `fetch`, либо демо-сервер из `src/app/demo`, который подключает точка входа. Клиент, токены и запросы одинаковы в обоих режимах, а код демо грузится отдельным чанком и только когда нужен.
-- **Серверное состояние — в TanStack Query.** Кэш, повторные запросы и инвалидация не пишутся вручную.
-- **Хэш-маршруты.** Статику можно выложить в любую папку любого хостинга без настройки перенаправлений.
-- **Без UI-кита.** Диалоги, меню и вкладки написаны в проекте, стили собраны в `src/app/styles/desk.css`.
-- **Сессия не теряется из-за сети.** Токены стираются, только если сервер отказал в доступе. При сбое связи приложение предлагает повторить вход.
+- **React instead of HTML built from strings.** JSX escapes values by default, and the UI updates without manual re-rendering or focus restoration.
+- **Business rules are separate from the UI.** Role permissions, the table of ticket actions, and SLA calculations are pure functions in `src/entities`. Screens, the demo server, and tests all use them.
+- **The demo replaces only the transport.** `src/shared/api/transport.ts` calls either `fetch` or the demo server from `src/app/demo`, which the entry point plugs in. The client, tokens, and requests are the same in both modes, and the demo code is a separate chunk loaded only when needed.
+- **Server state lives in TanStack Query.** Caching, retries, and invalidation aren’t written by hand.
+- **Hash routes.** The static build works from any folder on any host, with no rewrite rules.
+- **No UI kit.** Dialogs, menus, and tabs are written in the project, and the styles are in `src/app/styles/desk.css`.
+- **A network failure doesn’t end the session.** Tokens are erased only when the server rejects them. If the connection drops, the app offers to retry.
 
-## Структура
+## Project structure
 
 ```
 src/
-  app/          точка входа, роутер, провайдеры, каркас, стили, демо-сервер
-  pages/        разделы: вход, обзор, заявки, карточка, создание, карта,
-                уведомления, профиль, отчёты, пользователи
-  features/     ticket-actions: действия над заявкой, нужные нескольким разделам
-  entities/     ticket (заявка, сроки, права, запросы) и user (роли, список)
-  shared/       UI-кит, API-клиент, сессия, справочники, хуки и утилиты
-public/assets/  шрифт, фон, значки
+  app/          entry point, router, providers, app shell, styles, demo server
+  pages/        sections: auth, overview, tickets, ticket page, new ticket, map,
+                notifications, profile, reports, users
+  features/     ticket-actions: ticket actions shared by several sections
+  entities/     ticket (model, deadlines, permissions, queries) and user (roles, directory)
+  shared/       UI kit, API client, session, reference data, hooks, utilities
+public/assets/  font, background, icons
 ```
 
-Внутри среза код разделён на сегменты `ui`, `model`, `api`, `lib`. Правила границ:
+Inside a slice, code is split into `ui`, `model`, `api`, and `lib` segments. Boundary rules:
 
-- снаружи срез доступен только через его `index.ts`, внутри среза пути относительные;
-- срезы одного слоя не импортируют друг друга; сущность берёт у соседней только то, что та отдаёт через `@x`;
-- новый код сначала кладётся в `pages` и опускается ниже, когда им пользуются несколько разделов.
+- a slice is accessible from outside only through its `index.ts`, and paths inside a slice are relative;
+- slices of the same layer don’t import each other; an entity takes from another entity only what it exposes through `@x`;
+- new code starts in `pages` and moves down once several sections use it.
 
-Эти правила проверяет ESLint (`eslint.boundaries.js`).
+ESLint enforces the import rules (`eslint.boundaries.js`).
 
-Чтобы добавить экран: создайте срез в `src/pages`, опишите маршрут и права в `src/app/routes/table.ts`, подключите компонент в `src/app/routes/router.tsx`, при необходимости добавьте пункт меню в `src/app/layout/nav.ts`. Новый эндпоинт для демо добавляется в `src/app/demo/routes.ts`.
+To add a screen: create a slice in `src/pages`, describe the route and its access rules in `src/app/routes/table.ts`, connect the component in `src/app/routes/router.tsx`, and, if needed, add a menu item in `src/app/layout/nav.ts`. A new demo endpoint goes into `src/app/demo/routes.ts`.
 
-## Скрипты и тесты
+## Scripts and tests
 
-| Команда | Что делает |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | dev-сервер |
-| `npm run build` | проверка типов и сборка в `dist/` |
-| `npm run preview` | просмотр собранного `dist/` |
-| `npm run typecheck` | проверка типов |
-| `npm run lint` | ESLint |
-| `npm run format` / `format:check` | Prettier: исправить или только проверить |
-| `npm test` | Vitest |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check and build into `dist/` |
+| `npm run preview` | Preview the built `dist/` |
+| `npm run typecheck` | Type-check |
+| `npm run lint` | Run ESLint |
+| `npm run format` / `format:check` | Run Prettier: fix or only check |
+| `npm test` | Run Vitest |
 
-Тесты покрывают логику, а не вёрстку: права, действия, SLA, форматирование, HTTP-клиент, восстановление сессии и сценарии демо-сервера по ролям. Браузерных E2E-тестов нет. CI (`.github/workflows/ci.yml`) запускает проверку типов, линтер, проверку форматирования, тесты и сборку.
+The tests cover logic rather than layout: permissions, actions, SLA, formatting, the HTTP client, session restoration, and demo server scenarios for each role. There are no browser E2E tests. CI (`.github/workflows/ci.yml`) runs the type check, linter, format check, tests, and build.
 
-## Деплой
+## Deployment
 
-`npm run build` создаёт в `dist/` статический сайт с относительными путями. Его можно отдать любым статическим хостингом: GitHub Pages, Netlify, Nginx. Правила перенаправления не нужны.
+`npm run build` produces a static site with relative paths in `dist/`. Any static host can serve it: GitHub Pages, Netlify, Nginx. No rewrite rules are needed.
 
-По умолчанию сборка работает в демо-режиме.
+By default, the build runs in demo mode.
 
-### Подключение своего API
+### Connecting your own API
 
-Задайте адрес при сборке — полный или путь на том же домене:
+Set the address at build time, either a full URL or a path on the same domain:
 
 ```bash
 VITE_API_URL=https://api.example.com/api/v1 npm run build
 ```
 
-С этой переменной демо-режим и демо-кнопки выключаются.
+With this variable set, demo mode and the demo sign-in buttons are off.
 
-При разработке адрес можно сменить без пересборки: `http://localhost:5173/?api=http://localhost:8000/api/v1`. Из соображений безопасности параметр действует, только если и приложение, и новый API находятся на localhost; `?api=default` сбрасывает его. При любой смене адреса сохранённые токены стираются, чтобы не отдать их другому серверу.
+During development you can change the address without rebuilding: `http://localhost:5173/?api=http://localhost:8000/api/v1`. For security, the parameter works only when both the app and the new API are on localhost; `?api=default` resets it. Any change of address erases the saved tokens, so they never reach a different server.
 
-## Лицензия
+## License
 
-Код — [MIT](LICENSE). Шрифт Golos Text распространяется по SIL Open Font License, значки — из набора Lucide (ISC).
+The code is [MIT](LICENSE) licensed. The Golos Text font is distributed under the SIL Open Font License, and the icons come from Lucide (ISC).
