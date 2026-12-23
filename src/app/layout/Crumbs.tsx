@@ -4,7 +4,7 @@ import { Icon, type Crumb } from '@/shared/ui';
 
 export function Crumbs({ items }: { items: readonly Crumb[] }) {
   return (
-    <nav className="crumbs" aria-label="Путь">
+    <nav className="crumbs" aria-label="Breadcrumbs">
       {items.map((c, i) => (
         <Fragment key={`${c.label}-${i}`}>
           {i > 0 && <Icon name="chevron-right" size="s" />}

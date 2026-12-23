@@ -6,7 +6,7 @@ interface NavItemLinkProps {
   item: NavItem;
   current: boolean;
   pill: 'nav-pill' | 'tab-pill';
-  /* Сколько пользователей ждёт подтверждения: число над значком «Пользователи» */
+  /* How many users are pending approval: the number above the “Users” icon */
   badge?: number;
 }
 
@@ -22,7 +22,7 @@ export function NavItemLink({ item, current, pill, badge }: NavItemLinkProps) {
       <Icon name={item.icon} />
       <span className="nav-l">{item.label}</span>
       {badge ? (
-        <span className="badge" aria-label={`${badge} ждут подтверждения`}>
+        <span className="badge" aria-label={`${badge} pending approval`}>
           {badge}
         </span>
       ) : null}

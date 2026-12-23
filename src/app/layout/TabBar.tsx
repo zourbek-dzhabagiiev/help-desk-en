@@ -11,7 +11,7 @@ interface TabBarProps {
   current: string;
 }
 
-/* Нижняя панель телефона: основные разделы и кнопка «Ещё» с остальными */
+/* Phone tab bar: the main sections and a “More” button with the rest */
 export function TabBar({ me, current }: TabBarProps) {
   const navigate = useNavigate();
   const pending = usePendingUsers();
@@ -20,7 +20,7 @@ export function TabBar({ me, current }: TabBarProps) {
   const extraCurrent = extra.some(n => isCurrent(n.path, current));
 
   return (
-    <nav className="tabbar" aria-label="Разделы">
+    <nav className="tabbar" aria-label="Sections">
       {tabs.map(item => (
         <NavItemLink
           key={item.path}
@@ -39,7 +39,7 @@ export function TabBar({ me, current }: TabBarProps) {
         >
           {extraCurrent && <Pill name="tab-pill" />}
           <Icon name="ellipsis" />
-          <span>Ещё</span>
+          <span>More</span>
           {pending > 0 && extra.some(n => n.path === '/users') && (
             <span className="dot" aria-hidden="true" />
           )}

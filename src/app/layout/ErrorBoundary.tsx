@@ -8,7 +8,7 @@ interface ErrorBoundaryState {
   error: Error | null;
 }
 
-/* Ошибка на одном экране не должна ронять всю оболочку: меню и шапка остаются рабочими */
+/* An error on one screen must not take down the whole shell: the menu and header keep working */
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = { error: null };
 
@@ -25,13 +25,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return (
       <StatePanel
         icon="circle-alert"
-        title="Что-то пошло не так"
-        text={this.state.error.message || 'Попробуйте ещё раз.'}
+        title="Something went wrong"
+        text={this.state.error.message || 'Try again.'}
         alert
       >
         <button type="button" className="btn pri" onClick={() => this.setState({ error: null })}>
           <Icon name="refresh-cw" />
-          Повторить
+          Retry
         </button>
       </StatePanel>
     );

@@ -8,7 +8,7 @@ import {
   type BuiltInBackground,
 } from '@/shared/lib/ui-prefs';
 
-const PHOTO_ERROR = 'Не удалось сохранить фото. Попробуйте другое изображение.';
+const PHOTO_ERROR = 'Couldn’t save the photo. Try another image.';
 
 function BackgroundGrid() {
   const { prefs, setBackground } = useUiPrefs();
@@ -40,7 +40,7 @@ function GlassSlider() {
   return (
     <>
       <label htmlFor="glass-range">
-        Прозрачность стекла{' '}
+        Glass transparency{' '}
         <output id="glass-value" htmlFor="glass-range">
           {prefs.transparency}%
         </output>
@@ -77,7 +77,7 @@ function PhotoUpload() {
   return (
     <>
       <label className="wall-file">
-        Загрузить своё фото — JPEG, PNG или WebP до 15 МБ
+        Upload your own photo: JPEG, PNG, or WebP up to 15 MB
         <input
           id="wall-file"
           type="file"
@@ -92,30 +92,30 @@ function PhotoUpload() {
   );
 }
 
-/* Popover не забирает фокус сам: переводим его на ползунок, чтобы с клавиатуры не искать панель */
+/* A popover doesn’t take focus by itself: move it to the slider so keyboard users needn’t hunt for the panel */
 function focusOnOpen(e: ToggleEvent<HTMLElement>) {
   if (e.newState === 'open')
     e.currentTarget.querySelector<HTMLElement>('input[type="range"]')?.focus();
 }
 
-/* Окно «Оформление»: прозрачность стекла, фон и своё фото. Открывается из меню профиля. */
+/* The “Appearance” panel: glass transparency, background, and custom photo. Opened from the profile menu. */
 export function AppearancePanel() {
   return (
     <section popover="auto" id="wall" aria-labelledby="wallH" onToggle={focusOnOpen}>
       <div className="wall-h">
-        <h2 id="wallH">Оформление</h2>
+        <h2 id="wallH">Appearance</h2>
         <button
           type="button"
           className="ibtn"
           popoverTarget="wall"
           popoverTargetAction="hide"
-          aria-label="Закрыть"
+          aria-label="Close"
         >
           <Icon name="x" />
         </button>
       </div>
       <GlassSlider />
-      <h3>Фон</h3>
+      <h3>Background</h3>
       <BackgroundGrid />
       <PhotoUpload />
     </section>

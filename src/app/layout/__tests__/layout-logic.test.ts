@@ -8,14 +8,14 @@ const me = (id: number, ...roles: Me['roles']): Me => makeMe(roles, id);
 
 const paths = (items: { path: string }[]) => items.map(n => n.path);
 
-describe('меню по ролям', () => {
-  it('заявитель видит «Заявки» и «Создать»', () => {
+describe('menu by role', () => {
+  it('a requester sees “Tickets” and “Create”', () => {
     expect(paths(visibleNav(me(1, 'employee')))).toEqual(['/tickets', '/new']);
   });
-  it('исполнитель видит только «Заявки»', () => {
+  it('a technician sees only “Tickets”', () => {
     expect(paths(visibleNav(me(1, 'executor')))).toEqual(['/tickets']);
   });
-  it('администратор видит всё, кроме «Создать»', () => {
+  it('an administrator sees everything except “Create”', () => {
     expect(paths(visibleNav(me(1, 'admin')))).toEqual([
       '/',
       '/tickets',
@@ -26,8 +26,8 @@ describe('меню по ролям', () => {
   });
 });
 
-describe('нижняя панель телефона', () => {
-  it('«Создать» первой, остальное в «Ещё»', () => {
+describe('phone tab bar', () => {
+  it('“Create” comes first, the rest goes to “More”', () => {
     const { tabs, extra } = splitForTabBar(visibleNav(me(1, 'admin')));
     expect(paths(tabs)).toEqual(['/', '/tickets', '/map']);
     expect(paths(extra)).toEqual(['/reports', '/users']);
@@ -36,33 +36,33 @@ describe('нижняя панель телефона', () => {
 });
 
 describe('isCurrent', () => {
-  it('Обзор только на «/»', () => {
+  it('Overview only on “/”', () => {
     expect(isCurrent('/', '/')).toBe(true);
     expect(isCurrent('/', '/tickets')).toBe(false);
   });
-  it('раздел подсвечен и на вложенном адресе', () => {
+  it('a section stays highlighted on a nested path', () => {
     expect(isCurrent('/tickets', '/tickets')).toBe(true);
   });
 });
 
-describe('поиск заявки из шапки', () => {
+describe('ticket search from the header', () => {
   const mine = makeTicket({ id: 7, number: 'TK-00042', applicant: 1 });
   const foreign = makeTicket({ id: 8, number: 'TK-00043', applicant: 2 });
   const tickets = [mine, foreign];
 
-  it('находит свою заявку по номеру целиком и по цифрам', () => {
+  it('finds your own ticket by full number or by digits', () => {
     expect(searchTarget(tickets, 'TK-00042', me(1, 'employee'))).toBe('/t/7');
     expect(searchTarget(tickets, '42', me(1, 'employee'))).toBe('/t/7');
   });
-  it('чужую заявку не открывает, а ведёт в список с фильтром', () => {
+  it('doesn’t open someone else’s ticket but leads to the filtered list', () => {
     expect(searchTarget(tickets, '43', me(1, 'employee'))).toBe('/tickets?q=43');
   });
-  it('администратор находит любую', () => {
+  it('an administrator finds any ticket', () => {
     expect(searchTarget(tickets, '43', me(9, 'admin'))).toBe('/t/8');
   });
-  it('текст кодируется', () => {
-    expect(searchTarget(tickets, ' лампа ', me(1, 'employee'))).toBe(
-      `/tickets?q=${encodeURIComponent('лампа')}`,
+  it('encodes the text', () => {
+    expect(searchTarget(tickets, ' lamp ', me(1, 'employee'))).toBe(
+      `/tickets?q=${encodeURIComponent('lamp')}`,
     );
   });
 });

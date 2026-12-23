@@ -1,15 +1,15 @@
 import { useRouteError } from 'react-router-dom';
 import { Icon, StatePanel } from '@/shared/ui';
 
-/* Ошибка самого маршрута (до того, как отрисовалась оболочка): остаётся только перезагрузить страницу */
+/* A route error (before the shell has rendered): reloading the page is all that’s left */
 export function RouteError() {
   const error = useRouteError();
-  const text = error instanceof Error ? error.message : 'Попробуйте обновить страницу.';
+  const text = error instanceof Error ? error.message : 'Try reloading the page.';
   return (
-    <StatePanel icon="circle-alert" title="Не получилось открыть страницу" text={text} alert>
+    <StatePanel icon="circle-alert" title="Couldn’t open the page" text={text} alert>
       <button type="button" className="btn pri" onClick={() => location.reload()}>
         <Icon name="refresh-cw" />
-        Обновить
+        Reload
       </button>
     </StatePanel>
   );

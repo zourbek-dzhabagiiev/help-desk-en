@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Icon, ThemeToggle } from '@/shared/ui';
 import { can } from '@/entities/user';
-import { plural } from '@/shared/lib/format';
 import type { Me } from '@/shared/auth';
 import { useUnreadCount } from '@/shared/api';
 import { MeButton } from './MeButton';
@@ -12,8 +11,8 @@ function Bell({ active }: { active: boolean }) {
     <Link
       className={active ? 'ibtn bell on' : 'ibtn bell'}
       to="/notifications"
-      aria-label={`Уведомления${unread ? `, ${unread} ${plural(unread, 'непрочитанное', 'непрочитанных', 'непрочитанных')}` : ''}`}
-      title="Уведомления"
+      aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}
+      title="Notifications"
     >
       <Icon name="bell" />
       {unread > 0 && (
@@ -28,7 +27,7 @@ function Bell({ active }: { active: boolean }) {
 interface TopToolsProps {
   me: Me;
   current: string;
-  /* Есть ли в шапке поиск, а значит и кнопка-лупа для телефона */
+  /* Whether the header has search, and therefore the magnifier button on phones */
   searchable: boolean;
   onSearch: () => void;
 }
@@ -37,7 +36,7 @@ export function TopTools({ me, current, searchable, onSearch }: TopToolsProps) {
   return (
     <div className="top-tools">
       {searchable && (
-        <button type="button" className="ibtn" aria-label="Поиск заявки" onClick={onSearch}>
+        <button type="button" className="ibtn" aria-label="Search tickets" onClick={onSearch}>
           <Icon name="search" />
         </button>
       )}

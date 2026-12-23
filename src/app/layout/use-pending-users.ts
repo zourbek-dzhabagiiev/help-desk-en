@@ -1,7 +1,7 @@
 import { isAdmin, useUsers } from '@/entities/user';
 import { useSession } from '@/shared/auth';
 
-/* Сколько аккаунтов ждёт подтверждения: счётчик в меню администратора */
+/* Number of accounts pending approval: the counter in the administrator menu */
 export function usePendingUsers(): number {
   const { me } = useSession();
   const { data } = useUsers();

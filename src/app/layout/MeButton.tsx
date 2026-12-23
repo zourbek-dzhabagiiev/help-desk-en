@@ -7,7 +7,7 @@ import { UserMenu } from './UserMenu';
 
 interface MeButtonProps {
   me: Me;
-  /* card — карточка внизу бокового меню, mini — аватар в шапке */
+  /* card: the card at the bottom of the sidebar; mini: the avatar in the header */
   variant: 'card' | 'mini';
 }
 
@@ -24,13 +24,13 @@ export function MeButton({ me, variant }: MeButtonProps) {
       >
         <Avatar name={me.name} />
         {variant === 'mini' ? (
-          <span className="sr-only">{me.name}, профиль и настройки</span>
+          <span className="sr-only">{me.name}, profile and settings</span>
         ) : (
           <>
             <span className="me-t">
               <b>{me.name}</b>
               <small>{ROLES[primaryRole(me)]}</small>
-              <span className="sr-only">, профиль и настройки</span>
+              <span className="sr-only">, profile and settings</span>
             </span>
             <Icon name="chevron-down" size="s" />
           </>

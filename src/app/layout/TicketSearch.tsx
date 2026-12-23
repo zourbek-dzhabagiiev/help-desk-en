@@ -7,9 +7,9 @@ import { searchTarget } from './find-ticket';
 
 interface TicketSearchProps {
   me: Me;
-  /* Что сейчас в фильтре списка заявок: поле показывает это же. При смене значения вызывающий пересоздаёт поле (key) */
+  /* The current ticket list filter, mirrored by the field. When it changes, the caller remounts the field (key) */
   initial: string;
-  /* На телефоне поиск раскрывается поверх шапки */
+  /* On phones the search expands over the header */
   expanded: boolean;
   onCollapse: () => void;
 }
@@ -44,14 +44,14 @@ export function TicketSearch({ me, initial, expanded, onCollapse }: TicketSearch
   return (
     <form className="search" role="search" onSubmit={submit}>
       <label className="sr-only" htmlFor="gq">
-        Найти заявку по номеру или теме
+        Find a ticket by number or subject
       </label>
       <Icon name="search" size="s" />
       <input
         ref={input}
         id="gq"
         type="search"
-        placeholder="Номер или тема заявки"
+        placeholder="Ticket number or subject"
         autoComplete="off"
         value={value}
         onChange={e => setValue(e.target.value)}

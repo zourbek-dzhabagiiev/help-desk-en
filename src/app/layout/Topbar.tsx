@@ -36,7 +36,7 @@ export function Topbar({ me, pathname }: TopbarProps) {
   const { scrolled, stuck } = useTopbarScroll(ref, meta.title);
   const searchable = meta.search !== false;
   const initialQuery = pathname === '/tickets' ? (params.get('q') ?? '') : '';
-  const railLabel = prefs.railOff ? 'Развернуть меню' : 'Свернуть меню';
+  const railLabel = prefs.railOff ? 'Expand menu' : 'Collapse menu';
   const className = ['top', scrolled && 'scrolled', stuck && 'stuck', searching && 'searching']
     .filter(Boolean)
     .join(' ');
@@ -54,7 +54,7 @@ export function Topbar({ me, pathname }: TopbarProps) {
       >
         <Icon name="panel-left" />
       </button>
-      <Link className="brand-m" to="/" aria-label="Campus Desk, на главную">
+      <Link className="brand-m" to="/" aria-label="Campus Desk, home">
         <BrandLogo />
       </Link>
       <PagePath meta={meta} />

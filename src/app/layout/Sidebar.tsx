@@ -8,23 +8,23 @@ import { usePendingUsers } from './use-pending-users';
 
 interface SidebarProps {
   me: Me;
-  /* Раздел меню, который сейчас подсвечен */
+  /* The menu section currently highlighted */
   current: string;
 }
 
 export function Sidebar({ me, current }: SidebarProps) {
   const pending = usePendingUsers();
   return (
-    <aside className="rail" aria-label="Разделы" id="rail">
+    <aside className="rail" aria-label="Sections" id="rail">
       <Link className="brand" to="/">
         <BrandLogo />
         <span className="brand-t">
           <b>Campus Desk</b>
-          <small>Служба кампуса</small>
-          <span className="sr-only">, на главную</span>
+          <small>Campus services</small>
+          <span className="sr-only">, home</span>
         </span>
       </Link>
-      <nav className="navs" aria-label="Основные разделы">
+      <nav className="navs" aria-label="Main sections">
         {visibleNav(me).map(item => (
           <NavItemLink
             key={item.path}

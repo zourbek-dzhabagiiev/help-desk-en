@@ -9,7 +9,7 @@ import { TabBar } from './TabBar';
 import { Topbar } from './Topbar';
 import { EMPTY_META, PageMetaContext, type PageMeta } from '@/shared/ui';
 
-/* Раздел меню, подсвеченный на этом экране: карточка заявки подсвечивает «Заявки» (handle.nav в routes) */
+/* The menu section highlighted on this screen: a ticket page highlights “Tickets” (handle.nav in routes) */
 function useCurrentNav(pathname: string): string {
   const matches = useMatches();
   for (const match of [...matches].reverse()) {
@@ -19,7 +19,7 @@ function useCurrentNav(pathname: string): string {
   return pathname;
 }
 
-/* После перехода на другой раздел начинаем читать с начала: прокрутка вверх и фокус на содержимое */
+/* After moving to another section, start from the top: scroll up and focus the content */
 function useFocusOnNavigate(pathname: string, page: React.RefObject<HTMLElement | null>) {
   const first = useRef(true);
   useEffect(() => {
@@ -41,7 +41,7 @@ export function Shell({ me }: { me: Me }) {
   const current = useCurrentNav(pathname);
   useFocusOnNavigate(pathname, page);
 
-  /* Адрес #page сломал бы маршрут (#/…), поэтому переводим фокус сами */
+  /* A #page URL would break the route (#/…), so move focus ourselves */
   const skip = (e: MouseEvent) => {
     e.preventDefault();
     page.current?.focus();
@@ -50,7 +50,7 @@ export function Shell({ me }: { me: Me }) {
   return (
     <PageMetaContext.Provider value={metaValue}>
       <a className="skip" href="#page" onClick={skip}>
-        Перейти к содержимому
+        Skip to content
       </a>
       <div className={prefs.railOff ? 'shell rail-off' : 'shell'}>
         <Sidebar me={me} current={current} />

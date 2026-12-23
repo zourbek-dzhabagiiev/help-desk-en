@@ -12,7 +12,7 @@ interface UserMenuProps {
   onClose: (refocus: boolean) => void;
 }
 
-/* Профиль: кто вошёл, настройки вида и выход — всё в одном месте */
+/* Profile: who is signed in, view settings, and sign-out, all in one place */
 export function UserMenu({ me, anchor, onClose }: UserMenuProps) {
   const navigate = useNavigate();
   const { logout } = useSession();
@@ -21,24 +21,24 @@ export function UserMenu({ me, anchor, onClose }: UserMenuProps) {
   const light = prefs.theme === 'light';
 
   const items: MenuEntry[] = [
-    { label: 'Профиль и настройки', icon: 'user', onSelect: () => void navigate('/profile') },
-    /* На компьютере тема переключается значком в шапке; на телефоне шапка тесная — пункт остаётся здесь */
+    { label: 'Profile and settings', icon: 'user', onSelect: () => void navigate('/profile') },
+    /* On desktop a header icon switches the theme; the phone header is too tight, so the item stays here */
     ...(phone
       ? [
           {
-            label: light ? 'Тёмная тема' : 'Светлая тема',
+            label: light ? 'Dark theme' : 'Light theme',
             icon: light ? ('moon' as const) : ('sun' as const),
             onSelect: () => toggleTheme(),
           },
         ]
       : []),
     {
-      label: 'Фон и прозрачность',
+      label: 'Background and transparency',
       icon: 'image',
       onSelect: () => document.getElementById('wall')?.showPopover(),
     },
     'separator',
-    { label: 'Выйти', icon: 'log-out', danger: true, onSelect: () => void logout() },
+    { label: 'Sign out', icon: 'log-out', danger: true, onSelect: () => void logout() },
   ];
 
   const head = (

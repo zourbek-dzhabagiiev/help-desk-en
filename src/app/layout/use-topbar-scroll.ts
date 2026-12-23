@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/* Шапка: стекло появляется при прокрутке, а когда заголовок страницы уехал — его имя показывается в шапке */
+/* Header: the glass appears on scroll, and once the page heading is out of view the header shows its name */
 const FLOAT_OFFSET = 4;
 
 export function useTopbarScroll(topbar: React.RefObject<HTMLElement | null>, title: string) {
