@@ -7,35 +7,35 @@ const PUBLIC_API = [
   '^@/entities/[^/]+/(?!testing$|@x/[^/]+$)',
   '^@/shared/(ui|api|auth|config(?!/api$))/',
   '^@/shared/lib/[^/]+/',
-].map(regex => ({ regex, message: 'Импортируйте через index.ts среза или сегмента.' }));
+].map(regex => ({ regex, message: 'Import through the index.ts of the slice or segment.' }));
 
 const above = layer =>
   LAYERS.slice(LAYERS.indexOf(layer) + 1).map(upper => ({
     regex: `^@/${upper}(/|$)`,
-    message: `Слой ${layer} не импортирует слой ${upper}.`,
+    message: `The ${layer} layer can’t import from the ${upper} layer.`,
   }));
 
-/* Соседний срез того же слоя закрыт; исключение — entities через @x/<свой срез> */
+/* Sibling slices of a layer are off limits; the exception is entities via @x/<own slice> */
 const sameLayer = (layer, slice) => ({
   regex: layer === 'entities' ? `^@/entities/(?![^/]+/@x/${slice}$)` : `^@/${layer}/`,
-  message: `Срезы слоя ${layer} не импортируют друг друга; внутри своего среза — относительные пути.`,
+  message: `Slices of the ${layer} layer can’t import each other. Use relative paths inside your own slice.`,
 });
 
 const noX = {
   regex: '^@/entities/[^/]+/@x/',
-  message: '@x предназначен только для сущностей.',
+  message: '@x is for entities only.',
 };
 
 const escape = depth => ({
   regex: `^${'\\.\\./'.repeat(depth)}`,
-  message: 'Относительный путь выходит за срез: используйте @/.',
+  message: 'This relative path leaves the slice: use @/.',
 });
 
 function rule(files, patterns, ignores = []) {
   return { files, ignores, rules: { 'no-restricted-imports': ['error', { patterns }] } };
 }
 
-/* В тестах путь на уровень глубже из-за папки __tests__ */
+/* Paths in tests are one level deeper because of the __tests__ folder */
 function sliceRules(dir, patterns) {
   const tests = `${dir}/**/__tests__/**`;
   return [

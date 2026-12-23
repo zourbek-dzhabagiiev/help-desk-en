@@ -1,4 +1,4 @@
-/* Тесты идут в Node: публичные API срезов тянут конфиг, который при импорте читает адрес страницы */
+/* Tests run in Node: slice public APIs pull in the config, which reads the page address on import */
 const store = new Map<string, string>();
 
 Object.defineProperty(globalThis, 'location', {
