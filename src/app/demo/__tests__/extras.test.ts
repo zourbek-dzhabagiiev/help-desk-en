@@ -118,6 +118,24 @@ describe('demo API: reports', () => {
     expect(await applicant.status('GET', '/reports/summary/')).toBe(403);
   });
 
+  it('the CSV is comma-separated and keeps commas and quotes inside their cell', async () => {
+    const { admin, applicant } = await setup();
+    await applicant.call('POST', '/tickets/', {
+      body: { title: 'Tap, "cold"\nleaks', description: 'd', location: 1, category: null },
+    });
+    const csv = await (await admin.raw('GET', '/reports/export/')).text();
+    const rows = csv
+      .trim()
+      .split('\r\n')
+      .map(line => {
+        const cells = line.match(/"(?:[^"]|"")*"/g) ?? [];
+        expect(cells.join(',')).toBe(line);
+        return cells;
+      });
+    expect(rows.every(cells => cells.length === 12)).toBe(true);
+    expect(rows.some(cells => cells[1] === '"Tap, ""cold"" leaks"')).toBe(true);
+  });
+
   it('the CSV lists every ticket and doesn’t run formulas', async () => {
     const { admin, applicant } = await setup();
     await applicant.call('POST', '/tickets/', {

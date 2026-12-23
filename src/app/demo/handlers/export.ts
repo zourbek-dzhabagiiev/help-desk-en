@@ -49,6 +49,6 @@ function row(ctx: Ctx, t: DbTicket): string[] {
 
 export function csv(ctx: Ctx): Response {
   const lines = [HEADER, ...selected(ctx).map(t => row(ctx, t))];
-  const body = '﻿' + lines.map(l => l.map(cell).join(';')).join('\r\n') + '\r\n';
+  const body = '﻿' + lines.map(l => l.map(cell).join(',')).join('\r\n') + '\r\n';
   return new Response(body, { headers: { 'Content-Type': 'text/csv; charset=utf-8' } });
 }
