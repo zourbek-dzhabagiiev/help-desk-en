@@ -104,7 +104,7 @@ const ACTIONS: Record<string, Action> = {
     when: isActive,
     notice: 'ticket_cancelled',
     run(ctx, t, change) {
-      t.cancel_reason = reason(ctx);
+      t.cancel_reason = text(ctx, 'reason');
       moveTo(change, t, 'cancelled', t.cancel_reason);
     },
   },

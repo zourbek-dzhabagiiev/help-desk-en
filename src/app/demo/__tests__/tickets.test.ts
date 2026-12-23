@@ -108,6 +108,15 @@ describe('demo API: ticket lifecycle', () => {
     expect(await admin.status('POST', `/tickets/${t.id}/cancel/`, reason)).toBe(409);
   });
 
+  it('cancels without a reason, because the dialog marks it optional', async () => {
+    const { admin, create } = await setup();
+    const t = await create();
+    const cancelled = await admin.call<TicketDetailDto>('POST', `/tickets/${t.id}/cancel/`, {
+      body: { reason: '' },
+    });
+    expect(cancelled).toMatchObject({ status: 'cancelled', cancel_reason: '' });
+  });
+
   it('validates a new ticket’s fields and doesn’t let an administrator create one', async () => {
     const { applicant, admin } = await setup();
     const bad = await applicant.raw('POST', '/tickets/', { body: { ...newTicket, title: ' ' } });
