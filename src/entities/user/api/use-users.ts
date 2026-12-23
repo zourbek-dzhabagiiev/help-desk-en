@@ -5,7 +5,7 @@ import { isAdmin } from '../model/roles';
 import { type User, useSession } from '@/shared/auth';
 import { addUserRefs } from './add-user-refs';
 
-/* Список всех пользователей отдаётся только администраторам */
+/* Only administrators get the list of all users */
 export function useUsers() {
   const qc = useQueryClient();
   const { me } = useSession();

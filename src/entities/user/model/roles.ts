@@ -14,9 +14,9 @@ export function primaryRole(u: ViewerOrNull): Role {
   return 'guest';
 }
 
-/* Три роли: заявитель (employee), исполнитель (executor), администратор (admin).
-   Заявитель только подаёт заявки и видит свои; исполнитель видит назначенные ему;
-   администратор видит всё, но заявки не создаёт. */
+/* Three roles: requester (employee), technician (executor), administrator (admin).
+   A requester only submits tickets and sees their own; a technician sees assigned ones;
+   an administrator sees everything but doesn’t create tickets. */
 export const isAdmin = (me: ViewerOrNull): boolean => hasRole(me, ...ADMIN_ROLES);
 export const isExecutor = (me: ViewerOrNull): boolean => !isAdmin(me) && hasRole(me, 'executor');
 export const isApplicant = (me: ViewerOrNull): boolean => !isAdmin(me) && !isExecutor(me);

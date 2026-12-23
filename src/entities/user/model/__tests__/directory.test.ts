@@ -4,32 +4,41 @@ import { findUser, withUserRef, withUserRefs, type UserDirectory } from '../dire
 const empty: UserDirectory = {};
 
 describe('withUserRef', () => {
-  it('добавляет пользователя', () => {
-    const dir = withUserRef(empty, { id: 1, email: 'a@x.ru', full_name: 'Анна' });
-    expect(findUser(dir, 1)?.name).toBe('Анна');
+  it('adds a user', () => {
+    const dir = withUserRef(empty, { id: 1, email: 'a@x.example', full_name: 'Anna' });
+    expect(findUser(dir, 1)?.name).toBe('Anna');
   });
 
-  it('без изменений возвращает тот же объект', () => {
-    const u = { id: 1, email: 'a@x.ru', full_name: 'Анна' };
+  it('returns the same object when nothing changes', () => {
+    const u = { id: 1, email: 'a@x.example', full_name: 'Anna' };
     const dir = withUserRef(empty, u);
     expect(withUserRef(dir, u)).toBe(dir);
   });
 
-  it('вливает новые данные, сохраняя прежние поля', () => {
-    const dir = withUserRef(empty, { id: 1, email: 'a@x.ru', full_name: 'Анна', phone: '123' });
-    const next = withUserRef(dir, { id: 1, full_name: 'Анна К.' });
-    expect(findUser(next, 1)).toMatchObject({ name: 'Анна К.', email: 'a@x.ru', phone: '123' });
+  it('merges new data and keeps previous fields', () => {
+    const dir = withUserRef(empty, {
+      id: 1,
+      email: 'a@x.example',
+      full_name: 'Anna',
+      phone: '123',
+    });
+    const next = withUserRef(dir, { id: 1, full_name: 'Anna K.' });
+    expect(findUser(next, 1)).toMatchObject({
+      name: 'Anna K.',
+      email: 'a@x.example',
+      phone: '123',
+    });
     expect(next).not.toBe(dir);
   });
 
-  it('служба без id получает id по роли и помечается скрытой', () => {
-    const dir = withUserRef(empty, { full_name: 'Администрация' });
-    expect(findUser(dir, 'role:Администрация')?.hidden).toBe(true);
+  it('staff without an id get an id from the role and are marked hidden', () => {
+    const dir = withUserRef(empty, { full_name: 'Campus services' });
+    expect(findUser(dir, 'role:Campus services')?.hidden).toBe(true);
   });
 });
 
 describe('withUserRefs / findUser', () => {
-  it('обрабатывает несколько ссылок', () => {
+  it('handles several references', () => {
     const dir = withUserRefs(empty, [
       { id: 1, email: 'a' },
       { id: 2, email: 'b' },

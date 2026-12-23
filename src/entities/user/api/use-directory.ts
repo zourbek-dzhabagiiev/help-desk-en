@@ -5,7 +5,7 @@ import { queryKeys } from '@/shared/api';
 
 const EMPTY: UserDirectory = {};
 
-/* Справочник имён пополняют запросы заявок и пользователей (cache.addUserRefs); сам он ничего не грузит */
+/* Ticket and user requests fill the name directory (cache.addUserRefs); it loads nothing itself */
 export function useDirectory(): UserDirectory {
   const { data } = useQuery({
     queryKey: queryKeys.directory,

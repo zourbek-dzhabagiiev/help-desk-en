@@ -5,7 +5,7 @@ import { Page, StatePanel } from '@/shared/ui';
 import { primaryRole } from '../model/roles';
 
 interface ForbiddenProps {
-  /* Роли, которым раздел открыт: подсказываем, чья роль нужна */
+  /* Roles that can open the section: tells the user which role is needed */
   roles?: readonly Role[];
   title?: string;
   text?: string;
@@ -13,19 +13,19 @@ interface ForbiddenProps {
 
 export function Forbidden({
   roles,
-  title = 'У вас нет доступа к этому разделу',
+  title = 'You don’t have access to this section',
   text,
 }: ForbiddenProps) {
   const { me } = useSession();
   const need = roles?.map(r => ROLES[r].toLowerCase()).join(', ');
   const fallback = need
-    ? `Раздел доступен ролям: ${need}. Ваша роль — ${ROLES[primaryRole(me)].toLowerCase()}. Если доступ нужен для работы, напишите администратору кампуса.`
-    : 'Если доступ нужен для работы, напишите администратору кампуса.';
+    ? `This section is available to these roles: ${need}. Your role: ${ROLES[primaryRole(me)].toLowerCase()}. If you need access for your work, contact the campus administrator.`
+    : 'If you need access for your work, contact the campus administrator.';
   return (
-    <Page title="Нет доступа">
+    <Page title="Access denied">
       <StatePanel icon="lock" title={title} text={text ?? fallback}>
         <Link className="btn pri" to="/">
-          На обзор
+          Go to overview
         </Link>
       </StatePanel>
     </Page>

@@ -3,8 +3,8 @@ import type { UserRefDto } from '@/shared/api';
 import type { User } from '@/shared/auth';
 import type { UserId } from '@/shared/config';
 
-/* Все пользователи, которых мы видели: из /users/ и из вложенных объектов заявок.
-   Нужен, чтобы по id показать имя автора, заявителя или исполнителя. */
+/* Every user we have seen: from /users/ and from objects nested in tickets.
+   Lets us show the name of an author, requester or technician by id. */
 export type UserDirectory = Readonly<Record<string, User>>;
 
 const sameUser = (a: User, b: User): boolean =>
@@ -16,7 +16,7 @@ const sameUser = (a: User, b: User): boolean =>
   a.roles.length === b.roles.length &&
   a.roles.every((r, i) => r === b.roles[i]);
 
-/* Если ничего не изменилось, возвращает тот же объект — подписчики не перерисовываются */
+/* Returns the same object if nothing changed, so subscribers don’t re-render */
 export function withUserRef(dir: UserDirectory, u: UserRefDto): UserDirectory {
   const id = userRefId(u);
   const prev = dir[String(id)];

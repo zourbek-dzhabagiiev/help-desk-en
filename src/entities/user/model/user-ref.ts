@@ -2,10 +2,11 @@ import type { UserRefDto } from '@/shared/api';
 import type { UserId } from '@/shared/config';
 import type { User } from '@/shared/auth';
 
-/* Заявителю служба приходит без id — её id строится по роли */
-export const userRefId = (u: UserRefDto): UserId => u.id ?? `role:${u.full_name || 'Служба'}`;
+/* Requesters get staff without an id, so the id is built from the role */
+export const userRefId = (u: UserRefDto): UserId =>
+  u.id ?? `role:${u.full_name || 'Campus services'}`;
 
-/* Вливает данные вложенного пользователя в уже известного (или создаёт нового) */
+/* Merges nested user data into a known user (or creates a new one) */
 export function mergeUserRef(prev: User | undefined, u: UserRefDto): User {
   const base: User = prev ?? {
     id: userRefId(u),
