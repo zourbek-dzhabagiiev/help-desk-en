@@ -4282,6 +4282,9 @@ dialog.dlg.out::backdrop {
 .bar .track {
   flex: 0 0 100%;
 }
+.bar.load > .num {
+  flex-basis: 100%;
+}
 
 /* 9. Status, category, location, and priority chips: a dense fill and a border of their own color */
 .st,

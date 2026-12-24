@@ -5,7 +5,7 @@ import { loadTone, loadWidth } from '../model/overview';
 function LoadBar({ row, max }: { row: ExecutorLoad; max: number }) {
   const tone = loadTone(row);
   return (
-    <div className="bar">
+    <div className="bar load">
       <span className="who">
         <Avatar name={row.user.name} />
         <b>{row.user.name}</b>
