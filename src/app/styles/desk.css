@@ -4369,3 +4369,12 @@ dialog.dlg.out::backdrop {
   border: 0;
   border-top: 1px solid var(--line2);
 }
+
+@media (max-width: 374px) {
+  .xsteps:not(.sm) .xstep .ic {
+    display: none;
+  }
+  .xstep {
+    white-space: nowrap;
+  }
+}
