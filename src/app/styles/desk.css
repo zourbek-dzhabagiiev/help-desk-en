@@ -3311,6 +3311,11 @@ dialog.dlg.out::backdrop {
     min-width: 150px;
   }
 }
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .tbl.cards .c-created {
+    display: none;
+  }
+}
 @media (max-width: 1100px) {
   /* ticket tables as cards */
   .tbl.cards thead {

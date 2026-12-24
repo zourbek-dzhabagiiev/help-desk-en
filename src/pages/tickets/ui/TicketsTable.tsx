@@ -44,7 +44,7 @@ export function TicketsTable(props: TicketsTableProps) {
                 Technician
               </th>
             )}
-            <th scope="col" className="hide-m">
+            <th scope="col" className="hide-m c-created">
               Created
             </th>
           </tr>

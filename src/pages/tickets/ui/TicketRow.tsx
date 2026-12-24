@@ -64,7 +64,7 @@ export function TicketRow(props: TicketRowProps) {
           {t.assignee ? assigneeName : <span className="muted">Unassigned</span>}
         </td>
       )}
-      <td className="hide-m nmb">{when(t.created_at)}</td>
+      <td className="hide-m nmb c-created">{when(t.created_at)}</td>
     </tr>
   );
 }
