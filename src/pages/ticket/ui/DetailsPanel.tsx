@@ -21,13 +21,25 @@ interface DetailsPanelProps {
   findUser: (id: UserId | null) => User | undefined;
 }
 
+function breakAfterAt(text: string) {
+  const at = text.indexOf('@') + 1;
+  if (!at) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <wbr />
+      {text.slice(at)}
+    </>
+  );
+}
+
 function Person({ user, note }: { user: User | undefined; note?: string }) {
   return (
     <span className="who">
       <Avatar name={user?.name} />
       <span>
         {user?.name}
-        {note && <small>{note}</small>}
+        {note && <small>{breakAfterAt(note)}</small>}
       </span>
     </span>
   );
