@@ -12,7 +12,7 @@ export function AddFilesButton({ kind, busy, onFiles }: AddFilesButtonProps) {
   return (
     <label className="btn sm">
       <Icon name="paperclip" size="s" />
-      Add: {ATTACHMENT_KIND[kind].toLowerCase()}
+      Add {ATTACHMENT_KIND[kind].toLowerCase()}
       <input
         type="file"
         accept={ACCEPT}
