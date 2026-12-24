@@ -9,7 +9,10 @@ export function Crumbs({ items }: { items: readonly Crumb[] }) {
         <Fragment key={`${c.label}-${i}`}>
           {i > 0 && <Icon name="chevron-right" size="s" />}
           {c.to ? (
-            <Link to={c.to}>{c.label}</Link>
+            <Link to={c.to}>
+              <Icon name="chevron-left" size="s" />
+              <span>{c.label}</span>
+            </Link>
           ) : (
             <span className={c.num ? 'num' : undefined}>{c.label}</span>
           )}

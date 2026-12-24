@@ -652,6 +652,9 @@ body.has-photo .scene {
 .crumbs a:hover {
   color: var(--brand-ink);
 }
+.crumbs a .ic {
+  display: none;
+}
 .tb-title {
   display: flex;
   align-items: center;
@@ -4376,5 +4379,32 @@ dialog.dlg.out::backdrop {
   }
   .xstep {
     white-space: nowrap;
+  }
+  /* The full ticket number doesn't fit next to the word "Tickets": the link becomes a back arrow */
+  .crumbs:has(.num) {
+    gap: 0;
+  }
+  .crumbs:has(.num) > .ic,
+  .tb-path:has(.num) .tb-title {
+    display: none;
+  }
+  .crumbs:has(.num) a {
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    min-height: 40px;
+  }
+  .crumbs:has(.num) a .ic {
+    display: block;
+  }
+  .crumbs:has(.num) a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .top:has(.crumbs .num) {
+    gap: 4px;
   }
 }
