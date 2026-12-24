@@ -4,6 +4,7 @@ import type { IconName } from './icon-names';
 import { Pill } from './Pill';
 import { rovingIndex } from './roving';
 import { tabId } from './tab-ids';
+import { useScrollFade } from './use-scroll-fade';
 
 export interface TabItem<T extends string> {
   id: T;
@@ -71,6 +72,7 @@ export function Tabs<T extends string>({
   flip = 'tabs',
 }: TabsProps<T>) {
   const list = useRef<HTMLDivElement>(null);
+  useScrollFade(list);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const index = items.findIndex(item => item.id === value);

@@ -1,5 +1,7 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Pill } from './Pill';
+import { useScrollFade } from './use-scroll-fade';
 
 export interface LinkTabItem {
   to: string;
@@ -16,8 +18,10 @@ interface LinkTabsProps {
 
 /* Views as links: the choice lives in the address (`?view=…`), so this is navigation, not tabs with a panel */
 export function LinkTabs({ items, label, flip = 'tabs' }: LinkTabsProps) {
+  const list = useRef<HTMLElement>(null);
+  useScrollFade(list);
   return (
-    <nav className="tabs" aria-label={label}>
+    <nav ref={list} className="tabs" aria-label={label}>
       {items.map(item => (
         <Link
           key={item.to}

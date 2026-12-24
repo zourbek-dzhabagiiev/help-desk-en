@@ -1236,6 +1236,23 @@ select.inp optgroup {
 .tabs::-webkit-scrollbar {
   display: none;
 }
+.tabs:is([data-more-start], [data-more-end]) {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+.tabs[data-more-start] {
+  --fade-start: 48px;
+}
+.tabs[data-more-end] {
+  --fade-end: 48px;
+}
 .tab {
   position: relative;
   isolation: isolate;
