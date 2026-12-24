@@ -1670,6 +1670,7 @@ table.tbl {
 .kpi {
   overflow: hidden;
   display: grid;
+  align-content: start;
   gap: 2px;
   padding: 18px 20px;
   color: inherit;
