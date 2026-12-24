@@ -3316,6 +3316,12 @@ dialog.dlg.out::backdrop {
   .tbl.cards .c-created {
     display: none;
   }
+  .tbl.cards:has(.xsteps) :is(th, td) {
+    padding-inline: 8px;
+  }
+  .tbl.cards .xsteps.sm .xstep {
+    padding-inline: 6px;
+  }
 }
 @media (max-width: 1100px) {
   /* ticket tables as cards */
