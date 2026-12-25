@@ -4,7 +4,7 @@ A web interface for a campus help desk. A requester reports a problem, an admini
 
 The project runs without a backend: a demo API with sample data runs in the browser instead. Nothing you enter leaves your browser.
 
-**[Open the live demo](https://zourbek-dzhabagiiev.github.io/campus-desk-en/)** and pick one of the **Demo sign-in** buttons on the sign-in screen.
+**[Open the live demo](https://zourbek-dzhabagiiev.github.io/help-desk-en/)** and pick one of the **Demo sign-in** buttons on the sign-in screen.
 
 ![Administrator overview](docs/screenshots/overview.jpg)
 
@@ -21,11 +21,11 @@ The project runs without a backend: a demo API with sample data runs in the brow
 You need Node.js 22.13+, 24, or 26 and newer.
 
 ```bash
-git clone https://github.com/zourbek-dzhabagiiev/campus-desk-en.git
+git clone https://github.com/zourbek-dzhabagiiev/help-desk-en.git
 ```
 
 ```bash
-cd campus-desk-en
+cd help-desk-en
 ```
 
 ```bash

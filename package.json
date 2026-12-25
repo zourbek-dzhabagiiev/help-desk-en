@@ -1,5 +1,5 @@
 {
-  "name": "campus-desk-en",
+  "name": "help-desk-en",
   "description": "Web interface for a campus help desk: tickets, SLA deadlines, roles and reports",
   "private": true,
   "license": "MIT",
