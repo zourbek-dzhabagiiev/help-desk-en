@@ -31,7 +31,7 @@ export const usePageMetaState = (): PageMetaValue => {
   return value;
 };
 
-const APP_TITLE = 'Campus Desk';
+const APP_TITLE = 'Help Desk';
 
 /* Data is compared by content, so a new breadcrumbs array on every render doesn’t loop the effect */
 export function usePageMeta(meta: PageMeta): void {

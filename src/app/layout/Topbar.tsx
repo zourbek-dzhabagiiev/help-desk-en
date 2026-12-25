@@ -54,7 +54,7 @@ export function Topbar({ me, pathname }: TopbarProps) {
       >
         <Icon name="panel-left" />
       </button>
-      <Link className="brand-m" to="/" aria-label="Campus Desk, home">
+      <Link className="brand-m" to="/" aria-label="Help Desk, home">
         <BrandLogo />
       </Link>
       <PagePath meta={meta} />

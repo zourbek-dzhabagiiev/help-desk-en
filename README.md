@@ -1,4 +1,4 @@
-# Campus Desk
+# Help Desk
 
 A web interface for a campus help desk. A requester reports a problem, an administrator assigns a technician, the technician does the work against SLA deadlines, and the requester accepts the result and rates it.
 

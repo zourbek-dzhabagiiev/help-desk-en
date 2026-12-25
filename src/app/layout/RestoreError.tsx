@@ -5,7 +5,7 @@ import { useSession } from '@/shared/auth';
 export function RestoreError() {
   const { notice, retry, logout } = useSession();
   return (
-    <StatePanel icon="circle-alert" title="Couldn’t open Campus Desk" text={notice} alert>
+    <StatePanel icon="circle-alert" title="Couldn’t open Help Desk" text={notice} alert>
       <div className="row-flex">
         <button type="button" className="btn pri" onClick={retry}>
           <Icon name="refresh-cw" />

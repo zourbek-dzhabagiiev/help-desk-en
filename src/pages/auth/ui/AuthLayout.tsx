@@ -14,7 +14,7 @@ interface AuthLayoutProps {
 
 export function AuthLayout({ title, children }: AuthLayoutProps) {
   useEffect(() => {
-    document.title = `${title} · Campus Desk`;
+    document.title = `${title} · Help Desk`;
   }, [title]);
 
   return (
@@ -22,7 +22,7 @@ export function AuthLayout({ title, children }: AuthLayoutProps) {
       <div className="auth-hero">
         <div className="auth-brand">
           <BrandLogo />
-          Campus Desk
+          Help Desk
           <ThemeToggle />
         </div>
         <h1>

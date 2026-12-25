@@ -19,7 +19,7 @@ export function Sidebar({ me, current }: SidebarProps) {
       <Link className="brand" to="/">
         <BrandLogo />
         <span className="brand-t">
-          <b>Campus Desk</b>
+          <b>Help Desk</b>
           <small>Campus services</small>
           <span className="sr-only">, home</span>
         </span>
